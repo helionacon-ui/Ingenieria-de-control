@@ -443,13 +443,15 @@ function voz(texto, fin) {
 }
 /* voz robusta (iPhone/Safari): se desbloquea con el primer toque, trocea frases largas y no habla justo después de cancelar */
 var VZ_OK = false, VZ_GEN = 0;
-function vzUnlock() { if (VZ_OK || !window.speechSynthesis) return; VZ_OK = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'es-ES'; speechSynthesis.speak(u); } catch (e) {} }
+var VZ_DUM = false;
+function vzUnlock() { if (VZ_OK || !window.speechSynthesis) return; VZ_OK = true; try { var u = new SpeechSynthesisUtterance('.'); u.volume = 0; u.rate = 2; u.lang = 'es-ES'; VZ_DUM = true; u.onend = u.onerror = function () { VZ_DUM = false; }; setTimeout(function () { VZ_DUM = false; }, 1500); speechSynthesis.speak(u); } catch (e) {} }
 ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, vzUnlock, true); });
 function vzCancel() { VZ_GEN++; if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); }
 function vzHabla(txt, mk, fin) {
   var gen = ++VZ_GEN, ps = String(txt).match(/[^.!?;:]+[.!?;:]*\s*/g) || [String(txt)], P = [];
   ps.forEach(function (p) { if (P.length && (P[P.length - 1] + p).length < 170) P[P.length - 1] += p; else P.push(p); });
-  var ocupado = speechSynthesis.speaking || speechSynthesis.pending; if (ocupado) speechSynthesis.cancel();
+  /* si solo suena el «desbloqueo» del primer toque, no se cancela: se habla ya, dentro del toque (Safari lo exige) */
+  var ocupado = (speechSynthesis.speaking || speechSynthesis.pending) && !VZ_DUM; if (ocupado) speechSynthesis.cancel();
   function go() { if (gen !== VZ_GEN) return; var i = 0;
     function next() { if (gen !== VZ_GEN) return; if (i >= P.length) { fin && fin(); return; } var u = mk(P[i++].trim() || ' '); u.onend = next; u.onerror = function () { if (gen === VZ_GEN) next(); }; speechSynthesis.speak(u); try { speechSynthesis.resume(); } catch (e) {} }
     next(); }
@@ -567,7 +569,7 @@ function Reel(el, R) {
   function play() { if (playing) return; if (trying) return; if (asking) { qz.hidden = true; asking = false; } ovU = null; sl.hidden = true;
     if (t <= 0.001) { stops.forEach(function (x) { x.done = false; }); tried = {}; }
     if (ACTIVO && ACTIVO !== el && ACTIVO.__playing && ACTIVO.__playing()) ACTIVO.__pause(); ACTIVO = el;
-    playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
+    playing = true; last = 0; bp.hidden = true; spk.i = -1; if (VOZ.on) { var p0 = at(t); if (!(R.scenes[p0.i].try !== undefined && !tried[p0.i] && R.scenes[p0.i].items && p0.u < tryU(R.scenes[p0.i]) + .02)) hablaEscena(p0.i); } requestAnimationFrame(frame); }
   function pause() { playing = false; bp.hidden = false; vozPara(); spk.busy = false; spk.i = -1;
     if (R.lesson && t > 1 && t < total - 1) progSet(function (o) { o.pos[R.id] = t; o.last = R.id; }); render(); }
   function salta(dir) { if (asking || trying) return; var p = at(t), i = p.i;
@@ -662,7 +664,7 @@ function cabecera(box, tipo) {
   var tl = document.createElement('div'); tl.className = 'reel-tools';
   tl.innerHTML = '<span id="' + tipo + '-cnt"></span>' + (tipo === 'lecciones' ? '<button type="button" class="reel-seguir" hidden>▶ Seguir donde lo dejé</button>' : '<button type="button" class="reel-seguir">▶ Primer reel sin ver</button>');
   box.parentNode.insertBefore(tl, box);
-  var h = document.createElement('p'); h.className = 'reel-help'; h.textContent = 'Toca el centro para pausar, la izquierda o la derecha para ir a la escena anterior o siguiente. En el ordenador: espacio, ← → , M para la voz y F o ⛶ para pantalla completa.';
+  var h = document.createElement('p'); h.className = 'reel-help'; h.textContent = (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'En iPhone: quita el modo silencio y toca 🔇 para activar la voz. ' : '') + 'Toca el centro para pausar, la izquierda o la derecha para ir a la escena anterior o siguiente. En el ordenador: espacio, ← → , M para la voz y F o ⛶ para pantalla completa.';
   box.parentNode.insertBefore(h, box);
   return tl.querySelector('.reel-seguir'); }
 function irA(el, t) { if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { if (el.__seek && t) el.__seek(t); }, 700); }

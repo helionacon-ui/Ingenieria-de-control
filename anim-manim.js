@@ -106,13 +106,15 @@ var LEE = [[/\|([^|\s]{1,14})\|/g, ' módulo de $1 '], [/①/g, 'uno: '], [/②/
 function hablable(s) { s = String(s || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\b([A-ZÁÉÍÓÚÑ]{5,})\b/g, function (w) { return w.toLowerCase(); }); LEE.forEach(function (r) { s = s.replace(r[0], r[1]); }); return s.trim(); }
 /* voz robusta (iPhone/Safari): se desbloquea con el primer toque, trocea frases largas y no habla justo después de cancelar */
 var VZ_OK = false, VZ_GEN = 0;
-function vzUnlock() { if (VZ_OK || !window.speechSynthesis) return; VZ_OK = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'es-ES'; speechSynthesis.speak(u); } catch (e) {} }
+var VZ_DUM = false;
+function vzUnlock() { if (VZ_OK || !window.speechSynthesis) return; VZ_OK = true; try { var u = new SpeechSynthesisUtterance('.'); u.volume = 0; u.rate = 2; u.lang = 'es-ES'; VZ_DUM = true; u.onend = u.onerror = function () { VZ_DUM = false; }; setTimeout(function () { VZ_DUM = false; }, 1500); speechSynthesis.speak(u); } catch (e) {} }
 ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, vzUnlock, true); });
 function vzCancel() { VZ_GEN++; if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); }
 function vzHabla(txt, mk, fin) {
   var gen = ++VZ_GEN, ps = String(txt).match(/[^.!?;:]+[.!?;:]*\s*/g) || [String(txt)], P = [];
   ps.forEach(function (p) { if (P.length && (P[P.length - 1] + p).length < 170) P[P.length - 1] += p; else P.push(p); });
-  var ocupado = speechSynthesis.speaking || speechSynthesis.pending; if (ocupado) speechSynthesis.cancel();
+  /* si solo suena el «desbloqueo» del primer toque, no se cancela: se habla ya, dentro del toque (Safari lo exige) */
+  var ocupado = (speechSynthesis.speaking || speechSynthesis.pending) && !VZ_DUM; if (ocupado) speechSynthesis.cancel();
   function go() { if (gen !== VZ_GEN) return; var i = 0;
     function next() { if (gen !== VZ_GEN) return; if (i >= P.length) { fin && fin(); return; } var u = mk(P[i++].trim() || ' '); u.onend = next; u.onerror = function () { if (gen === VZ_GEN) next(); }; speechSynthesis.speak(u); try { speechSynthesis.resume(); } catch (e) {} }
     next(); }
