@@ -394,7 +394,10 @@ function pickVoice() {
   if (!vs.length) return null;
   function sc(v) { var n = v.name.toLowerCase(), s = 0;
     if (/es-es/i.test(v.lang)) s += 4; if (/natural|neural|online|google|premium|enhanced/.test(n)) s += 6;
-    if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1; return s; }
+    if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1;
+    /* voz de chico, como al principio */
+    if (/jorge|alvaro|álvaro|pablo|diego|juan|carlos|enrique|raul|raúl|jose|josé|andres|andrés|gonzalo|tomas|tomás|male|hombre/.test(n)) s += 20;
+    if (/monica|mónica|paulina|elvira|dalia|helena|laura|lucia|lucía|elena|marisol|conchita|female|mujer/.test(n)) s -= 5; return s; }
   return vs.sort(function (a, b) { return sc(b) - sc(a); })[0];
 }
 if (window.speechSynthesis) { VOZ.v = pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', function () { VOZ.v = pickVoice(); }); } catch (e) {} }
