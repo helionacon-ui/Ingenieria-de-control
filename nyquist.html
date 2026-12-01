@@ -1,21 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Nyquist a mano · Ingeniería de Control</title>
-<meta name="description" content="La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E">
-
-
-
+<meta content="La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
 <script>
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css">
-<script src="asig-nav.js?v=20261201c" defer></script>
-
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -104,68 +101,97 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f4fd1">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Control">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head>
 <body class="pg-nyquist single">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
 <header class="topbar">
-  <div class="tb-in">
-    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Ingeniería de <b>Control</b></span></a>
-    <button type="button" class="tb-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Temas</button>
-    <button type="button" class="tb-btn" id="srchBtn" aria-expanded="false" aria-controls="srchPanel">Buscar</button>
-  </div>
-  <nav class="site-nav" id="siteNav" aria-label="Páginas de la guía" hidden><div class="tng"><span class="tngl">Empezar</span><a href="empezar.html" class="tn" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a href="pid.html" class="tn" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a href="frecuencia.html" class="tn" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a href="bode.html" class="tn" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a href="nyquist.html" class="tn on" style="--tc:var(--c7)" aria-current="page"><i>N</i>Nyquist a mano</a><a href="margenes.html" class="tn" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a href="diseno.html" class="tn" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a href="examenes.html" class="tn" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a href="simulacro.html" class="tn" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a href="entrena.html" class="tn" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a href="problemas.html" class="tn" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a href="examenes.html#resumen" class="tn" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a href="maqueta.html" class="tn" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a href="calculadora.html" class="tn" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a href="consultar.html" class="tn" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a href="recursos.html" class="tn" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
-  <div class="srch-panel" id="srchPanel" hidden>
-    <label for="srch" class="srch-lab">Buscar en toda la guía</label>
-    <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
-    <div id="srch-out" class="srch-out" hidden></div>
-  </div>
+<div class="tb-in">
+<a class="brand" href="index.html"><span aria-hidden="true" class="brand-dot"></span><span>Ingeniería de <b>Control</b></span></a>
+<button aria-controls="siteNav" aria-expanded="false" class="tb-btn" id="menuBtn" type="button">Temas</button>
+<button aria-controls="srchPanel" aria-expanded="false" class="tb-btn" id="srchBtn" type="button">Buscar</button>
+</div>
+<nav aria-label="Páginas de la guía" class="site-nav" hidden="" id="siteNav"><div class="tng"><span class="tngl">Empezar</span><a class="tn" href="empezar.html" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a class="tn" href="pid.html" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a class="tn" href="frecuencia.html" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a class="tn" href="bode.html" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a aria-current="page" class="tn on" href="nyquist.html" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a class="tn" href="margenes.html" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a class="tn" href="diseno.html" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a class="tn" href="examenes.html" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a class="tn" href="simulacro.html" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a class="tn" href="entrena.html" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a class="tn" href="problemas.html" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a class="tn" href="examenes.html#resumen" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a class="tn" href="maqueta.html" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a class="tn" href="calculadora.html" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a class="tn" href="consultar.html" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a class="tn" href="recursos.html" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
+<div class="srch-panel" hidden="" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" hidden="" id="srch-out"></div>
+</div>
 </header>
 <header class="phero" style="--tc:var(--c7);--tcs:var(--c7s)">
-  <div class="phero-in">
-    <span class="phero-badge" aria-hidden="true">N</span>
-    <div class="phero-txt">
-      <p class="phero-kick">Bloque 2 · Frecuencia · página 5 de 15</p>
-      <h1>Nyquist a mano</h1>
-      <p class="phero-desc">La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</p>
-      
-    </div>
-  </div>
-  <div class="phero-prog" aria-hidden="true"><i style="width:33.3%"></i></div>
+<div class="phero-in">
+<span aria-hidden="true" class="phero-badge">N</span>
+<div class="phero-txt">
+<p class="phero-kick">Bloque 2 · Frecuencia · página 5 de 15</p>
+<h1>Nyquist a mano</h1>
+<p class="phero-desc">La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</p>
+</div>
+</div>
+<div aria-hidden="true" class="phero-prog"><i style="width:33.3%"></i></div>
 </header>
 <div class="wrap" id="top">
-<nav class="toc" aria-label="Índice">
-  <div class="grp">En esta página</div>
-  <a href="#nyquist" style="--tc:var(--c7)">Diagrama de Nyquist a mano, paso a paso</a>
-  <div class="grp toc-others">Toda la guía</div>
-  <div class="toc-others"><a href="empezar.html" class="other" style="--tc:var(--c0)">Empieza aquí</a><a href="pid.html" class="other" style="--tc:var(--c2)">Sistemas controlados y PID</a><a href="frecuencia.html" class="other" style="--tc:var(--c5)">Respuesta en frecuencia</a><a href="bode.html" class="other" style="--tc:var(--c5)">Bode a mano</a><a href="nyquist.html" class="other here" style="--tc:var(--c7)">Nyquist a mano</a><a href="margenes.html" class="other" style="--tc:var(--c6)">Margen de fase y de ganancia</a><a href="diseno.html" class="other" style="--tc:var(--c3)">Diseño de compensadores</a><a href="examenes.html" class="other" style="--tc:var(--c8)">Exámenes y teoría</a><a href="simulacro.html" class="other" style="--tc:var(--c4)">Simulacro de examen</a><a href="entrena.html" class="other" style="--tc:var(--c1)">Entrena y autoevalúate</a><a href="problemas.html" class="other" style="--tc:var(--c8)">Problemas resueltos</a><a href="examenes.html#resumen" class="other" style="--tc:var(--c8)">Examen julio 2026</a><a href="maqueta.html" class="other" style="--tc:var(--c2)">Maqueta de tanques</a><a href="calculadora.html" class="other" style="--tc:var(--c8)">Calculadora</a><a href="consultar.html" class="other" style="--tc:var(--c0)">Formulario y glosario</a><a href="recursos.html" class="other" style="--tc:var(--c0)">Plan de estudio</a></div>
+<nav aria-label="Índice" class="toc">
+<div class="grp">En esta página</div>
+<a href="#nyquist" style="--tc:var(--c7)">Diagrama de Nyquist a mano, paso a paso</a>
+<div class="grp toc-others">Toda la guía</div>
+<div class="toc-others">
+<div class="grp toc-grp">Empezar</div>
+<a class="other" href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a class="other" href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp toc-grp">Temas</div>
+<a class="other" href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a class="other" href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a class="other" href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a aria-current="page" class="other here" href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a class="other" href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a class="other" href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp toc-grp">Ver y repasar</div>
+<a class="other" href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a class="other" href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<div class="grp toc-grp">Practicar</div>
+<a class="other" href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a class="other" href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a class="other" href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<div class="grp toc-grp">Exámenes resueltos</div>
+<a class="other" href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a class="other" href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a class="other" href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp toc-grp">Laboratorio</div>
+<a class="other" href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</div>
 </nav>
 <main>
 <section class="sec" style="--tc:var(--c7);--tcs:var(--c7s)">
-<div class="sh"><span class="badge" aria-hidden="true">N</span><div class="shx"><p class="kick">Bloque 2 · a fondo</p><h2 id="nyquist">Diagrama de Nyquist a mano, paso a paso</h2><div class="tags"><span class="tag">Ogata 7-3, 7-5 y 7-6</span><span class="tag">Práctica 7</span></div></div></div>
-<div class="zero">
+<div class="sh"><span aria-hidden="true" class="badge">N</span><div class="shx"><p class="kick">Bloque 2 · a fondo</p><h2 id="nyquist">Diagrama de Nyquist a mano, paso a paso</h2><div class="tags"><span class="tag">Ogata 7-3, 7-5 y 7-6</span><span class="tag">Práctica 7</span></div></div></div>
+<details class="fold"><summary>Explicación desde cero <small>para empezar el tema</small></summary><div class="fold-in"><div class="zero">
 <p class="ft">Desde cero</p>
 <p class="lede">El Bode dibuja el módulo y la fase por separado. El Nyquist (también llamado <b>diagrama polar</b>) dibuja <b>la misma información en una sola curva</b>: para cada ω, el número complejo L(jω) es una flecha con longitud |L| y ángulo ∠L. La curva es el camino que recorre la punta de esa flecha cuando ω va de 0 a ∞.</p>
 <p>¿Para qué? Porque el lazo cerrado se vuelve inestable cuando 1 + L(jω) = 0, es decir, cuando L(jω) pasa por el punto <b>−1</b>. Mirando si la curva <b>rodea</b> el −1, y por cuánto se libra, sabes si el lazo cerrado es estable y con qué margen. Es el criterio de Nyquist.</p>
-</div>
-<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="yu89CkxUSJc" aria-label="Reproducir el vídeo: Criterio de estabilidad de Nyquist"><img src="https://i.ytimg.com/vi/yu89CkxUSJc/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Criterio de estabilidad de Nyquist</b><span>De dónde sale Z = N + P y cómo se cuentan las vueltas al −1.</span><a href="https://www.youtube.com/watch?v=yu89CkxUSJc" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="IBg6PqPbnAg" aria-label="Reproducir el vídeo: Ejemplo del criterio de estabilidad de Nyquist"><img src="https://i.ytimg.com/vi/IBg6PqPbnAg/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Ejemplo del criterio de estabilidad de Nyquist</b><span>Un ejercicio resuelto de principio a fin.</span><a href="https://www.youtube.com/watch?v=IBg6PqPbnAg" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
-
-
+</div></div></details>
+<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Criterio de estabilidad de Nyquist" class="yt" data-yt="yu89CkxUSJc" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/yu89CkxUSJc/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Criterio de estabilidad de Nyquist</b><span>De dónde sale Z = N + P y cómo se cuentan las vueltas al −1.</span><a href="https://www.youtube.com/watch?v=yu89CkxUSJc" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Ejemplo del criterio de estabilidad de Nyquist" class="yt" data-yt="IBg6PqPbnAg" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/IBg6PqPbnAg/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Ejemplo del criterio de estabilidad de Nyquist</b><span>Un ejercicio resuelto de principio a fin.</span><a href="https://www.youtube.com/watch?v=IBg6PqPbnAg" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
 <div class="chuleta">
 <span class="label">Criterio de Nyquist (transparencia 24)</span>
 <div class="eq">\[Z=N+P\]</div>
@@ -174,7 +200,6 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="row"><b>N</b><p>Vueltas en sentido horario de la curva completa (ω de −∞ a +∞) alrededor de −1.</p></div>
 <div class="row"><b>P</b><p>Polos de G(s)H(s) en el semiplano derecho. En casi todos los ejercicios P = 0, y entonces estable ⟺ la curva no rodea el −1.</p></div>
 </div></div>
-
 <h3>La receta</h3>
 <ol class="steps">
 <li><b>Inicio (ω → 0⁺).</b> Depende del tipo. Tipo 0: empieza en el eje real positivo, en \(K_B\). Tipo 1: viene del infinito con ángulo −90° (desde abajo), pegada a una asíntota vertical en \(\text{Re}=\lim_{\omega\to0}\text{Re}\,G(j\omega)\). Tipo 2: viene del infinito con −180°.</li>
@@ -185,8 +210,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <li><b>Une los puntos</b> siguiendo la fase del Bode. Después dibuja el simétrico respecto del eje real (es ω &lt; 0) y, si hay integradores, ciérralo con un arco de radio infinito de \(N\cdot180\)° en sentido horario.</li>
 <li><b>Cuenta N, mira P y aplica Z = N + P.</b></li>
 </ol>
-
-<details open><summary>Ejemplo completo: \(G(s)=\dfrac{K}{s(s+1)(0{,}5s+1)}\) con K = 5 (Ogata 7-27) <span class="src">el problema que más se repite</span></summary><div class="inner">
+<details open=""><summary>Ejemplo completo: \(G(s)=\dfrac{K}{s(s+1)(0{,}5s+1)}\) con K = 5 (Ogata 7-27) <span class="src">el problema que más se repite</span></summary><div class="inner">
 <ol class="steps">
 <li>Denominador en jω: \(j\omega(1+j\omega)(1+0{,}5j\omega)=-1{,}5\omega^2+j(\omega-0{,}5\omega^3)\).</li>
 <li>Multiplicando por el conjugado: \(\text{Re}\,G=\frac{-1{,}5K\omega^2}{|D|^2}\), \(\ \text{Im}\,G=\frac{-K(\omega-0{,}5\omega^3)}{|D|^2}\), con \(|D|^2=2{,}25\omega^4+(\omega-0{,}5\omega^3)^2\).</li>
@@ -197,14 +221,13 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <li><b>Ganancia crítica:</b> el corte vale −K/3, que pasa por −1 con K = 3. Con K &lt; 3 es estable. MG con K = 5: \(-20\log(5/3)=-4{,}4\) dB.</li>
 </ol>
 </div></details>
-
 <figure class="fig">
 <p class="ft">Simulador · Nyquist y Bode a la vez</p>
 <div class="ctrl">
-  <label for="nxSel">Función <select id="nxSel"></select></label>
-  <label for="nxK">K × <span id="nxKV" class="mono">1.00</span><input id="nxK" type="range" min="-1" max="1" step="0.01" value="0"></label>
-  <label for="nxW">ω = <span id="nxWV" class="mono">1.00</span> rad/s<input id="nxW" type="range" min="-2" max="2" step="0.01" value="0"></label>
-  <label for="nxM"><input type="checkbox" id="nxM" checked> rama ω &lt; 0</label>
+<label for="nxSel">Función <select id="nxSel"></select></label>
+<label for="nxK">K × <span class="mono" id="nxKV">1.00</span><input id="nxK" max="1" min="-1" step="0.01" type="range" value="0"/></label>
+<label for="nxW">ω = <span class="mono" id="nxWV">1.00</span> rad/s<input id="nxW" max="2" min="-2" step="0.01" type="range" value="0"/></label>
+<label for="nxM"><input checked="" id="nxM" type="checkbox"/> rama ω &lt; 0</label>
 </div>
 <div class="readout" id="nxR"></div>
 <div class="figs2"><div class="plot" id="nxNyq"></div><div class="plot" id="nxBode"></div></div>
@@ -212,12 +235,10 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <figcaption><b>El punto naranja es el mismo ω en las dos gráficas.</b> Su distancia al origen en el Nyquist es el módulo del Bode (en veces, no en dB) y su ángulo es la fase. Punto azul: −1. Discontinuo: la rama de ω &lt; 0, simétrica. El recuadro de abajo da los datos que necesitas para dibujarlo a mano: inicio, final, cortes con los ejes y el recuento Z = N + P.</figcaption>
 <p class="try">elige «K/(s(s+1)(0,5s+1))» y mueve ω: cuando la fase del Bode cruza −180°, el punto cruza el eje real negativo. Después sube K hasta que ese cruce pase de −1: Z pasa de 0 a 2.</p>
 </figure>
-
 <figure class="fig">
-  <img src="assets/visual/nyq_estable_inestable.png" alt="Dos diagramas de Nyquist: con K = 10 el cruce queda a la derecha de −1 y con K = 100 queda a la izquierda." loading="lazy">
-  <figcaption>Mismo sistema con dos ganancias. Con K = 10 la curva no rodea −1 y el lazo es estable. Con K = 100 la curva lo rodea y el lazo cerrado es inestable. Lo que decide es dónde corta el eje real negativo.</figcaption>
+<img alt="Dos diagramas de Nyquist: con K = 10 el cruce queda a la derecha de −1 y con K = 100 queda a la izquierda." loading="lazy" src="assets/visual/nyq_estable_inestable.png"/>
+<figcaption>Mismo sistema con dos ganancias. Con K = 10 la curva no rodea −1 y el lazo es estable. Con K = 100 la curva lo rodea y el lazo cerrado es inestable. Lo que decide es dónde corta el eje real negativo.</figcaption>
 </figure>
-
 <h3>Diagramas polares que tienes que saber de memoria</h3>
 <div class="grid2">
 <div class="box"><h4>\(\frac{1}{1+j\omega T}\)</h4><p>Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 − 0,5j en la esquina y llega al origen con −90°.</p></div>
@@ -225,7 +246,6 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="box"><h4>\(e^{-j\omega L}\) (retardo)</h4><p>La circunferencia unidad, recorrida infinitas veces en sentido horario. No cambia el módulo pero resta fase sin límite; por eso un retardo desestabiliza.</p></div>
 <div class="box"><h4>Segundo orden \(\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}\)</h4><p>Empieza en 1, corta el eje imaginario en \(-j\frac{1}{2\zeta}\) (en ω = ω<sub>n</sub>) y llega al origen con −180°. Cuanto menor ζ, más grande es el bucle.</p></div>
 </div>
-
 <div class="box trap"><h4>Errores típicos con Nyquist</h4>
 <ul>
 <li>Contar las vueltas solo con la rama ω &gt; 0. El criterio usa la curva <b>completa</b>: la rama positiva, su simétrica y el arco infinito de los integradores.</li>
@@ -233,16 +253,18 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <li>Confundir dónde empieza el tipo 1: no empieza en el origen ni en el eje real, sino en el infinito, abajo.</li>
 </ul></div>
 </section>
-<nav class="pager" aria-label="Páginas"><a class="pg-card prev" href="bode.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>B</i>Bode a mano</span></a><a class="pg-card next" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>MF</i>Margen de fase y de ganancia</span></a></nav>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="bode.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>B</i>Bode a mano</span></a><a class="pg-card next" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>MF</i>Margen de fase y de ganancia</span></a></nav>
 <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
 <!--manim:ic-nyq--><figure class="fig manim-fig" id="anim-ic-nyq"><p class="ft">Animación · Diagrama de Nyquist</p><div class="manim" data-anim="ic-nyq"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
 </main>
 </div>
-<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
 <script src="assets/datos.js"></script>
 <script src="assets/facil.js?v=1"></script>
 <script src="assets/guia.js"></script>
-<script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body>
+<script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body>
 </html>

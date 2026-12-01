@@ -1,21 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Bode a mano · Ingeniería de Control</title>
-<meta name="description" content="Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E">
-
-
-
+<meta content="Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
 <script>
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css">
-<script src="asig-nav.js?v=20261201c" defer></script>
-
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -104,68 +101,97 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f4fd1">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Control">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head>
 <body class="pg-bode single">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
 <header class="topbar">
-  <div class="tb-in">
-    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Ingeniería de <b>Control</b></span></a>
-    <button type="button" class="tb-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Temas</button>
-    <button type="button" class="tb-btn" id="srchBtn" aria-expanded="false" aria-controls="srchPanel">Buscar</button>
-  </div>
-  <nav class="site-nav" id="siteNav" aria-label="Páginas de la guía" hidden><div class="tng"><span class="tngl">Empezar</span><a href="empezar.html" class="tn" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a href="pid.html" class="tn" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a href="frecuencia.html" class="tn" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a href="bode.html" class="tn on" style="--tc:var(--c5)" aria-current="page"><i>B</i>Bode a mano</a><a href="nyquist.html" class="tn" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a href="margenes.html" class="tn" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a href="diseno.html" class="tn" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a href="examenes.html" class="tn" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a href="simulacro.html" class="tn" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a href="entrena.html" class="tn" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a href="problemas.html" class="tn" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a href="examenes.html#resumen" class="tn" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a href="maqueta.html" class="tn" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a href="calculadora.html" class="tn" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a href="consultar.html" class="tn" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a href="recursos.html" class="tn" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
-  <div class="srch-panel" id="srchPanel" hidden>
-    <label for="srch" class="srch-lab">Buscar en toda la guía</label>
-    <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
-    <div id="srch-out" class="srch-out" hidden></div>
-  </div>
+<div class="tb-in">
+<a class="brand" href="index.html"><span aria-hidden="true" class="brand-dot"></span><span>Ingeniería de <b>Control</b></span></a>
+<button aria-controls="siteNav" aria-expanded="false" class="tb-btn" id="menuBtn" type="button">Temas</button>
+<button aria-controls="srchPanel" aria-expanded="false" class="tb-btn" id="srchBtn" type="button">Buscar</button>
+</div>
+<nav aria-label="Páginas de la guía" class="site-nav" hidden="" id="siteNav"><div class="tng"><span class="tngl">Empezar</span><a class="tn" href="empezar.html" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a class="tn" href="pid.html" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a class="tn" href="frecuencia.html" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a aria-current="page" class="tn on" href="bode.html" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a class="tn" href="nyquist.html" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a class="tn" href="margenes.html" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a class="tn" href="diseno.html" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a class="tn" href="examenes.html" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a class="tn" href="simulacro.html" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a class="tn" href="entrena.html" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a class="tn" href="problemas.html" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a class="tn" href="examenes.html#resumen" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a class="tn" href="maqueta.html" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a class="tn" href="calculadora.html" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a class="tn" href="consultar.html" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a class="tn" href="recursos.html" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
+<div class="srch-panel" hidden="" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" hidden="" id="srch-out"></div>
+</div>
 </header>
 <header class="phero" style="--tc:var(--c5);--tcs:var(--c5s)">
-  <div class="phero-in">
-    <span class="phero-badge" aria-hidden="true">B</span>
-    <div class="phero-txt">
-      <p class="phero-kick">Bloque 2 · Frecuencia · página 4 de 15</p>
-      <h1>Bode a mano</h1>
-      <p class="phero-desc">Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</p>
-      
-    </div>
-  </div>
-  <div class="phero-prog" aria-hidden="true"><i style="width:26.7%"></i></div>
+<div class="phero-in">
+<span aria-hidden="true" class="phero-badge">B</span>
+<div class="phero-txt">
+<p class="phero-kick">Bloque 2 · Frecuencia · página 4 de 15</p>
+<h1>Bode a mano</h1>
+<p class="phero-desc">Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</p>
+</div>
+</div>
+<div aria-hidden="true" class="phero-prog"><i style="width:26.7%"></i></div>
 </header>
 <div class="wrap" id="top">
-<nav class="toc" aria-label="Índice">
-  <div class="grp">En esta página</div>
-  <a href="#bode" style="--tc:var(--c5)">Diagrama de Bode a mano, paso a paso</a>
-  <div class="grp toc-others">Toda la guía</div>
-  <div class="toc-others"><a href="empezar.html" class="other" style="--tc:var(--c0)">Empieza aquí</a><a href="pid.html" class="other" style="--tc:var(--c2)">Sistemas controlados y PID</a><a href="frecuencia.html" class="other" style="--tc:var(--c5)">Respuesta en frecuencia</a><a href="bode.html" class="other here" style="--tc:var(--c5)">Bode a mano</a><a href="nyquist.html" class="other" style="--tc:var(--c7)">Nyquist a mano</a><a href="margenes.html" class="other" style="--tc:var(--c6)">Margen de fase y de ganancia</a><a href="diseno.html" class="other" style="--tc:var(--c3)">Diseño de compensadores</a><a href="examenes.html" class="other" style="--tc:var(--c8)">Exámenes y teoría</a><a href="simulacro.html" class="other" style="--tc:var(--c4)">Simulacro de examen</a><a href="entrena.html" class="other" style="--tc:var(--c1)">Entrena y autoevalúate</a><a href="problemas.html" class="other" style="--tc:var(--c8)">Problemas resueltos</a><a href="examenes.html#resumen" class="other" style="--tc:var(--c8)">Examen julio 2026</a><a href="maqueta.html" class="other" style="--tc:var(--c2)">Maqueta de tanques</a><a href="calculadora.html" class="other" style="--tc:var(--c8)">Calculadora</a><a href="consultar.html" class="other" style="--tc:var(--c0)">Formulario y glosario</a><a href="recursos.html" class="other" style="--tc:var(--c0)">Plan de estudio</a></div>
+<nav aria-label="Índice" class="toc">
+<div class="grp">En esta página</div>
+<a href="#bode" style="--tc:var(--c5)">Diagrama de Bode a mano, paso a paso</a>
+<div class="grp toc-others">Toda la guía</div>
+<div class="toc-others">
+<div class="grp toc-grp">Empezar</div>
+<a class="other" href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a class="other" href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp toc-grp">Temas</div>
+<a class="other" href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a class="other" href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a aria-current="page" class="other here" href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a class="other" href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a class="other" href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a class="other" href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp toc-grp">Ver y repasar</div>
+<a class="other" href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a class="other" href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<div class="grp toc-grp">Practicar</div>
+<a class="other" href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a class="other" href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a class="other" href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<div class="grp toc-grp">Exámenes resueltos</div>
+<a class="other" href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a class="other" href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a class="other" href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp toc-grp">Laboratorio</div>
+<a class="other" href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</div>
 </nav>
 <main>
 <section class="sec" style="--tc:var(--c5);--tcs:var(--c5s)">
-<div class="sh"><span class="badge" aria-hidden="true">B</span><div class="shx"><p class="kick">Bloque 2 · a fondo</p><h2 id="bode">Diagrama de Bode a mano, paso a paso</h2><div class="tags"><span class="tag">Ogata 7-2</span><span class="tag">Práctica 7</span></div></div></div>
-<div class="zero">
+<div class="sh"><span aria-hidden="true" class="badge">B</span><div class="shx"><p class="kick">Bloque 2 · a fondo</p><h2 id="bode">Diagrama de Bode a mano, paso a paso</h2><div class="tags"><span class="tag">Ogata 7-2</span><span class="tag">Práctica 7</span></div></div></div><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Resonancia del factor de segundo orden:</b> Es lo que más se olvida al dibujar a mano.</li></ul><div class="go"><a href="reels.html#r-bode-1">▶ Reels del tema →</a></div></div>
+<details class="fold"><summary>Explicación desde cero <small>para empezar el tema</small></summary><div class="fold-in"><div class="zero">
 <p class="ft">Desde cero</p>
 <p class="lede">El Bode son <b>dos gráficas</b> que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una <b>década</b>). Arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|. Abajo, cuánto retrasa, en grados: ∠G(jω).</p>
 <p>El truco que lo hace dibujable a mano: con logaritmos, <b>multiplicar factores es sumar sus gráficas</b>. Así que se descompone G(s) en piezas sencillas (una ganancia, integradores, polos y ceros), se dibuja cada pieza con rectas (sus <b>asíntotas</b>) y se suman. Hay solo seis piezas posibles y cada una tiene una forma fija que te aprendes una vez.</p>
-</div>
-<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="Ql9KTeeGkUI" aria-label="Reproducir el vídeo: Diagrama de Bode por el método asintótico (parte 1)"><img src="https://i.ytimg.com/vi/Ql9KTeeGkUI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diagrama de Bode por el método asintótico (parte 1)</b><span>El trazado a mano, factor a factor, como se pide en el examen.</span><a href="https://www.youtube.com/watch?v=Ql9KTeeGkUI" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="o3amA2lYyoY" aria-label="Reproducir el vídeo: Diagramas de Bode: trazado asintótico"><img src="https://i.ytimg.com/vi/o3amA2lYyoY/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diagramas de Bode: trazado asintótico</b><span>Otro ejemplo completo de módulo y fase, comparado con MATLAB.</span><a href="https://www.youtube.com/watch?v=o3amA2lYyoY" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
-
-
+</div></div></details>
+<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Diagrama de Bode por el método asintótico (parte 1)" class="yt" data-yt="Ql9KTeeGkUI" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/Ql9KTeeGkUI/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diagrama de Bode por el método asintótico (parte 1)</b><span>El trazado a mano, factor a factor, como se pide en el examen.</span><a href="https://www.youtube.com/watch?v=Ql9KTeeGkUI" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Diagramas de Bode: trazado asintótico" class="yt" data-yt="o3amA2lYyoY" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/o3amA2lYyoY/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diagramas de Bode: trazado asintótico</b><span>Otro ejemplo completo de módulo y fase, comparado con MATLAB.</span><a href="https://www.youtube.com/watch?v=o3amA2lYyoY" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
 <h3>Las seis piezas</h3>
 <div class="tw"><table>
 <tr><th>Factor</th><th>Módulo (asíntota)</th><th>Fase</th><th>Corrección de la curva real</th></tr>
@@ -176,7 +202,6 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <tr><td>Cero \(1+j\omega T\)</td><td>0 dB hasta \(1/T\); después \(+20\) dB/déc</td><td>De 0° a +90°, +45°/déc</td><td>+3 dB y +45° en la esquina</td></tr>
 <tr><td>Par complejo \(\frac{1}{1+2\zeta\frac{j\omega}{\omega_n}+\left(\frac{j\omega}{\omega_n}\right)^2}\)</td><td>0 dB hasta \(\omega_n\); después \(-40\) dB/déc</td><td>0° hasta \(0{,}1\omega_n\), −90° en \(\omega_n\), −180° desde \(10\omega_n\)</td><td>En \(\omega_n\) vale \(-20\log(2\zeta)\): pico si ζ &lt; 0,5. Resonancia en \(\omega_r=\omega_n\sqrt{1-2\zeta^2}\)</td></tr>
 </table></div>
-
 <h3>La receta</h3>
 <ol class="steps">
 <li><b>Pon G(jω) en forma de Bode.</b> Saca factor común en cada paréntesis para que quede \((1+j\omega/\text{esquina})\). Lo que sale fuera es la ganancia de Bode \(K_B\). Ejemplo: \(\frac{40}{s(s+2)}=\frac{20}{s(1+s/2)}\), así que \(K_B=20\) (26 dB).</li>
@@ -187,14 +212,13 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <li><b>Corrige</b> la curva real: 3 dB por debajo de la asíntota en cada esquina de polo simple, y el pico \(-20\log 2\zeta\) en los pares complejos.</li>
 <li><b>Comprueba el final:</b> a alta frecuencia la pendiente es \(-20(n-m)\) dB/déc y la fase \(-90(n-m)\)°, con n polos y m ceros.</li>
 </ol>
-
 <figure class="fig">
 <p class="ft">Simulador · constructor de Bode por factores</p>
 <div class="ctrl">
-  <label for="bbSel">Función <select id="bbSel"></select></label>
-  <label for="bbF"><input type="checkbox" id="bbF" checked> asíntota de cada factor</label>
-  <label for="bbA"><input type="checkbox" id="bbA" checked> asíntota total</label>
-  <label for="bbR"><input type="checkbox" id="bbR" checked> curva real</label>
+<label for="bbSel">Función <select id="bbSel"></select></label>
+<label for="bbF"><input checked="" id="bbF" type="checkbox"/> asíntota de cada factor</label>
+<label for="bbA"><input checked="" id="bbA" type="checkbox"/> asíntota total</label>
+<label for="bbR"><input checked="" id="bbR" type="checkbox"/> curva real</label>
 </div>
 <div class="out" id="bbTxt"></div>
 <div class="plot" id="bbPlot"></div>
@@ -202,7 +226,6 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <figcaption><b>Cada color fino es un factor; el trazo negro discontinuo es su suma (lo que dibujas a mano); el azul, la curva exacta.</b> La tabla lista las esquinas en orden con la pendiente que queda después de cada una. Las funciones son las típicas de examen y de prácticas.</figcaption>
 <p class="try">elige «Ejemplo clásico: 20s(1+s)/…». Fíjate en que la asíntota total empieza subiendo (+20, por el cero en el origen), se aplana en ω = 1 por el cero, cae −40 en ω = 2 por el par complejo con su pico, y vuelve a −20 en ω = 10. Es un ejemplo clásico, resuelto paso a paso abajo.</p>
 </figure>
-
 <h3>Ejemplo resuelto clásico</h3>
 <details><summary>\(G(s)=\dfrac{20s(1+s)}{(2+0{,}6s+0{,}5s^2)(10+s)}\)</summary><div class="inner">
 <ol class="steps">
@@ -214,17 +237,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 </ol>
 <p>Cárgala en el constructor de arriba para ver cada paso.</p>
 </div></details>
-
 <h3>Resonancia del factor de segundo orden</h3>
 <p>Es lo que más se olvida al dibujar a mano. Si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de \(\omega_n\). El pico vale \(M_r=\frac{1}{2\zeta\sqrt{1-\zeta^2}}\) (en veces, no en dB) y aparece en \(\omega_r=\omega_n\sqrt{1-2\zeta^2}\), solo si ζ &lt; 0,707.</p>
 <figure class="fig">
 <p class="ft">Simulador · pico de resonancia</p>
-<div class="ctrl"><label for="rzz">ζ = <span id="rzzV" class="mono">0.30</span><input id="rzz" type="range" min="0.05" max="1" step="0.01" value="0.3"></label><div class="readout" id="rzR"></div></div>
+<div class="ctrl"><label for="rzz">ζ = <span class="mono" id="rzzV">0.30</span><input id="rzz" max="1" min="0.05" step="0.01" type="range" value="0.3"/></label><div class="readout" id="rzR"></div></div>
 <div class="plot" id="rzPlot"></div>
 <figcaption><b>\(\frac{1}{1+2\zeta s+s^2}\) con ω<sub>n</sub> = 1.</b> Discontinuo: la asíntota (0 dB y luego −40 dB/déc). La línea horizontal marca −3 dB: donde la curva la corta está el ancho de banda.</figcaption>
 <p class="try">baja ζ a 0,1: el pico pasa de 14 dB. Súbelo por encima de 0,707: el pico desaparece y la curva queda siempre por debajo de la asíntota.</p>
 </figure>
-
 <div class="box trap"><h4>Errores típicos al dibujar el Bode</h4>
 <ul>
 <li><b>No normalizar.</b> El polo \(\frac{1}{s+2}\) no empieza en 0 dB: es \(\frac{0{,}5}{1+s/2}\), así que aporta −6 dB a la ganancia.</li>
@@ -233,16 +254,18 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <li><b>Olvidar el pico</b> del par complejo cuando ζ es pequeño. Puede cambiar el MG.</li>
 </ul></div>
 </section>
-<nav class="pager" aria-label="Páginas"><a class="pg-card prev" href="frecuencia.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>T5</i>Respuesta en frecuencia</span></a><a class="pg-card next" href="nyquist.html" style="--tc:var(--c7)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>N</i>Nyquist a mano</span></a></nav>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="frecuencia.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>T5</i>Respuesta en frecuencia</span></a><a class="pg-card next" href="nyquist.html" style="--tc:var(--c7)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>N</i>Nyquist a mano</span></a></nav>
 <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
 <!--manim:ic-bode--><figure class="fig manim-fig" id="anim-ic-bode"><p class="ft">Animación · Sumar las asíntotas de Bode</p><div class="manim" data-anim="ic-bode"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
 </main>
 </div>
-<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
 <script src="assets/datos.js"></script>
 <script src="assets/facil.js?v=1"></script>
 <script src="assets/guia.js"></script>
-<script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body>
+<script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body>
 </html>

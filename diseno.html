@@ -1,21 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Diseño de compensadores · Ingeniería de Control</title>
-<meta name="description" content="Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E">
-
-
-
+<meta content="Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
 <script>
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css">
-<script src="asig-nav.js?v=20261201c" defer></script>
-
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -104,154 +101,179 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f4fd1">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Control">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head>
 <body class="pg-diseno single">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
 <header class="topbar">
-  <div class="tb-in">
-    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Ingeniería de <b>Control</b></span></a>
-    <button type="button" class="tb-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Temas</button>
-    <button type="button" class="tb-btn" id="srchBtn" aria-expanded="false" aria-controls="srchPanel">Buscar</button>
-  </div>
-  <nav class="site-nav" id="siteNav" aria-label="Páginas de la guía" hidden><div class="tng"><span class="tngl">Empezar</span><a href="empezar.html" class="tn" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a href="pid.html" class="tn" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a href="frecuencia.html" class="tn" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a href="bode.html" class="tn" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a href="nyquist.html" class="tn" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a href="margenes.html" class="tn" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a href="diseno.html" class="tn on" style="--tc:var(--c3)" aria-current="page"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a href="examenes.html" class="tn" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a href="simulacro.html" class="tn" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a href="entrena.html" class="tn" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a href="problemas.html" class="tn" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a href="examenes.html#resumen" class="tn" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a href="maqueta.html" class="tn" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a href="calculadora.html" class="tn" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a href="consultar.html" class="tn" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a href="recursos.html" class="tn" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
-  <div class="srch-panel" id="srchPanel" hidden>
-    <label for="srch" class="srch-lab">Buscar en toda la guía</label>
-    <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
-    <div id="srch-out" class="srch-out" hidden></div>
-  </div>
+<div class="tb-in">
+<a class="brand" href="index.html"><span aria-hidden="true" class="brand-dot"></span><span>Ingeniería de <b>Control</b></span></a>
+<button aria-controls="siteNav" aria-expanded="false" class="tb-btn" id="menuBtn" type="button">Temas</button>
+<button aria-controls="srchPanel" aria-expanded="false" class="tb-btn" id="srchBtn" type="button">Buscar</button>
+</div>
+<nav aria-label="Páginas de la guía" class="site-nav" hidden="" id="siteNav"><div class="tng"><span class="tngl">Empezar</span><a class="tn" href="empezar.html" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a class="tn" href="pid.html" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a class="tn" href="frecuencia.html" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a class="tn" href="bode.html" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a class="tn" href="nyquist.html" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a class="tn" href="margenes.html" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a aria-current="page" class="tn on" href="diseno.html" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a class="tn" href="examenes.html" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a class="tn" href="simulacro.html" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a class="tn" href="entrena.html" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a class="tn" href="problemas.html" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a class="tn" href="examenes.html#resumen" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a class="tn" href="maqueta.html" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a class="tn" href="calculadora.html" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a class="tn" href="consultar.html" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a class="tn" href="recursos.html" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
+<div class="srch-panel" hidden="" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" hidden="" id="srch-out"></div>
+</div>
 </header>
 <header class="phero" style="--tc:var(--c3);--tcs:var(--c3s)">
-  <div class="phero-in">
-    <span class="phero-badge" aria-hidden="true">T6</span>
-    <div class="phero-txt">
-      <p class="phero-kick">Bloque 2 · Frecuencia · página 7 de 15</p>
-      <h1>Diseño de compensadores</h1>
-      <p class="phero-desc">Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</p>
-      
-    </div>
-  </div>
-  <div class="phero-prog" aria-hidden="true"><i style="width:46.7%"></i></div>
+<div class="phero-in">
+<span aria-hidden="true" class="phero-badge">T6</span>
+<div class="phero-txt">
+<p class="phero-kick">Bloque 2 · Frecuencia · página 7 de 15</p>
+<h1>Diseño de compensadores</h1>
+<p class="phero-desc">Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</p>
+</div>
+</div>
+<div aria-hidden="true" class="phero-prog"><i style="width:46.7%"></i></div>
 </header>
 <div class="wrap" id="top">
-<nav class="toc" aria-label="Índice">
-  <div class="grp">En esta página</div>
-  <a href="#t6" style="--tc:var(--c3)">Diseño en frecuencia</a>
-  <div class="grp toc-others">Toda la guía</div>
-  <div class="toc-others"><a href="empezar.html" class="other" style="--tc:var(--c0)">Empieza aquí</a><a href="pid.html" class="other" style="--tc:var(--c2)">Sistemas controlados y PID</a><a href="frecuencia.html" class="other" style="--tc:var(--c5)">Respuesta en frecuencia</a><a href="bode.html" class="other" style="--tc:var(--c5)">Bode a mano</a><a href="nyquist.html" class="other" style="--tc:var(--c7)">Nyquist a mano</a><a href="margenes.html" class="other" style="--tc:var(--c6)">Margen de fase y de ganancia</a><a href="diseno.html" class="other here" style="--tc:var(--c3)">Diseño de compensadores</a><a href="examenes.html" class="other" style="--tc:var(--c8)">Exámenes y teoría</a><a href="simulacro.html" class="other" style="--tc:var(--c4)">Simulacro de examen</a><a href="entrena.html" class="other" style="--tc:var(--c1)">Entrena y autoevalúate</a><a href="problemas.html" class="other" style="--tc:var(--c8)">Problemas resueltos</a><a href="examenes.html#resumen" class="other" style="--tc:var(--c8)">Examen julio 2026</a><a href="maqueta.html" class="other" style="--tc:var(--c2)">Maqueta de tanques</a><a href="calculadora.html" class="other" style="--tc:var(--c8)">Calculadora</a><a href="consultar.html" class="other" style="--tc:var(--c0)">Formulario y glosario</a><a href="recursos.html" class="other" style="--tc:var(--c0)">Plan de estudio</a></div>
+<nav aria-label="Índice" class="toc">
+<div class="grp">En esta página</div>
+<a href="#t6" style="--tc:var(--c3)">Diseño en frecuencia</a>
+<div class="grp toc-others">Toda la guía</div>
+<div class="toc-others">
+<div class="grp toc-grp">Empezar</div>
+<a class="other" href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a class="other" href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp toc-grp">Temas</div>
+<a class="other" href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a class="other" href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a class="other" href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a class="other" href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a class="other" href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a aria-current="page" class="other here" href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp toc-grp">Ver y repasar</div>
+<a class="other" href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a class="other" href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<div class="grp toc-grp">Practicar</div>
+<a class="other" href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a class="other" href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a class="other" href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<div class="grp toc-grp">Exámenes resueltos</div>
+<a class="other" href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a class="other" href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a class="other" href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp toc-grp">Laboratorio</div>
+<a class="other" href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</div>
 </nav>
 <main>
 <section class="sec" style="--tc:var(--c3);--tcs:var(--c3s)">
-  <div class="sh"><span class="badge" aria-hidden="true">T6</span><div class="shx"><p class="kick">Bloque 2 · Frecuencia</p><h2 id="t6">Diseño en frecuencia</h2><p class="sub2">Compensadores de adelanto, atraso y adelanto-atraso. Ogata 7-10 a 7-13.</p></div></div>
-
-  <div class="cero">
-    <div class="label">Desde cero</div>
-    <p>El Tema 5 te dice si al sistema le falta margen de fase. Este tema te dice cómo dárselo, añadiendo un bloque llamado <b>compensador</b>. Hay dos formas. El <b>adelanto</b> le «presta» fase justo en la frecuencia de cruce: el sistema queda más rápido. El <b>atraso</b> baja la ganancia en alta frecuencia para que el cruce ocurra antes, donde la planta ya tenía fase de sobra: el sistema queda más lento, pero más tranquilo y menos ruidoso.</p>
-  </div>
-<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="iqtVjkGMdSk" aria-label="Reproducir el vídeo: Diseño de un compensador en adelanto con el diagrama de Bode"><img src="https://i.ytimg.com/vi/iqtVjkGMdSk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diseño de un compensador en adelanto con el diagrama de Bode</b><span>Ejemplo completo: φm, α, ωm y T.</span><a href="https://www.youtube.com/watch?v=iqtVjkGMdSk" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="KWec8SaFGtA" aria-label="Reproducir el vídeo: Diseño de compensadores de atraso de fase con el diagrama de Bode"><img src="https://i.ytimg.com/vi/KWec8SaFGtA/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diseño de compensadores de atraso de fase con el diagrama de Bode</b><span>Ejemplo completo: nueva ωc, β y T.</span><a href="https://www.youtube.com/watch?v=KWec8SaFGtA" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
-
-
-  <div class="chuleta">
-    <div class="label">Chuleta · notación del Ogata</div>
-    <div class="rows">
-      <div class="row"><span class="label">Adelanto (0 &lt; α &lt; 1)</span><div class="eq">\[G_c=K_c\alpha\frac{Ts+1}{\alpha Ts+1},\;\; \sin\phi_m=\frac{1-\alpha}{1+\alpha},\;\; \omega_m=\frac{1}{T\sqrt\alpha}\]</div></div>
-      <div class="row"><span class="label">Atraso (β &gt; 1)</span><div class="eq">\[G_c=K_c\beta\frac{Ts+1}{\beta Ts+1},\;\; \beta=10^{|G_1(j\omega_c)|_{dB}/20},\;\; \frac1T\approx\frac{\omega_c}{10}\]</div></div>
-      <div class="row"><span class="label">Paso 1 en los dos</span><div class="eq">\[K=K_c\alpha\;(\text{o }K_c\beta)\text{ para el error},\quad G_1=K\,G\]</div></div>
-      <div class="row"><span class="label">Nueva ω<sub>c</sub> en el adelanto</span><div class="eq">\[|G_1(j\omega_c)|_{dB}=-20\log\frac{1}{\sqrt\alpha}\]</div></div>
-    </div>
-  </div>
-
-  <figure class="fig">
-    <img src="assets/visual/teo_adelanto_alpha.png" alt="Curva que relaciona la fase máxima del adelanto con α." loading="lazy">
-    <figcaption>Cómo elegir α a partir de la fase que necesitas. Con 30° sale α = 1/3, y con 39° sale α ≈ 0,227, que es el valor del problema P1.</figcaption>
-  </figure>
-
-  <h3>Diseña tu adelanto</h3>
-  <div class="prose"><p>Mueve α (cuánta fase aporta) y ω<sub>m</sub> (dónde la aporta). La fase máxima φ<sub>m</sub> se coloca en ω<sub>m</sub>. El truco del procedimiento es poner ω<sub>m</sub> justo en la nueva frecuencia de cruce, que no es la antigua: el compensador sube la ganancia y el cruce se desplaza a la derecha.</p></div>
-  <figure class="fig">
-    <div class="ctrl">
-      <label for="la">α = <span id="laV" class="mono">0.24</span><input id="la" type="range" min="0.05" max="1" step="0.01" value="0.24"></label>
-      <label for="lw">ωm = <span id="lwV" class="mono">9.0</span> rad/s<input id="lw" type="range" min="0" max="1.6" step="0.01" value="0.954"></label>
-      <button class="btn" id="laOg">Valores del Ogata</button>
-    </div>
-    <div class="readout" id="rla"></div>
-    <div class="plot" id="pLead"></div>
-    <figcaption><b>Adelanto sobre G₁ = 40/(s(s+2))</b> (ejemplo 7-26: K<sub>v</sub> = 20, MF ≥ 50°). Rojo discontinuo: sin compensar. Azul: compensado. El objetivo de 50° está marcado en verde en la gráfica de fase.</figcaption>
-    <p class="try">deja α = 0,24 y mueve ω<sub>m</sub> a 6 rad/s, el cruce antiguo: el MF se queda corto. Ponlo en 9 rad/s y llega a 50°.</p>
-  </figure>
-
-  <h3>Diseña tu atraso</h3>
-  <div class="prose"><p>Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T. La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de fase del compensador no estropee el margen.</p></div>
-  <figure class="fig">
-    <div class="ctrl">
-      <label for="gb">β = <span id="gbV" class="mono">10.0</span><input id="gb" type="range" min="1" max="20" step="0.1" value="10"></label>
-      <label for="gz">cero 1/T = <span id="gzV" class="mono">0.100</span><input id="gz" type="range" min="-2" max="0" step="0.01" value="-1"></label>
-      <button class="btn" id="gbOg">Valores del Ogata</button>
-    </div>
-    <div class="readout" id="rgb"></div>
-    <div class="plot" id="pLag"></div>
-    <figcaption><b>Atraso sobre G₁ = 5/(s(s+1)(0,5s+1))</b> (ejemplo 7-27: K<sub>v</sub> = 5, MF ≥ 40°, MG ≥ 10 dB). Sin compensar es inestable. Objetivo de 40° marcado en verde.</figcaption>
-    <p class="try">sube el cero a 0,5: queda demasiado cerca del cruce y el retardo de fase del compensador se come el margen.</p>
-  </figure>
-
-  <h3>El procedimiento, como en el Ogata</h3>
-  <div class="figs2">
-    <div class="fig">
-      <span class="label" style="color:var(--signal)">Adelanto · ej. 7-26, p. 496</span>
-      <ol class="prose" style="padding-left:1.2em;margin:0">
-        <li>K para el error: K<sub>v</sub> = 2K = 20 → K = 10, G₁ = 40/(s(s+2)).</li>
-        <li>MF de G₁: ω<sub>c</sub> = 6,2 rad/s, MF ≈ 18°.</li>
-        <li>φ<sub>m</sub> = 50° − 18° + 5° = 37°.</li>
-        <li>α = (1 − sen 37°)/(1 + sen 37°) ≈ 0,24.</li>
-        <li>|G₁| = −6,2 dB en ω<sub>c</sub> ≈ 9 rad/s.</li>
-        <li>Cero en 1/T = 4,41; polo en 1/(αT) = 18,4.</li>
-        <li>K<sub>c</sub> = 10/0,24 = 41,7 → G<sub>c</sub> = 41,7(s+4,41)/(s+18,4).</li>
-      </ol>
-    </div>
-    <div class="fig">
-      <span class="label" style="color:var(--phase)">Atraso · ej. 7-27, p. 505</span>
-      <ol class="prose" style="padding-left:1.2em;margin:0">
-        <li>K para el error: K<sub>v</sub> = K = 5, G₁ = 5/(s(s+1)(0,5s+1)).</li>
-        <li>G₁ es inestable: MF ≈ −13° y MG ≈ −4,4 dB (Ogata lee −20° en el asintótico).</li>
-        <li>Fase objetivo: −180° + 40° + 12° = −128°, en ω ≈ 0,46 (Ogata toma 0,5).</li>
-        <li>Allí |G₁| ≈ 20 dB → β = 10.</li>
-        <li>Cero en 0,1 (una década bajo ω<sub>c</sub>), polo en 0,01.</li>
-        <li>K<sub>c</sub> = 5/10 = 0,5 → G<sub>c</sub> = 0,5(s+0,1)/(s+0,01).</li>
-        <li>Resultado exacto: MF ≈ 42° y MG ≈ 14 dB. Ogata, leyendo el Bode asintótico, da unos 40° y 11 dB.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="prose">
-    <p><b>¿Cuál elegir?</b> Si piden más velocidad o ancho de banda, adelanto. Si piden atenuar el ruido de alta frecuencia o la planta ya es rápida de sobra, atraso. Si la fase cae muy deprisa cerca del cruce, o falta más de unos 55–60°, un solo adelanto no llega: pon dos en serie, un atraso o un adelanto-atraso (sección 7-13). Lo verás en el examen de junio de 2013. Y si el enunciado pide «el mínimo compensador», prueba antes con una simple ganancia o con un PD que cancele un polo.</p>
-  </div>
-  <div class="examen"><span class="label">Cómo cae en el examen</span><p>En todos los exámenes, con 3–4 puntos: «compensador de adelanto (o de atraso) para un MF de 50° y qué MG tiene» (2015), «qué compensador pondrías para MF = 40° y atenuación en ω = 100 rad/s» (2017), «mínimo compensador para MF &gt; 90° y MG &gt; 70 dB» (2024).</p></div>
+<div class="sh"><span aria-hidden="true" class="badge">T6</span><div class="shx"><p class="kick">Bloque 2 · Frecuencia</p><h2 id="t6">Diseño en frecuencia</h2><p class="sub2">Compensadores de adelanto, atraso y adelanto-atraso. Ogata 7-10 a 7-13.</p></div></div><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Diseña tu adelanto:</b> Mueve α (cuánta fase aporta) y ω m (dónde la aporta).</li><li><b>Diseña tu atraso:</b> Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T.</li><li><b>El procedimiento, como en el Ogata:</b> ¿Cuál elegir?</li></ul><div class="go"><a href="reels.html#r-diseno-1">▶ Reels del tema →</a></div></div>
+<div class="cero">
+<div class="label">Desde cero</div>
+<p>El Tema 5 te dice si al sistema le falta margen de fase. Este tema te dice cómo dárselo, añadiendo un bloque llamado <b>compensador</b>. Hay dos formas. El <b>adelanto</b> le «presta» fase justo en la frecuencia de cruce: el sistema queda más rápido. El <b>atraso</b> baja la ganancia en alta frecuencia para que el cruce ocurra antes, donde la planta ya tenía fase de sobra: el sistema queda más lento, pero más tranquilo y menos ruidoso.</p>
+</div>
+<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Diseño de un compensador en adelanto con el diagrama de Bode" class="yt" data-yt="iqtVjkGMdSk" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/iqtVjkGMdSk/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diseño de un compensador en adelanto con el diagrama de Bode</b><span>Ejemplo completo: φm, α, ωm y T.</span><a href="https://www.youtube.com/watch?v=iqtVjkGMdSk" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Diseño de compensadores de atraso de fase con el diagrama de Bode" class="yt" data-yt="KWec8SaFGtA" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/KWec8SaFGtA/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diseño de compensadores de atraso de fase con el diagrama de Bode</b><span>Ejemplo completo: nueva ωc, β y T.</span><a href="https://www.youtube.com/watch?v=KWec8SaFGtA" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<div class="chuleta">
+<div class="label">Chuleta · notación del Ogata</div>
+<div class="rows">
+<div class="row"><span class="label">Adelanto (0 &lt; α &lt; 1)</span><div class="eq">\[G_c=K_c\alpha\frac{Ts+1}{\alpha Ts+1},\;\; \sin\phi_m=\frac{1-\alpha}{1+\alpha},\;\; \omega_m=\frac{1}{T\sqrt\alpha}\]</div></div>
+<div class="row"><span class="label">Atraso (β &gt; 1)</span><div class="eq">\[G_c=K_c\beta\frac{Ts+1}{\beta Ts+1},\;\; \beta=10^{|G_1(j\omega_c)|_{dB}/20},\;\; \frac1T\approx\frac{\omega_c}{10}\]</div></div>
+<div class="row"><span class="label">Paso 1 en los dos</span><div class="eq">\[K=K_c\alpha\;(\text{o }K_c\beta)\text{ para el error},\quad G_1=K\,G\]</div></div>
+<div class="row"><span class="label">Nueva ω<sub>c</sub> en el adelanto</span><div class="eq">\[|G_1(j\omega_c)|_{dB}=-20\log\frac{1}{\sqrt\alpha}\]</div></div>
+</div>
+</div>
+<figure class="fig">
+<img alt="Curva que relaciona la fase máxima del adelanto con α." loading="lazy" src="assets/visual/teo_adelanto_alpha.png"/>
+<figcaption>Cómo elegir α a partir de la fase que necesitas. Con 30° sale α = 1/3, y con 39° sale α ≈ 0,227, que es el valor del problema P1.</figcaption>
+</figure>
+<h3>Diseña tu adelanto</h3>
+<div class="prose"><p>Mueve α (cuánta fase aporta) y ω<sub>m</sub> (dónde la aporta). La fase máxima φ<sub>m</sub> se coloca en ω<sub>m</sub>. El truco del procedimiento es poner ω<sub>m</sub> justo en la nueva frecuencia de cruce, que no es la antigua: el compensador sube la ganancia y el cruce se desplaza a la derecha.</p></div>
+<figure class="fig">
+<div class="ctrl">
+<label for="la">α = <span class="mono" id="laV">0.24</span><input id="la" max="1" min="0.05" step="0.01" type="range" value="0.24"/></label>
+<label for="lw">ωm = <span class="mono" id="lwV">9.0</span> rad/s<input id="lw" max="1.6" min="0" step="0.01" type="range" value="0.954"/></label>
+<button class="btn" id="laOg">Valores del Ogata</button>
+</div>
+<div class="readout" id="rla"></div>
+<div class="plot" id="pLead"></div>
+<figcaption><b>Adelanto sobre G₁ = 40/(s(s+2))</b> (ejemplo 7-26: K<sub>v</sub> = 20, MF ≥ 50°). Rojo discontinuo: sin compensar. Azul: compensado. El objetivo de 50° está marcado en verde en la gráfica de fase.</figcaption>
+<p class="try">deja α = 0,24 y mueve ω<sub>m</sub> a 6 rad/s, el cruce antiguo: el MF se queda corto. Ponlo en 9 rad/s y llega a 50°.</p>
+</figure>
+<h3>Diseña tu atraso</h3>
+<div class="prose"><p>Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T. La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de fase del compensador no estropee el margen.</p></div>
+<figure class="fig">
+<div class="ctrl">
+<label for="gb">β = <span class="mono" id="gbV">10.0</span><input id="gb" max="20" min="1" step="0.1" type="range" value="10"/></label>
+<label for="gz">cero 1/T = <span class="mono" id="gzV">0.100</span><input id="gz" max="0" min="-2" step="0.01" type="range" value="-1"/></label>
+<button class="btn" id="gbOg">Valores del Ogata</button>
+</div>
+<div class="readout" id="rgb"></div>
+<div class="plot" id="pLag"></div>
+<figcaption><b>Atraso sobre G₁ = 5/(s(s+1)(0,5s+1))</b> (ejemplo 7-27: K<sub>v</sub> = 5, MF ≥ 40°, MG ≥ 10 dB). Sin compensar es inestable. Objetivo de 40° marcado en verde.</figcaption>
+<p class="try">sube el cero a 0,5: queda demasiado cerca del cruce y el retardo de fase del compensador se come el margen.</p>
+</figure>
+<h3>El procedimiento, como en el Ogata</h3>
+<div class="figs2">
+<div class="fig">
+<span class="label" style="color:var(--signal)">Adelanto · ej. 7-26, p. 496</span>
+<ol class="prose" style="padding-left:1.2em;margin:0">
+<li>K para el error: K<sub>v</sub> = 2K = 20 → K = 10, G₁ = 40/(s(s+2)).</li>
+<li>MF de G₁: ω<sub>c</sub> = 6,2 rad/s, MF ≈ 18°.</li>
+<li>φ<sub>m</sub> = 50° − 18° + 5° = 37°.</li>
+<li>α = (1 − sen 37°)/(1 + sen 37°) ≈ 0,24.</li>
+<li>|G₁| = −6,2 dB en ω<sub>c</sub> ≈ 9 rad/s.</li>
+<li>Cero en 1/T = 4,41; polo en 1/(αT) = 18,4.</li>
+<li>K<sub>c</sub> = 10/0,24 = 41,7 → G<sub>c</sub> = 41,7(s+4,41)/(s+18,4).</li>
+</ol>
+</div>
+<div class="fig">
+<span class="label" style="color:var(--phase)">Atraso · ej. 7-27, p. 505</span>
+<ol class="prose" style="padding-left:1.2em;margin:0">
+<li>K para el error: K<sub>v</sub> = K = 5, G₁ = 5/(s(s+1)(0,5s+1)).</li>
+<li>G₁ es inestable: MF ≈ −13° y MG ≈ −4,4 dB (Ogata lee −20° en el asintótico).</li>
+<li>Fase objetivo: −180° + 40° + 12° = −128°, en ω ≈ 0,46 (Ogata toma 0,5).</li>
+<li>Allí |G₁| ≈ 20 dB → β = 10.</li>
+<li>Cero en 0,1 (una década bajo ω<sub>c</sub>), polo en 0,01.</li>
+<li>K<sub>c</sub> = 5/10 = 0,5 → G<sub>c</sub> = 0,5(s+0,1)/(s+0,01).</li>
+<li>Resultado exacto: MF ≈ 42° y MG ≈ 14 dB. Ogata, leyendo el Bode asintótico, da unos 40° y 11 dB.</li>
+</ol>
+</div>
+</div>
+<div class="prose">
+<p><b>¿Cuál elegir?</b> Si piden más velocidad o ancho de banda, adelanto. Si piden atenuar el ruido de alta frecuencia o la planta ya es rápida de sobra, atraso. Si la fase cae muy deprisa cerca del cruce, o falta más de unos 55–60°, un solo adelanto no llega: pon dos en serie, un atraso o un adelanto-atraso (sección 7-13). Lo verás en el examen de junio de 2013. Y si el enunciado pide «el mínimo compensador», prueba antes con una simple ganancia o con un PD que cancele un polo.</p>
+</div>
+<div class="examen"><span class="label">Cómo cae en el examen</span><p>En todos los exámenes, con 3–4 puntos: «compensador de adelanto (o de atraso) para un MF de 50° y qué MG tiene» (2015), «qué compensador pondrías para MF = 40° y atenuación en ω = 100 rad/s» (2017), «mínimo compensador para MF &gt; 90° y MG &gt; 70 dB» (2024).</p></div>
 </section>
-<nav class="pager" aria-label="Páginas"><a class="pg-card prev" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>MF</i>Margen de fase y de ganancia</span></a><a class="pg-card next" href="examenes.html" style="--tc:var(--c8)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>EX</i>Exámenes y teoría</span></a></nav>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>MF</i>Margen de fase y de ganancia</span></a><a class="pg-card next" href="examenes.html" style="--tc:var(--c8)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>EX</i>Exámenes y teoría</span></a></nav>
 <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
 <!--manim:ic-dis--><figure class="fig manim-fig" id="anim-ic-dis"><p class="ft">Animación · Compensador de adelanto</p><div class="manim" data-anim="ic-dis"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
 </main>
 </div>
-<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
 <script src="assets/datos.js"></script>
 <script src="assets/facil.js?v=1"></script>
 <script src="assets/guia.js"></script>
-<script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body>
+<script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body>
 </html>
