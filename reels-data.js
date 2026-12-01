@@ -1,1166 +1,220 @@
-/* Reels generados a partir del desarrollo teórico de cada tema. */
+/* Reels de Ingeniería de Control, escritos a mano: escenas, cálculos de ejemplo y guion de voz (say). */
+(function () {
+var PI = Math.PI;
+function nf(v, d) { return v.toFixed(d).replace('.', ',').replace('-', '−'); }
+/* L(jω) de un cociente de polinomios (coeficientes de mayor a menor grado) */
+function pol(c, w) { var re = 0, im = 0; for (var i = 0; i < c.length; i++) { var r = re * 0 - im * w, m = re * w + im * 0; re = r + c[i]; im = m; } return [re, im]; }
+function tf(n, d) { return function (w) { var a = pol(n, w), b = pol(d, w), q = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / q, (a[1] * b[0] - a[0] * b[1]) / q]; }; }
+function esc(z, k) { return [z[0] * k, z[1] * k]; }
+function so(zeta, wn, t) { var wd = wn * Math.sqrt(1 - zeta * zeta); return 1 - Math.exp(-zeta * wn * t) * (Math.cos(wd * t) + zeta * wn / wd * Math.sin(wd * t)); }
+var L1 = tf([4], [1, 2, 0]), L2 = tf([1], [0.5, 1.5, 1, 0]), L3 = tf([5], [1, 7, 6, 0]), LJ = tf([5], [1, 1, 0]);
 window.REELS = [
-{
-"id": "pid-1",
-"tema": "Sistemas controlados",
-"title": "Primer orden: la constante de tiempo",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Primer orden: la constante de tiempo",
-"sub": "El sistema más simple tiene un solo polo, en s = −1/τ.",
-"d": 6,
-"cap": "El sistema más simple tiene un solo polo, en s = −1/τ.",
-"say": "Vamos con primer orden: la constante de tiempo. El sistema más simple tiene un solo polo, en s = −1/τ. Responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del camino, y a los 4τ, el 98 %."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"El sistema más simple tiene un solo polo, en s = −1/τ.",
-"Responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del camino, y…",
-"Un depósito que se llena o un horno que se calienta se comportan así."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el sistema más simple tiene un solo polo, en s = −1/τ. La segunda: responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del camino, y a los 4τ, el 98 %. Y la tercera: un depósito que se llena o un horno que se calienta se comportan así."
-},
-{
-"t": "end",
-"items": [
-"El sistema más simple tiene un solo polo, en s = −1/τ.",
-"Responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del…",
-"Un depósito que se llena o un horno que se calienta se comportan así."
-],
-"d": 7,
-"say": "Repasemos. El sistema más simple tiene un solo polo, en s = −1/τ. Responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del camino, y a los 4τ, el 98 %. Con esto ya tienes lo importante de primer orden: la constante de tiempo."
-}
-]
-},
-{
-"id": "pid-2",
-"tema": "Sistemas controlados",
-"title": "Segundo orden: amortiguamiento y oscilación",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Segundo orden: amortiguamiento y oscilación",
-"sub": "Con dos polos aparece la oscilación.",
-"d": 6,
-"cap": "Con dos polos aparece la oscilación.",
-"say": "Vamos con segundo orden: amortiguamiento y oscilación. Con dos polos aparece la oscilación. Si los polos son complejos, s = −ζω n ± jω d, la respuesta se pasa de la consigna y oscila."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Con dos polos aparece la oscilación.",
-"Si los polos son complejos, s = −ζω n ± jω d , la respuesta se pasa de la consigna y oscila.",
-"El amortiguamiento ζ (entre 0 y 1) fija cuánto oscila: con ζ pequeño, mucho."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: con dos polos aparece la oscilación. La segunda: si los polos son complejos, s = −ζω n ± jω d, la respuesta se pasa de la consigna y oscila. Y la tercera: el amortiguamiento ζ (entre 0 y 1) fija cuánto oscila: con ζ pequeño, mucho."
-},
-{
-"t": "end",
-"items": [
-"Con dos polos aparece la oscilación.",
-"Si los polos son complejos, s = −ζω n ± jω d , la respuesta se pasa de la consigna y…",
-"El amortiguamiento ζ (entre 0 y 1) fija cuánto oscila: con ζ pequeño, mucho."
-],
-"d": 7,
-"say": "Repasemos. Con dos polos aparece la oscilación. Si los polos son complejos, s = −ζω n ± jω d, la respuesta se pasa de la consigna y oscila. Con esto ya tienes lo importante de segundo orden: amortiguamiento y oscilación."
-}
-]
-},
-{
-"id": "pid-3",
-"tema": "Sistemas controlados",
-"title": "Error permanente: el tipo del sistema",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Error permanente: el tipo del sistema",
-"sub": "Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo .",
-"d": 6,
-"cap": "Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo .",
-"say": "Vamos con error permanente: el tipo del sistema. Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo. Un tipo 0 sigue un escalón con error 1/(1+K p ), y una rampa no la puede seguir."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo .",
-"Un tipo 0 sigue un escalón con error 1/(1+K p ), y una rampa no la puede seguir.",
-"Un tipo 1 sigue el escalón sin error y la rampa con error 1/K v ."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo. La segunda: un tipo 0 sigue un escalón con error 1/(1+K p ), y una rampa no la puede seguir. Y la tercera: un tipo 1 sigue el escalón sin error y la rampa con error 1/K v."
-},
-{
-"t": "end",
-"items": [
-"Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el…",
-"Un tipo 0 sigue un escalón con error 1/(1+K p ), y una rampa no la puede seguir.",
-"Un tipo 1 sigue el escalón sin error y la rampa con error 1/K v ."
-],
-"d": 7,
-"say": "Repasemos. Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo. Un tipo 0 sigue un escalón con error 1/(1+K p ), y una rampa no la puede seguir. Con esto ya tienes lo importante de error permanente: el tipo del sistema."
-}
-]
-},
-{
-"id": "pid-4",
-"tema": "Sistemas controlados",
-"title": "Windup: integral + actuador saturado",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Windup: integral + actuador saturado",
-"sub": "El actuador tiene límites: una válvula no se abre más del 100 %.",
-"d": 6,
-"cap": "El actuador tiene límites: una válvula no se abre más del 100 %.",
-"say": "Vamos con windup: integral + actuador saturado. El actuador tiene límites: una válvula no se abre más del 100 %. Si la señal de control se satura, el error baja más despacio de lo que el controlador espera, pero la integral lo sigue sumando."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"El actuador tiene límites: una válvula no se abre más del 100 %.",
-"Si la señal de control se satura, el error baja más despacio de lo que el controlador espera…",
-"Cuando la salida por fin llega a la consigna, la integral está «cargada» y empuja de más…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el actuador tiene límites: una válvula no se abre más del 100 %. La segunda: si la señal de control se satura, el error baja más despacio de lo que el controlador espera, pero la integral lo sigue sumando. Y la tercera: cuando la salida por fin llega a la consigna, la integral está «cargada» y empuja de más: sobrepico grande y recuperación lenta."
-},
-{
-"t": "end",
-"items": [
-"El actuador tiene límites: una válvula no se abre más del 100 %.",
-"Si la señal de control se satura, el error baja más despacio de lo que el controlador…",
-"Cuando la salida por fin llega a la consigna, la integral está «cargada» y empuja de…"
-],
-"d": 7,
-"say": "Repasemos. El actuador tiene límites: una válvula no se abre más del 100 %. Si la señal de control se satura, el error baja más despacio de lo que el controlador espera, pero la integral lo sigue sumando. Con esto ya tienes lo importante de windup: integral + actuador saturado."
-}
-]
-},
-{
-"id": "pid-5",
-"tema": "Sistemas controlados",
-"title": "Setpoint en escalón: la patada derivativa",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Setpoint en escalón: la patada derivativa",
-"sub": "Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de…",
-"d": 6,
-"cap": "Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control.",
-"say": "Vamos con setpoint en escalón: la patada derivativa. Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control. Ogata lo llama «patada en el punto de consigna»."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico…",
-"Ogata lo llama «patada en el punto de consigna».",
-"La P también da un salto brusco."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control. La segunda: ogata lo llama «patada en el punto de consigna». Y la tercera: la P también da un salto brusco."
-},
-{
-"t": "end",
-"items": [
-"Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un…",
-"Ogata lo llama «patada en el punto de consigna».",
-"La P también da un salto brusco."
-],
-"d": 7,
-"say": "Repasemos. Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control. Ogata lo llama «patada en el punto de consigna». Con esto ya tienes lo importante de setpoint en escalón: la patada derivativa."
-}
-]
-},
-{
-"id": "pid-6",
-"tema": "Sistemas controlados",
-"title": "ZN en lazo abierto: la curva de reacción",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "ZN en lazo abierto: la curva de reacción",
-"sub": "Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de inflexión de la curva en S.",
-"d": 6,
-"cap": "Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de inflexión de la curva en S.",
-"say": "Vamos con ZN en lazo abierto: la curva de reacción. Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de inflexión de la curva en S. Donde la tangente corta el 0 está el retardo aparente L; donde alcanza el valor final, L + T."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de…",
-"Donde la tangente corta el 0 está el retardo aparente L; donde alcanza el valor final, L + T.",
-"Sirve cuando la respuesta no oscila y la planta no tiene integradores."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de inflexión de la curva en S. La segunda: donde la tangente corta el 0 está el retardo aparente L; donde alcanza el valor final, L + T. Y la tercera: sirve cuando la respuesta no oscila y la planta no tiene integradores."
-},
-{
-"t": "end",
-"items": [
-"Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de…",
-"Donde la tangente corta el 0 está el retardo aparente L; donde alcanza el valor final…",
-"Sirve cuando la respuesta no oscila y la planta no tiene integradores."
-],
-"d": 7,
-"say": "Repasemos. Se aplica un escalón a la planta sin controlador y se dibuja la tangente en el punto de inflexión de la curva en S. Donde la tangente corta el 0 está el retardo aparente L; donde alcanza el valor final, L + T. Con esto ya tienes lo importante de ZN en lazo abierto: la curva de reacción."
-}
-]
-},
-{
-"id": "pid-7",
-"tema": "Sistemas controlados",
-"title": "ZN en lazo cerrado: la ganancia crítica",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "ZN en lazo cerrado: la ganancia crítica",
-"sub": "Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la ganancia crítica K cr , y el…",
-"d": 6,
-"cap": "Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la ganancia crítica K cr , y el periodo de la oscilación es P cr…",
-"say": "Vamos con ZN en lazo cerrado: la ganancia crítica. Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la ganancia crítica K cr, y el periodo de la oscilación es P cr. Sobre el papel, K cr sale del criterio de Routh (la fila que se anula) y la frecuencia, de la ecuación auxiliar."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la…",
-"Sobre el papel, K cr sale del criterio de Routh (la fila que se anula) y la frecuencia, de la…",
-"Para 1/(s+1)³ se obtiene K cr = 8 y ω cr = √3 rad/s, así que P cr = 3,63 s."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la ganancia crítica K cr, y el periodo de la oscilación es P cr. La segunda: sobre el papel, K cr sale del criterio de Routh (la fila que se anula) y la frecuencia, de la ecuación auxiliar. Y la tercera: para 1/(s+1)³ se obtiene K cr = 8 y ω cr = √3 rad/s, así que P cr = 3,63 s."
-},
-{
-"t": "end",
-"items": [
-"Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la…",
-"Sobre el papel, K cr sale del criterio de Routh (la fila que se anula) y la frecuencia…",
-"Para 1/(s+1)³ se obtiene K cr = 8 y ω cr = √3 rad/s, así que P cr = 3,63 s."
-],
-"d": 7,
-"say": "Repasemos. Con solo acción P, se sube K p hasta que la salida oscila de forma sostenida: esa es la ganancia crítica K cr, y el periodo de la oscilación es P cr. Sobre el papel, K cr sale del criterio de Routh (la fila que se anula) y la frecuencia, de la ecuación auxiliar. Con esto ya tienes lo importante de ZN en lazo cerrado: la ganancia crítica."
-}
-]
-},
-{
-"id": "pid-8",
-"tema": "Sistemas controlados",
-"title": "Método del relé",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Método del relé",
-"sub": "Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund propusieron cambiar el controlador…",
-"d": 6,
-"cap": "Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund propusieron cambiar el controlador por un relé , un interruptor…",
-"say": "Vamos con método del relé. Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund propusieron cambiar el controlador por un relé, un interruptor que da +d o −d según el signo del error. El lazo entra solo en un ciclo límite de amplitud pequeña y controlada, justo en la frecuencia donde la fase vale −180°."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund…",
-"El lazo entra solo en un ciclo límite de amplitud pequeña y controlada, justo en la frecuencia…",
-"Midiendo su amplitud a y su periodo se obtiene K u ≈ 4d/(πa)."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund propusieron cambiar el controlador por un relé, un interruptor que da +d o −d según el signo del error. La segunda: el lazo entra solo en un ciclo límite de amplitud pequeña y controlada, justo en la frecuencia donde la fase vale −180°. Y la tercera: midiendo su amplitud a y su periodo se obtiene K u ≈ 4d/(πa)."
-},
-{
-"t": "end",
-"items": [
-"Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund…",
-"El lazo entra solo en un ciclo límite de amplitud pequeña y controlada, justo en la…",
-"Midiendo su amplitud a y su periodo se obtiene K u ≈ 4d/(πa)."
-],
-"d": 7,
-"say": "Repasemos. Llevar una planta real al borde de la inestabilidad es arriesgado. Åström y Hägglund propusieron cambiar el controlador por un relé, un interruptor que da +d o −d según el signo del error. El lazo entra solo en un ciclo límite de amplitud pequeña y controlada, justo en la frecuencia donde la fase vale −180°. Con esto ya tienes lo importante de método del relé."
-}
-]
-},
-{
-"id": "pid-9",
-"tema": "Sistemas controlados",
-"title": "Asignación de polos (PI a una planta de primer…",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Asignación de polos (PI a una planta de primer orden)",
-"sub": "Aquí no se ensaya nada: se calcula.",
-"d": 6,
-"cap": "Aquí no se ensaya nada: se calcula.",
-"say": "Vamos con asignación de polos (PI a una planta de primer orden). Aquí no se ensaya nada: se calcula. Con G = K/(τs+1) y un PI, el lazo cerrado es de segundo orden."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Aquí no se ensaya nada: se calcula.",
-"Con G = K/(τs+1) y un PI, el lazo cerrado es de segundo orden.",
-"Del sobrepico pedido sacas ζ, del tiempo de establecimiento sacas ω n , e igualas coeficientes…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: aquí no se ensaya nada: se calcula. La segunda: con G = K/(τs+1) y un PI, el lazo cerrado es de segundo orden. Y la tercera: del sobrepico pedido sacas ζ, del tiempo de establecimiento sacas ω n, e igualas coeficientes con la ecuación característica."
-},
-{
-"t": "end",
-"items": [
-"Aquí no se ensaya nada: se calcula.",
-"Con G = K/(τs+1) y un PI, el lazo cerrado es de segundo orden.",
-"Del sobrepico pedido sacas ζ, del tiempo de establecimiento sacas ω n , e igualas…"
-],
-"d": 7,
-"say": "Repasemos. Aquí no se ensaya nada: se calcula. Con G = K/(τs+1) y un PI, el lazo cerrado es de segundo orden. Con esto ya tienes lo importante de asignación de polos (PI a una planta de primer orden)."
-}
-]
-},
-{
-"id": "pid-10",
-"tema": "Sistemas controlados",
-"title": "Feedforward",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Feedforward",
-"sub": "Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0.",
-"d": 6,
-"cap": "Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0.",
-"say": "Vamos con feedforward. Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0. Feedforward y feedback van juntos: el primero corrige rápido lo que se mide y el segundo corrige los errores de modelo y las perturbaciones que no se miden."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0.",
-"Feedforward y feedback van juntos: el primero corrige rápido lo que se mide y el segundo…",
-"Si G p tiene más retardo que G d , la inversa exacta no es realizable y se usa solo la…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0. La segunda: feedforward y feedback van juntos: el primero corrige rápido lo que se mide y el segundo corrige los errores de modelo y las perturbaciones que no se miden. Y la tercera: si G p tiene más retardo que G d, la inversa exacta no es realizable y se usa solo la ganancia estática."
-},
-{
-"t": "end",
-"items": [
-"Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0.",
-"Feedforward y feedback van juntos: el primero corrige rápido lo que se mide y el…",
-"Si G p tiene más retardo que G d , la inversa exacta no es realizable y se usa solo la…"
-],
-"d": 7,
-"say": "Repasemos. Con y = G p ·u + G d ·d, para que d no llegue a y hay que imponer G p ·G ff + G d = 0. Feedforward y feedback van juntos: el primero corrige rápido lo que se mide y el segundo corrige los errores de modelo y las perturbaciones que no se miden. Con esto ya tienes lo importante de feedforward."
-}
-]
-},
-{
-"id": "pid-11",
-"tema": "Sistemas controlados",
-"title": "Cascada",
-"link": "pid.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Sistemas controlados",
-"text": "Cascada",
-"sub": "Dos lazos anidados.",
-"d": 6,
-"cap": "Dos lazos anidados.",
-"say": "Vamos con cascada. Dos lazos anidados. El controlador primario mide la variable principal y le da la consigna al secundario, que controla una variable intermedia más rápida."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Dos lazos anidados.",
-"El controlador primario mide la variable principal y le da la consigna al secundario, que…",
-"Por ejemplo, la temperatura fija la consigna de caudal y el lazo de caudal mueve la válvula."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: dos lazos anidados. La segunda: el controlador primario mide la variable principal y le da la consigna al secundario, que controla una variable intermedia más rápida. Y la tercera: por ejemplo, la temperatura fija la consigna de caudal y el lazo de caudal mueve la válvula."
-},
-{
-"t": "end",
-"items": [
-"Dos lazos anidados.",
-"El controlador primario mide la variable principal y le da la consigna al secundario…",
-"Por ejemplo, la temperatura fija la consigna de caudal y el lazo de caudal mueve la…"
-],
-"d": 7,
-"say": "Repasemos. Dos lazos anidados. El controlador primario mide la variable principal y le da la consigna al secundario, que controla una variable intermedia más rápida. Con esto ya tienes lo importante de cascada."
-}
-]
-},
-{
-"id": "frecuencia-1",
-"tema": "Respuesta en…",
-"title": "La senoide de entrada y la de salida",
-"link": "frecuencia.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Respuesta en…",
-"text": "La senoide de entrada y la de salida",
-"sub": "Un sistema lineal estable devuelve una senoide de la misma frecuencia .",
-"d": 6,
-"cap": "Un sistema lineal estable devuelve una senoide de la misma frecuencia .",
-"say": "Vamos con la senoide de entrada y la de salida. Un sistema lineal estable devuelve una senoide de la misma frecuencia. Solo cambian la amplitud, multiplicada por |G(jω)|, y la fase, desplazada ∠G(jω)."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Un sistema lineal estable devuelve una senoide de la misma frecuencia .",
-"Solo cambian la amplitud, multiplicada por |G(jω)|, y la fase, desplazada ∠G(jω).",
-"Para calcularlo: sustituye s = jω, calcula el módulo (raíz de real² + imaginaria²) y el…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: un sistema lineal estable devuelve una senoide de la misma frecuencia. La segunda: solo cambian la amplitud, multiplicada por |G(jω)|, y la fase, desplazada ∠G(jω). Y la tercera: para calcularlo: sustituye s = jω, calcula el módulo (raíz de real² + imaginaria²) y el argumento (arcotangente, atento al cuadrante)."
-},
-{
-"t": "end",
-"items": [
-"Un sistema lineal estable devuelve una senoide de la misma frecuencia .",
-"Solo cambian la amplitud, multiplicada por |G(jω)|, y la fase, desplazada ∠G(jω).",
-"Para calcularlo: sustituye s = jω, calcula el módulo (raíz de real² + imaginaria²) y el…"
-],
-"d": 7,
-"say": "Repasemos. Un sistema lineal estable devuelve una senoide de la misma frecuencia. Solo cambian la amplitud, multiplicada por |G(jω)|, y la fase, desplazada ∠G(jω). Con esto ya tienes lo importante de la senoide de entrada y la de salida."
-}
-]
-},
-{
-"id": "frecuencia-2",
-"tema": "Respuesta en…",
-"title": "Bode y márgenes",
-"link": "frecuencia.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Respuesta en…",
-"text": "Bode y márgenes",
-"sub": "El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica.",
-"d": 6,
-"cap": "El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica.",
-"say": "Vamos con bode y márgenes. El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica. Cada polo resta 20 dB/década y 90°; cada cero los suma; un integrador 1/s es una recta de −20 dB/década con fase constante −90°."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica.",
-"Cada polo resta 20 dB/década y 90°; cada cero los suma; un integrador 1/s es una recta de −20…",
-"Los márgenes miden lo lejos que está el lazo de la inestabilidad."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica. La segunda: cada polo resta 20 dB/década y 90°; cada cero los suma; un integrador 1/s es una recta de −20 dB/década con fase constante −90°. Y la tercera: los márgenes miden lo lejos que está el lazo de la inestabilidad."
-},
-{
-"t": "end",
-"items": [
-"El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica.",
-"Cada polo resta 20 dB/década y 90°; cada cero los suma; un integrador 1/s es una recta…",
-"Los márgenes miden lo lejos que está el lazo de la inestabilidad."
-],
-"d": 7,
-"say": "Repasemos. El Bode dibuja |G(jω)| en dB y ∠G(jω) en grados, con ω en escala logarítmica. Cada polo resta 20 dB/década y 90°; cada cero los suma; un integrador 1/s es una recta de −20 dB/década con fase constante −90°. Con esto ya tienes lo importante de bode y márgenes."
-}
-]
-},
-{
-"id": "frecuencia-3",
-"tema": "Respuesta en…",
-"title": "Nyquist",
-"link": "frecuencia.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Respuesta en…",
-"text": "Nyquist",
-"sub": "Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y cuenta las vueltas alrededor…",
-"d": 6,
-"cap": "Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y cuenta las vueltas alrededor del punto −1.",
-"say": "Vamos con nyquist. Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y cuenta las vueltas alrededor del punto −1. Si el lazo abierto es estable, el cerrado es estable cuando la curva no rodea −1."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y…",
-"Si el lazo abierto es estable, el cerrado es estable cuando la curva no rodea −1.",
-"El MG es la inversa de lo que mide el corte con el eje real negativo; el MF, el ángulo donde…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y cuenta las vueltas alrededor del punto −1. La segunda: si el lazo abierto es estable, el cerrado es estable cuando la curva no rodea −1. Y la tercera: el MG es la inversa de lo que mide el corte con el eje real negativo; el MF, el ángulo donde la curva corta la circunferencia unidad."
-},
-{
-"t": "end",
-"items": [
-"Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las…",
-"Si el lazo abierto es estable, el cerrado es estable cuando la curva no rodea −1.",
-"El MG es la inversa de lo que mide el corte con el eje real negativo; el MF, el ángulo…"
-],
-"d": 7,
-"say": "Repasemos. Nyquist dibuja L(jω) en el plano complejo (la flecha del T0, para todas las frecuencias) y cuenta las vueltas alrededor del punto −1. Si el lazo abierto es estable, el cerrado es estable cuando la curva no rodea −1. Con esto ya tienes lo importante de nyquist."
-}
-]
-},
-{
-"id": "bode-1",
-"tema": "Diagrama de Bode a…",
-"title": "Diagrama de Bode a mano, paso a paso en 30 s",
-"link": "bode.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Bode a…",
-"text": "Diagrama de Bode a mano, paso a paso en 30 s",
-"sub": "El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una…",
-"d": 6,
-"cap": "El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una década ).",
-"say": "En un minuto, lo esencial de diagrama de Bode a mano, paso a paso. El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una década ). Arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala…",
-"Arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|.",
-"Abajo, cuánto retrasa, en grados: ∠G(jω)."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una década ). La segunda: arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|. Y la tercera: abajo, cuánto retrasa, en grados: ∠G(jω)."
-},
-{
-"t": "end",
-"items": [
-"El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala…",
-"Arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|.",
-"Abajo, cuánto retrasa, en grados: ∠G(jω)."
-],
-"d": 7,
-"say": "Repasemos. El Bode son dos gráficas que comparten el eje horizontal, la frecuencia ω en escala logarítmica (cada marca es ×10, una década ). Arriba, cuánto amplifica el sistema, en decibelios: 20·log|G(jω)|. Con esto ya tienes lo importante de diagrama de Bode a mano, paso a paso."
-}
-]
-},
-{
-"id": "bode-3",
-"tema": "Diagrama de Bode a…",
-"title": "La receta",
-"link": "bode.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Bode a…",
-"text": "La receta",
-"sub": "",
-"d": 6,
-"cap": "",
-"say": "Vamos con la receta."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"Pon G(jω) en forma de Bode. Saca factor común en cada paréntesis para que quede…",
-"Ordena las esquinas (los 1/T y los ω_{n}) de menor a mayor y márcalas en el eje.",
-"Recta de baja frecuencia: 20log K_{B}-20Nlogω. Con N integradores tiene pendiente -20N dB/déc…",
-"En cada esquina cambia la pendiente: −20 dB/déc por cada polo, +20 por cada cero, −40 por cada…"
-],
-"d": 13,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, pon G(jω) en forma de Bode. Saca factor común en cada paréntesis para que quede (1+jω/esquina). Lo que sale fuera es la ganancia de Bode K_{B}. Ejemplo: 40/(s(s+2))=20/(s(1+s/2)), así que K_{B}=20 (26 dB). Después, ordena las esquinas (los 1/T y los ω_{n}) de menor a mayor y márcalas en el eje. Luego, recta de baja frecuencia: 20log K_{B}-20Nlogω. Con N integradores tiene pendiente -20N dB/déc y vale 20log K_{B} en ω = 1 (prolóngala si ω = 1 cae después de alguna esquina). Y por último, en cada esquina cambia la pendiente: −20 dB/déc por cada polo, +20 por cada cero, −40 por cada par complejo."
-},
-{
-"t": "end",
-"items": [
-"Pon G(jω) en forma de Bode. Saca factor común en cada paréntesis para que quede…",
-"Ordena las esquinas (los 1/T y los ω_{n}) de menor a mayor y márcalas en el eje.",
-"Recta de baja frecuencia: 20log K_{B}-20Nlogω. Con N integradores tiene pendiente -20N…"
-],
-"d": 7,
-"say": "Repasemos. Ordena las esquinas (los 1/T y los ω_{n}) de menor a mayor y márcalas en el eje. Recta de baja frecuencia: 20log K_{B}-20Nlogω. Con N integradores tiene pendiente -20N dB/déc y vale 20log K_{B} en ω = 1 (prolóngala si ω = 1 cae después de alguna esquina). Con esto ya tienes lo importante de la receta."
-}
-]
-},
-{
-"id": "bode-4",
-"tema": "Diagrama de Bode a…",
-"title": "Ejemplo resuelto clásico",
-"link": "bode.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Bode a…",
-"text": "Ejemplo resuelto clásico",
-"sub": "",
-"d": 6,
-"cap": "",
-"say": "Vamos con ejemplo resuelto clásico."
-},
-{
-"t": "text",
-"head": "G(s)=(20s(1+s))/((2+0,6s+0,5s^{2})(10+s))",
-"body": "Forma de Bode.",
-"d": 8,
-"cap": "La demostración completa está en el tema.",
-"say": "¿Y de dónde sale esto? Forma de Bode. Saca el 2 del primer paréntesis y el 10 del segundo: G=20/(2·10)·(jω(1+jω))/((1+0,3jω+0,25(jω)^{2})(1+jω/10)). Si quieres la demostración completa, la tienes en el tema."
-}
-]
-},
-{
-"id": "bode-5",
-"tema": "Diagrama de Bode a…",
-"title": "Resonancia del factor de segundo orden",
-"link": "bode.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Bode a…",
-"text": "Resonancia del factor de segundo orden",
-"sub": "Es lo que más se olvida al dibujar a mano.",
-"d": 6,
-"cap": "Es lo que más se olvida al dibujar a mano.",
-"say": "Vamos con resonancia del factor de segundo orden. Es lo que más se olvida al dibujar a mano. Si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de ω_{n}."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Es lo que más se olvida al dibujar a mano.",
-"Si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de ω_{n}.",
-"El pico vale M_{r}=1/(2ζ√(1-ζ^{2})) (en veces, no en dB) y aparece en ω_{r}=ω_{n}√(1-2ζ^{2})…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: es lo que más se olvida al dibujar a mano. La segunda: si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de ω_{n}. Y la tercera: el pico vale M_{r}=1/(2ζ√(1-ζ^{2})) (en veces, no en dB) y aparece en ω_{r}=ω_{n}√(1-2ζ^{2}), solo si ζ < 0,707."
-},
-{
-"t": "text",
-"head": "Cuidado",
-"body": "Errores típicos al dibujar el Bode No normalizar. El polo 1/(s+2) no empieza en 0 dB: es 0,5/(1+s/2), así que aporta −6 dB a la ganancia. Situar mal la recta del integrador. Pasa por 20log K_{B} en ω = 1, no…",
-"d": 9,
-"cap": "Es de los errores que más puntos cuestan.",
-"say": "Ojo, porque aquí es donde más se falla. Errores típicos al dibujar el Bode No normalizar. El polo 1/(s+2) no empieza en 0 dB: es 0,5/(1+s/2), así que aporta −6 dB a la ganancia."
-},
-{
-"t": "end",
-"items": [
-"Es lo que más se olvida al dibujar a mano.",
-"Si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de ω_{n}.",
-"El pico vale M_{r}=1/(2ζ√(1-ζ^{2})) (en veces, no en dB) y aparece en…"
-],
-"d": 7,
-"say": "Repasemos. Es lo que más se olvida al dibujar a mano. Si ζ es pequeño, la curva real sube muy por encima de la asíntota justo antes de ω_{n}. Con esto ya tienes lo importante de resonancia del factor de segundo orden."
-}
-]
-},
-{
-"id": "nyquist-1",
-"tema": "Diagrama de Nyquist a…",
-"title": "Diagrama de Nyquist a mano, paso a paso en 30 s",
-"link": "nyquist.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Nyquist a…",
-"text": "Diagrama de Nyquist a mano, paso a paso en 30 s",
-"sub": "El Bode dibuja el módulo y la fase por separado.",
-"d": 6,
-"cap": "El Bode dibuja el módulo y la fase por separado.",
-"say": "En un minuto, lo esencial de diagrama de Nyquist a mano, paso a paso. El Bode dibuja el módulo y la fase por separado. El Nyquist (también llamado diagrama polar ) dibuja la misma información en una sola curva : para cada ω, el número complejo L(jω) es una flecha con longitud |L| y ángulo ∠L."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"El Bode dibuja el módulo y la fase por separado.",
-"El Nyquist (también llamado diagrama polar ) dibuja la misma información en una sola curva …",
-"La curva es el camino que recorre la punta de esa flecha cuando ω va de 0 a ∞."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el Bode dibuja el módulo y la fase por separado. La segunda: el Nyquist (también llamado diagrama polar ) dibuja la misma información en una sola curva : para cada ω, el número complejo L(jω) es una flecha con longitud |L| y ángulo ∠L. Y la tercera: la curva es el camino que recorre la punta de esa flecha cuando ω va de 0 a ∞."
-},
-{
-"t": "end",
-"items": [
-"El Bode dibuja el módulo y la fase por separado.",
-"El Nyquist (también llamado diagrama polar ) dibuja la misma información en una sola…",
-"La curva es el camino que recorre la punta de esa flecha cuando ω va de 0 a ∞."
-],
-"d": 7,
-"say": "Repasemos. El Bode dibuja el módulo y la fase por separado. El Nyquist (también llamado diagrama polar ) dibuja la misma información en una sola curva : para cada ω, el número complejo L(jω) es una flecha con longitud |L| y ángulo ∠L. Con esto ya tienes lo importante de diagrama de Nyquist a mano, paso a paso."
-}
-]
-},
-{
-"id": "nyquist-2",
-"tema": "Diagrama de Nyquist a…",
-"title": "La receta",
-"link": "nyquist.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Nyquist a…",
-"text": "La receta",
-"sub": "",
-"d": 6,
-"cap": "",
-"say": "Vamos con la receta."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"Inicio (ω → 0⁺). Depende del tipo. Tipo 0: empieza en el eje real positivo, en K_{B}. Tipo 1…",
-"Final (ω → ∞). Si hay más polos que ceros, acaba en el origen llegando con ángulo -90(n-m)°…",
-"Separa parte real e imaginaria. Multiplica el denominador, sustituye s = jω y agrupa…",
-"Corte con el eje real negativo: Im G = 0 da ω_{180}; el valor de Re en ese punto da el MG…"
-],
-"d": 13,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, inicio (ω → 0⁺). Depende del tipo. Tipo 0: empieza en el eje real positivo, en K_{B}. Tipo 1: viene del infinito con ángulo −90° (desde abajo), pegada a una asíntota vertical en Re=lím_{ω→0}ReG(jω). Tipo 2: viene del infinito con −180°. Después, final (ω → ∞). Si hay más polos que ceros, acaba en el origen llegando con ángulo -90(n-m)°, que es la fase final del Bode. Luego, separa parte real e imaginaria. Multiplica el denominador, sustituye s = jω y agrupa: G(jω)=(N(jω))/(D_{r}(ω)+jD_{i}(ω)). Si el numerador es una constante, basta con el conjugado del denominador. Y por último, corte con el eje real negativo: Im G = 0 da ω_{180}; el valor de Re en ese punto da el MG (MG=-20log|Re|). Si el corte queda a la izquierda de −1, rodea el −1."
-},
-{
-"t": "text",
-"head": "Ejemplo completo: G(s)=K/(s(s+1)(0,5s+1)) con K = 5 (Ogata 7-27) el…",
-"body": "Denominador en jω: jω(1+jω)(1+0,5jω)=-1,5ω^{2}+j(ω-0,5ω^{3}).",
-"d": 8,
-"cap": "La demostración completa está en el tema.",
-"say": "¿Y de dónde sale esto? Denominador en jω: jω(1+jω)(1+0,5jω)=-1,5ω^{2}+j(ω-0,5ω^{3}). Multiplicando por el conjugado: ReG=(-1,5Kω^{2})/(|D|^{2}), ImG=(-K(ω-0,5ω^{3}))/(|D|^{2}), con |D|^{2}=2,25ω^{4}+(ω-0,5ω^{3})^{2}. Si quieres la demostración completa, la tienes en el tema."
-},
-{
-"t": "end",
-"items": [
-"Inicio (ω → 0⁺). Depende del tipo. Tipo 0: empieza en el eje real positivo, en K_{B}.…",
-"Final (ω → ∞). Si hay más polos que ceros, acaba en el origen llegando con ángulo…",
-"Separa parte real e imaginaria. Multiplica el denominador, sustituye s = jω y agrupa…"
-],
-"d": 7,
-"say": "Repasemos. Final (ω → ∞). Si hay más polos que ceros, acaba en el origen llegando con ángulo -90(n-m)°, que es la fase final del Bode. Separa parte real e imaginaria. Multiplica el denominador, sustituye s = jω y agrupa: G(jω)=(N(jω))/(D_{r}(ω)+jD_{i}(ω)). Si el numerador es una constante, basta con el conjugado del denominador. Con esto ya tienes lo importante de la receta."
-}
-]
-},
-{
-"id": "nyquist-3",
-"tema": "Diagrama de Nyquist a…",
-"title": "Diagramas polares que tienes que saber de…",
-"link": "nyquist.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diagrama de Nyquist a…",
-"text": "Diagramas polares que tienes que saber de memoria",
-"sub": "1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 −…",
-"d": 6,
-"cap": "1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 − 0,5j en la esquina y llega al…",
-"say": "Vamos con diagramas polares que tienes que saber de memoria. 1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 − 0,5j en la esquina y llega al origen con −90°. K/jω Todo el semieje imaginario negativo: viene de −j∞ y llega al origen."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1…",
-"K/jω Todo el semieje imaginario negativo: viene de −j∞ y llega al origen.",
-"Fase constante −90°."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: 1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 − 0,5j en la esquina y llega al origen con −90°. La segunda: K/jω Todo el semieje imaginario negativo: viene de −j∞ y llega al origen. Y la tercera: fase constante −90°."
-},
-{
-"t": "text",
-"head": "Cuidado",
-"body": "Errores típicos con Nyquist Contar las vueltas solo con la rama ω > 0. El criterio usa la curva completa : la rama positiva, su simétrica y el arco infinito de los integradores. Olvidar P. Si G(s) tiene un…",
-"d": 9,
-"cap": "Es de los errores que más puntos cuestan.",
-"say": "Ojo, porque aquí es donde más se falla. Errores típicos con Nyquist Contar las vueltas solo con la rama ω > 0. El criterio usa la curva completa : la rama positiva, su simétrica y el arco infinito de los integradores."
-},
-{
-"t": "end",
-"items": [
-"1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real…",
-"K/jω Todo el semieje imaginario negativo: viene de −j∞ y llega al origen.",
-"Fase constante −90°."
-],
-"d": 7,
-"say": "Repasemos. 1/(1+jω T) Semicircunferencia de centro 0,5 y radio 0,5 por debajo del eje real: empieza en 1 (ω = 0), pasa por 0,5 − 0,5j en la esquina y llega al origen con −90°. K/jω Todo el semieje imaginario negativo: viene de −j∞ y llega al origen. Con esto ya tienes lo importante de diagramas polares que tienes que saber de memoria."
-}
-]
-},
-{
-"id": "margenes-1",
-"tema": "Margen de fase y…",
-"title": "Margen de fase y margen de ganancia en 30 s",
-"link": "margenes.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Margen de fase y…",
-"text": "Margen de fase y margen de ganancia en 30 s",
-"sub": "Un lazo cerrado está al borde de oscilar cuando, en alguna frecuencia, la señal da la vuelta completa al lazo con la…",
-"d": 6,
-"cap": "Un lazo cerrado está al borde de oscilar cuando, en alguna frecuencia, la señal da la vuelta completa al lazo con la misma amplitud (|L| = 1) y dada…",
-"say": "En un minuto, lo esencial de margen de fase y margen de ganancia. Un lazo cerrado está al borde de oscilar cuando, en alguna frecuencia, la señal da la vuelta completa al lazo con la misma amplitud (|L| = 1) y dada la vuelta (fase −180°): se realimenta a sí misma y no se apaga. Los márgenes miden lo lejos que estás de ese borde, cada uno por un lado."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"Margen de fase: en la frecuencia donde |L| = 1, cuántos grados más de retraso aguantaría el…",
-"Margen de ganancia: en la frecuencia donde la fase vale −180°, cuántas veces (o cuántos dB)…"
-],
-"d": 9,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, margen de fase: en la frecuencia donde |L| = 1, cuántos grados más de retraso aguantaría el lazo antes de llegar a −180°. Y por último, margen de ganancia: en la frecuencia donde la fase vale −180°, cuántas veces (o cuántos dB) podrías subir la ganancia antes de llegar a |L| = 1."
-},
-{
-"t": "end",
-"items": [
-"Un lazo cerrado está al borde de oscilar cuando, en alguna frecuencia, la señal da la…",
-"Margen de fase: en la frecuencia donde |L| = 1, cuántos grados más de retraso…",
-"Margen de ganancia: en la frecuencia donde la fase vale −180°, cuántas veces (o cuántos…"
-],
-"d": 7,
-"say": "Repasemos. Margen de fase: en la frecuencia donde |L| = 1, cuántos grados más de retraso aguantaría el lazo antes de llegar a −180°. Margen de ganancia: en la frecuencia donde la fase vale −180°, cuántas veces (o cuántos dB) podrías subir la ganancia antes de llegar a |L| = 1. Con esto ya tienes lo importante de margen de fase y margen de ganancia."
-}
-]
-},
-{
-"id": "margenes-2",
-"tema": "Margen de fase y…",
-"title": "¿Por qué el 1 y el −180°?",
-"link": "margenes.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Margen de fase y…",
-"text": "¿Por qué el 1 y el −180°?",
-"sub": "Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1 + L(s) = 0 , donde L(s) =…",
-"d": 6,
-"cap": "Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1 + L(s) = 0 , donde L(s) = G(s)H(s).",
-"say": "Vamos con ¿Por qué el 1 y el −180°?. Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1 + L(s) = 0, donde L(s) = G(s)H(s)."
-},
-{
-"t": "tex",
-"label": "La fórmula clave",
-"tex": [
-"1+L(j\\omega)=0 \\;\\Longleftrightarrow\\; L(j\\omega)=-1=1\\cdot e^{-j180^\\circ}"
-],
-"alt": "1+L(jω)=0 Longleftrightarrow L(jω)=-1=1· e^{-j180^{°}}",
-"note": "Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1 + L(s) = 0 , donde L(s) = G(s)H(s).",
-"d": 9,
-"cap": "Apúntatela: es la que más se usa en los ejercicios.",
-"say": "Ahora, la fórmula que tienes que dominar. Dice que 1+L(jω)=0 Longleftrightarrow L(jω)=-1=1· e^{-j180^{°}}. No la memorices sin más: piensa qué pasa si cambias cada término."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"|L| = 1 (0 dB). La señal que da la vuelta al lazo vuelve con el mismo tamaño que tenía. Si…",
-"∠L = −180°. La señal vuelve en contrafase. La realimentación resta, pero si L = −1 la resta se…",
-"MF = 180° + ∠L(jω c ). Si en ω c la fase vale −131°, la distancia angular hasta −180° es 49°.…",
-"MG = 1/|L(jω 180 )|. En ω 180 el punto cae sobre el eje real negativo, en −|L|. Hay que…"
-],
-"d": 13,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, |L| = 1 (0 dB). La señal que da la vuelta al lazo vuelve con el mismo tamaño que tenía. Si volviera mayor, crecería; si menor, se apagaría. Solo con igualdad se sostiene. Por eso ω c se define donde |L| = 1, y el margen de fase mide cuánto le falta a la fase de ese punto para llegar a −180°. Después, ∠L = −180°. La señal vuelve en contrafase. La realimentación resta, pero si L = −1 la resta se convierte en suma: e = r − L·e = r + e, y el lazo se mantiene solo. Por eso el margen de ganancia se mide en ω 180, donde la fase es −180°. Luego, MF = 180° + ∠L(jω c ). Si en ω c la fase vale −131°, la distancia angular hasta −180° es 49°. Es el ángulo que separa el punto de la curva del semieje real negativo, medido sobre el círculo |L| = 1. Y por último, MG = 1/|L(jω 180 )|. En ω 180 el punto cae sobre el eje real negativo, en −|L|. Hay que multiplicar la ganancia por k para llevarlo a −1, así que k = 1/|L|. Si |L(jω 180 )| = 0,119, entonces k = 8,4, que son 20·log(8,4) = 18,5 dB."
-},
-{
-"t": "end",
-"items": [
-"1+L(jω)=0 Longleftrightarrow L(jω)=-1=1· e^{-j180^{°}}",
-"Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1…",
-"|L| = 1 (0 dB). La señal que da la vuelta al lazo vuelve con el mismo tamaño que tenía.…"
-],
-"d": 7,
-"say": "Repasemos. Con realimentación unitaria (H = 1), el lazo cerrado tiene la ecuación característica 1 + L(s) = 0, donde L(s) = G(s)H(s). MF = 180° + ∠L(jω c ). Si en ω c la fase vale −131°, la distancia angular hasta −180° es 49°. Es el ángulo que separa el punto de la curva del semieje real negativo, medido sobre el círculo |L| = 1. Con esto ya tienes lo importante de ¿Por qué el 1 y el −180°?."
-}
-]
-},
-{
-"id": "margenes-4",
-"tema": "Margen de fase y…",
-"title": "Cómo se calculan sin gráfica",
-"link": "margenes.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Margen de fase y…",
-"text": "Cómo se calculan sin gráfica",
-"sub": "",
-"d": 6,
-"cap": "",
-"say": "Vamos con cómo se calculan sin gráfica."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"ω c : iguala el módulo a 1 y eleva al cuadrado para quitar las raíces. Con t=ω^{2} suele…",
-"Fase en ω c : suma los ángulos factor a factor: -90^{°}-arctan(6,17/2)=-162^{°}. Así MF = 18°…",
-"ω 180 : separa la parte real e imaginaria del denominador y haz Im = 0 . Ejemplo con…",
-"MG: evalúa el módulo en ω 180 : |G|=5/(7·6)=0,119⇒ MG=18,5 dB."
-],
-"d": 13,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, ω c : iguala el módulo a 1 y eleva al cuadrado para quitar las raíces. Con t=ω^{2} suele quedar una ecuación de segundo o tercer grado. Ejemplo: |40/(jω(jω+2))|=1⇒ ω^{4}+4ω^{2}-1600=0⇒ t=38,05, ω_{c}=6,17 rad/s. Después, fase en ω c : suma los ángulos factor a factor: -90^{°}-arctan(6,17/2)=-162^{°}. Así MF = 18°. Si la fase te sale como un ángulo positivo raro (por ejemplo +152°), réstale 360°: es −208° y el MF es −28°. Luego, ω 180 : separa la parte real e imaginaria del denominador y haz Im = 0. Ejemplo con s(s+1)(s+6): D(jω)=-7ω^{2}+j(6ω-ω^{3})⇒ω_{180}=√6. Y por último, MG: evalúa el módulo en ω 180 : |G|=5/(7·6)=0,119⇒ MG=18,5 dB."
-},
-{
-"t": "text",
-"head": "Cuidado",
-"body": "Casos especiales que suelen preguntar Orden 1 o 2 sin retardo: la fase nunca llega a −180°, así que MG = ∞ . Pasa con 30/(s+1)², 40/(s(s+2)) y el alerón de 2024. |G| < 1 a todas las frecuencias: no hay ω c y…",
-"d": 9,
-"cap": "Es de los errores que más puntos cuestan.",
-"say": "Ojo, porque aquí es donde más se falla. Casos especiales que suelen preguntar Orden 1 o 2 sin retardo: la fase nunca llega a −180°, así que MG = ∞. Pasa con 30/(s+1)², 40/(s(s+2)) y el alerón de 2024. |G| < 1 a todas las frecuencias: no hay ω c y el MF no está definido; el lazo es estable con margen de sobra."
-},
-{
-"t": "end",
-"items": [
-"ω c : iguala el módulo a 1 y eleva al cuadrado para quitar las raíces. Con t=ω^{2}…",
-"Fase en ω c : suma los ángulos factor a factor: -90^{°}-arctan(6,17/2)=-162^{°}. Así MF…",
-"ω 180 : separa la parte real e imaginaria del denominador y haz Im = 0 . Ejemplo con…"
-],
-"d": 7,
-"say": "Repasemos. ω 180 : separa la parte real e imaginaria del denominador y haz Im = 0. Ejemplo con s(s+1)(s+6): D(jω)=-7ω^{2}+j(6ω-ω^{3})⇒ω_{180}=√6. MG: evalúa el módulo en ω 180 : |G|=5/(7·6)=0,119⇒ MG=18,5 dB. Con esto ya tienes lo importante de cómo se calculan sin gráfica."
-}
-]
-},
-{
-"id": "margenes-5",
-"tema": "Margen de fase y…",
-"title": "Qué dice el MF sobre la respuesta temporal",
-"link": "margenes.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Margen de fase y…",
-"text": "Qué dice el MF sobre la respuesta temporal",
-"sub": "Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico.",
-"d": 6,
-"cap": "Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico.",
-"say": "Vamos con qué dice el MF sobre la respuesta temporal. Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico. Una regla práctica es ζ ≈ MF/100, con el MF en grados; vale para MF de hasta unos 60°."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico.",
-"Una regla práctica es ζ ≈ MF/100 , con el MF en grados; vale para MF de hasta unos 60°.",
-"Es una aproximación: el sobrepico exacto sale de ζ, no directamente del MF."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico. La segunda: una regla práctica es ζ ≈ MF/100, con el MF en grados; vale para MF de hasta unos 60°. Y la tercera: es una aproximación: el sobrepico exacto sale de ζ, no directamente del MF."
-},
-{
-"t": "end",
-"items": [
-"Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el…",
-"Una regla práctica es ζ ≈ MF/100 , con el MF en grados; vale para MF de hasta unos 60°.",
-"Es una aproximación: el sobrepico exacto sale de ζ, no directamente del MF."
-],
-"d": 7,
-"say": "Repasemos. Para un lazo cerrado de segundo orden, el MF fija el amortiguamiento y, con él, el sobrepico. Una regla práctica es ζ ≈ MF/100, con el MF en grados; vale para MF de hasta unos 60°. Con esto ya tienes lo importante de qué dice el MF sobre la respuesta temporal."
-}
-]
-},
-{
-"id": "margenes-6",
-"tema": "Margen de fase y…",
-"title": "Generador de ejercicios con corrección",
-"link": "margenes.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Margen de fase y…",
-"text": "Generador de ejercicios con corrección",
-"sub": "Cada vez que pulsas «Nuevo» sale una G(s) distinta.",
-"d": 6,
-"cap": "Cada vez que pulsas «Nuevo» sale una G(s) distinta.",
-"say": "Vamos con generador de ejercicios con corrección. Cada vez que pulsas «Nuevo» sale una G(s) distinta. Calcula ω c, MF, ω 180 y MG a mano (escribe «inf» si es infinito) y comprueba."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Cada vez que pulsas «Nuevo» sale una G(s) distinta.",
-"Calcula ω c , MF, ω 180 y MG a mano (escribe «inf» si es infinito) y comprueba.",
-"Si fallas, te enseña la solución con el método de la guía."
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: cada vez que pulsas «Nuevo» sale una G(s) distinta. La segunda: calcula ω c, MF, ω 180 y MG a mano (escribe «inf» si es infinito) y comprueba. Y la tercera: si fallas, te enseña la solución con el método de la guía."
-},
-{
-"t": "end",
-"items": [
-"Cada vez que pulsas «Nuevo» sale una G(s) distinta.",
-"Calcula ω c , MF, ω 180 y MG a mano (escribe «inf» si es infinito) y comprueba.",
-"Si fallas, te enseña la solución con el método de la guía."
-],
-"d": 7,
-"say": "Repasemos. Cada vez que pulsas «Nuevo» sale una G(s) distinta. Calcula ω c, MF, ω 180 y MG a mano (escribe «inf» si es infinito) y comprueba. Con esto ya tienes lo importante de generador de ejercicios con corrección."
-}
-]
-},
-{
-"id": "diseno-1",
-"tema": "Diseño en frecuencia",
-"title": "Diseña tu adelanto",
-"link": "diseno.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diseño en frecuencia",
-"text": "Diseña tu adelanto",
-"sub": "Mueve α (cuánta fase aporta) y ω m (dónde la aporta).",
-"d": 6,
-"cap": "Mueve α (cuánta fase aporta) y ω m (dónde la aporta).",
-"say": "Vamos con diseña tu adelanto. Mueve α (cuánta fase aporta) y ω m (dónde la aporta). La fase máxima φ m se coloca en ω m."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Mueve α (cuánta fase aporta) y ω m (dónde la aporta).",
-"La fase máxima φ m se coloca en ω m .",
-"El truco del procedimiento es poner ω m justo en la nueva frecuencia de cruce, que no es la…"
-],
-"d": 11,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: mueve α (cuánta fase aporta) y ω m (dónde la aporta). La segunda: la fase máxima φ m se coloca en ω m. Y la tercera: el truco del procedimiento es poner ω m justo en la nueva frecuencia de cruce, que no es la antigua: el compensador sube la ganancia y el cruce se desplaza a la derecha."
-},
-{
-"t": "end",
-"items": [
-"Mueve α (cuánta fase aporta) y ω m (dónde la aporta).",
-"La fase máxima φ m se coloca en ω m .",
-"El truco del procedimiento es poner ω m justo en la nueva frecuencia de cruce, que no…"
-],
-"d": 7,
-"say": "Repasemos. Mueve α (cuánta fase aporta) y ω m (dónde la aporta). La fase máxima φ m se coloca en ω m. Con esto ya tienes lo importante de diseña tu adelanto."
-}
-]
-},
-{
-"id": "diseno-2",
-"tema": "Diseño en frecuencia",
-"title": "Diseña tu atraso",
-"link": "diseno.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diseño en frecuencia",
-"text": "Diseña tu atraso",
-"sub": "Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T.",
-"d": 6,
-"cap": "Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T.",
-"say": "Vamos con diseña tu atraso. Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T. La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de fase del compensador no estropee el margen."
-},
-{
-"t": "steps",
-"head": "En pocas ideas",
-"items": [
-"Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T.",
-"La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de…"
-],
-"d": 9,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T. La segunda: la regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de fase del compensador no estropee el margen."
-},
-{
-"t": "end",
-"items": [
-"Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del…",
-"La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el…"
-],
-"d": 7,
-"say": "Repasemos. Mueve β (cuánto baja la ganancia en alta frecuencia: 20·log β dB) y la posición del cero 1/T. La regla del Ogata pone el cero una década por debajo del nuevo cruce, para que el retardo de fase del compensador no estropee el margen. Con esto ya tienes lo importante de diseña tu atraso."
-}
-]
-},
-{
-"id": "diseno-3",
-"tema": "Diseño en frecuencia",
-"title": "El procedimiento, como en el Ogata",
-"link": "diseno.html",
-"scenes": [
-{
-"t": "title",
-"kick": "Diseño en frecuencia",
-"text": "El procedimiento, como en el Ogata",
-"sub": "¿Cuál elegir?",
-"d": 6,
-"cap": "¿Cuál elegir?",
-"say": "Vamos con el procedimiento, como en el Ogata. ¿Cuál elegir? Si piden más velocidad o ancho de banda, adelanto."
-},
-{
-"t": "steps",
-"head": "Paso a paso",
-"items": [
-"K para el error: K v = 2K = 20 → K = 10, G₁ = 40/(s(s+2)).",
-"MF de G₁: ω c = 6,2 rad/s, MF ≈ 18°.",
-"φ m = 50° − 18° + 5° = 37°.",
-"α = (1 − sen 37°)/(1 + sen 37°) ≈ 0,24."
-],
-"d": 13,
-"cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "Primero, K para el error: K v = 2K = 20 → K = 10, G₁ = 40/(s(s+2)). Después, MF de G₁: ω c = 6,2 rad/s, MF ≈ 18°. Luego, φ m = 50° − 18° + 5° = 37°. Y por último, α = (1 − sen 37°)/(1 + sen 37°) ≈ 0,24."
-},
-{
-"t": "end",
-"items": [
-"¿Cuál elegir?",
-"K para el error: K v = 2K = 20 → K = 10, G₁ = 40/(s(s+2)).",
-"MF de G₁: ω c = 6,2 rad/s, MF ≈ 18°."
-],
-"d": 7,
-"say": "Repasemos. ¿Cuál elegir? K para el error: K v = 2K = 20 → K = 10, G₁ = 40/(s(s+2)). Con esto ya tienes lo importante de el procedimiento, como en el Ogata."
-}
-]
-}
+/* ================= T1 · Sistemas controlados ================= */
+{ id: 'ic-lazo', tema: 'T1', title: 'El lazo de control en 30 s', link: 'pid.html', scenes: [
+  { t: 'title', kick: 'TEMA 1', text: 'Medir, comparar, corregir', sub: 'Lo que hace cualquier sistema de control', d: 4, cap: 'Un termostato, el control de crucero o un piloto automático hacen lo mismo.',
+    say: 'Todos los sistemas de control, desde un termostato hasta un piloto automático, hacen lo mismo: miden lo que está pasando, lo comparan con lo que quieren y corrigen. Vamos a ponerle nombre a cada pieza.' },
+  { t: 'blocks', head: 'Las piezas del lazo', items: ['r', { t: 'C(s)', c: 'c6' }, { t: 'G(s)', c: 'c4' }, 'y'], d: 9, cap: 'r es la consigna, y la salida, C el controlador, G la planta. El error es e = r − y.',
+    say: 'La consigna r es lo que pides, por ejemplo treinta y ocho grados. La salida y es lo que tienes. El controlador C recibe el error, r menos y, y decide la señal de control u, que mueve el actuador. La planta G es el proceso: el horno, el depósito, el motor. Y el sensor mide y para volver a empezar.' },
+  { t: 'formula', label: 'Lazo cerrado con realimentación unitaria', f: 'T(s) = C·G / (1 + C·G)', note: 'L = C·G es el lazo abierto. Los polos de 1 + L = 0 deciden si es estable.', d: 8, cap: '«La directa entre uno más el lazo»: la fórmula que más vas a usar.',
+    say: 'Si el sensor no cambia la medida, es decir realimentación unitaria, la función de transferencia en lazo cerrado es el camino directo, C por G, entre uno más el lazo. A C por G lo llamamos lazo abierto, L. Y los ceros de uno más L son los polos del lazo cerrado: ellos deciden si el sistema es estable.' },
+  { t: 'end', items: ['e = r − y', 'T = CG/(1 + CG)', 'Estabilidad: 1 + L = 0'], d: 6, say: 'Error igual a r menos y, lazo cerrado igual a la directa entre uno más el lazo, y la estabilidad sale de uno más L igual a cero.' } ] },
+{ id: 'ic-orden1', tema: 'T1', title: 'Primer orden: la constante de tiempo', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Un solo polo, en s = −1/τ', f: 'G(s) = K / (τs + 1)', note: 'Ante un escalón: y(t) = K(1 − e^{−t/τ}). Sin oscilación.', d: 8, cap: 'Un depósito que se llena o un horno que se calienta.',
+    say: 'El sistema más sencillo tiene un solo polo. Lo escribimos como K entre tau s más uno. K es la ganancia: dónde acaba. Tau es la constante de tiempo: lo rápido que llega. Ante un escalón sube como una exponencial, sin pasarse nunca.' },
+  { t: 'curve', head: 'Mueve τ y mira la curva', full: true, interactive: 'Mueve τ (de 0,5 a 3 s)', fns: [{ fn: function (t, u) { var tau = .5 + 2.5 * u; return 1 - Math.exp(-t * 10 / tau); }, c: 'c2', w: 3.5 }, { fn: function () { return .632; }, c: 'c4', w: 1.5, dash: [6, 6] }], ymax: 1.1,
+    readout: function (u) { return 'τ = ' + nf(.5 + 2.5 * u, 2) + ' s  ·  63 % en t = τ'; }, d: 9, cap: 'Eje de 0 a 10 s. La línea naranja es el 63 %: la curva la cruza justo en t = τ.',
+    say: 'Fíjate en la línea naranja: es el sesenta y tres por ciento del valor final. La curva la cruza exactamente cuando ha pasado un tau. Si tau es grande, el sistema es lento; si es pequeño, rápido. Pausa y mueve tú tau para verlo.' },
+  { t: 'table', head: 'Lo que hay que saber de memoria', rows: [['t = τ', '63 %'], ['t = 2τ', '86 %'], ['t = 3τ', '95 %'], ['t = 4τ', '98 %: asentado', 'c6']], d: 8, cap: 'Tiempo de establecimiento: unos 4τ.',
+    say: 'Estos porcentajes caen en el examen: en un tau, sesenta y tres por ciento; en tres taus, noventa y cinco; en cuatro, noventa y ocho, que se considera asentado. Por eso el tiempo de establecimiento de un primer orden es unas cuatro veces tau.' },
+  { t: 'end', items: ['G = K/(τs + 1)', '63 % en t = τ', 'Asentado en ≈ 4τ'], d: 6, say: 'K dice dónde acaba, tau lo rápido que llega, sesenta y tres por ciento en un tau y asentado en cuatro.' } ] },
+{ id: 'ic-orden2', tema: 'T1', title: 'Segundo orden: ζ y ωₙ', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Dos polos: puede oscilar', f: 'T(s) = ωₙ² / (s² + 2ζωₙs + ωₙ²)', note: 'Polos s = −ζωₙ ± jω_{d},  con ω_{d} = ωₙ√(1 − ζ²).', d: 8, cap: 'ζ decide cuánto oscila; ωₙ, lo rápido que va.',
+    say: 'Con dos polos aparece la oscilación. Este es el segundo orden estándar. Zeta, el amortiguamiento, decide cuánto oscila. Omega n, la frecuencia natural, decide lo rápido que va. Si zeta está entre cero y uno, los polos son complejos y la respuesta se pasa de la consigna.' },
+  { t: 'curve', head: 'Mueve ζ', full: true, interactive: 'Mueve ζ (de 0,1 a 1)', fns: [{ fn: function (t, u) { var z = .1 + .9 * u; return so(Math.min(z, .999), 1, t * 15); }, c: 'c2', w: 3.5 }, { fn: function () { return 1; }, c: 'mut', w: 1.5, dash: [6, 6] }], ymax: 1.8,
+    readout: function (u) { var z = .1 + .9 * u; return 'ζ = ' + nf(z, 2) + '   Mp = ' + nf(100 * Math.exp(-z * PI / Math.sqrt(Math.max(1e-6, 1 - z * z))), 0) + ' %'; }, d: 10, cap: 'Con ζ pequeño oscila mucho. Con ζ = 1 llega sin pasarse.',
+    say: 'Aquí ves la respuesta al escalón mientras zeta sube. Con zeta pequeño la salida se pasa muchísimo y tarda en calmarse. Según sube zeta, el sobrepico baja, y con zeta igual a uno ya no se pasa. Pausa y prueba tú.' },
+  { t: 'splane', head: 'Los mismos polos en el plano s', R: 1.3, trail: true, poles: function (u) { var z = .1 + .85 * u, wd = Math.sqrt(1 - z * z); return [[-z, wd], [-z, -wd]]; }, readout: function (u) { var z = .1 + .85 * u; return 'ζ = ' + nf(z, 2) + '  (ωₙ = 1)'; }, d: 8, cap: 'Los polos giran sobre un círculo de radio ωₙ: cuanto más cerca del eje jω, más oscila.',
+    say: 'En el plano s, los polos se mueven sobre un círculo de radio omega n. Cuando zeta es pequeño están pegados al eje vertical, y la oscilación casi no se apaga. Cuando zeta crece, se van hacia el eje real.' },
+  { t: 'steps', head: 'ζ = 0,5 y ωₙ = 2 rad/s', items: ['Mp = e^{−ζπ/√(1−ζ²)} = e^{−1,81} = 16,3 %', 'ω_{d} = 2·√0,75 = 1,73 rad/s', 't_{p} = π/ω_{d} = 1,81 s', 't_{s} ≈ 4/(ζωₙ) = 4 s'], d: 12, try: 0, tryq: 'Con ζ = 0,5 y ωₙ = 2, calcula el sobrepico, el tiempo de pico y el de establecimiento.', cap: 'Las tres fórmulas de la chuleta, aplicadas.',
+    say: 'Hagamos el cálculo típico. El sobrepico solo depende de zeta: e elevado a menos zeta pi entre la raíz de uno menos zeta al cuadrado. Con cero coma cinco sale dieciséis coma tres por ciento. La frecuencia amortiguada es omega n por la raíz de uno menos zeta al cuadrado: uno coma setenta y tres. El tiempo de pico es pi entre ese valor, uno coma ochenta y uno segundos. Y el de establecimiento, cuatro entre zeta omega n: cuatro segundos.' },
+  { t: 'end', items: ['Mp solo depende de ζ', 't_{p} = π/ω_{d}', 't_{s} ≈ 4/(ζωₙ)'], d: 6, say: 'El sobrepico solo depende de zeta, el tiempo de pico es pi entre omega d, y el de establecimiento cuatro entre zeta omega n.' } ] },
+{ id: 'ic-error', tema: 'T1', title: 'Error permanente: el tipo', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Cuenta los integradores 1/s del lazo abierto', f: 'tipo = nº de polos en s = 0', note: 'K_{p} = lím_{s→0} L(s)      K_{v} = lím_{s→0} s·L(s)', d: 8, cap: 'El tipo te dice qué señales sigue sin error.',
+    say: 'El error en régimen permanente depende de una sola cosa: cuántos integradores, factores uno entre s, tiene el lazo abierto. Ese número es el tipo del sistema. Y para calcular el error se usan dos constantes: la de posición, el límite de L cuando s tiende a cero, y la de velocidad, el límite de s por L.' },
+  { t: 'table', head: 'Error según el tipo', rows: [['tipo 0', 'escalón 1/(1+Kₚ) · rampa ∞'], ['tipo 1', 'escalón 0 · rampa 1/Kᵥ'], ['tipo 2', 'escalón 0 · rampa 0'], ['más K', 'menos error', 'c6']], d: 9, cap: 'Por eso el primer paso de cualquier diseño es elegir K para el error.',
+    say: 'Un tipo cero sigue un escalón con un error de uno entre uno más K p, y una rampa no la puede seguir. Un tipo uno sigue el escalón perfecto y la rampa con error uno entre K v. Un tipo dos sigue las dos. Y en todos los casos, cuanta más ganancia, menos error.' },
+  { t: 'steps', head: 'L = 4/(s(s + 1)) ante una rampa', items: ['Un integrador: tipo 1', 'Kᵥ = lím s·4/(s(s + 1)) = 4', 'e_{rampa} = 1/Kᵥ = 0,25', 'Escalón: error 0'], d: 10, try: 1, tryq: 'Calcula Kᵥ y el error ante rampa unitaria.', cap: 'La s de fuera se cancela con la del integrador.',
+    say: 'Un ejemplo. Este lazo tiene un integrador, así que es tipo uno. Para la constante de velocidad multiplicas por s, se cancela con el integrador, y en s igual a cero queda cuatro entre uno: cuatro. El error ante rampa es un cuarto. Y ante escalón, cero.' },
+  { t: 'end', items: ['Tipo = integradores en L', 'Kᵥ = lím s·L', 'e = 1/(1+Kₚ) o 1/Kᵥ'], d: 6, say: 'Cuenta integradores, calcula la constante que toque y el error sale directo.' } ] },
+/* ================= T2 · PID ================= */
+{ id: 'ic-pid', tema: 'T2', title: 'P, I y D en 40 s', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Tres reacciones sumadas', f: 'u = Kₚ(e + (1/Tᵢ)∫e dt + T_{d}·de/dt)', fs: 28, note: 'P: el presente. I: el pasado. D: el futuro.', d: 8, cap: 'Como conducir por el centro del carril.',
+    say: 'El PID suma tres reacciones al error. Piensa en conducir por el centro del carril. La proporcional es el presente: cuanto más desviado, más giras. La integral es el pasado: si llevas rato desviado, vas girando cada vez más. Y la derivativa es el futuro: si ves que te acercas rápido, empiezas a enderezar antes.' },
+  { t: 'table', head: 'Qué hace cada una', rows: [['P sola', 'deja error permanente', 'c4'], ['+ I', 'error 0, pero oscila más', 'c6'], ['+ D', 'amortigua la oscilación', 'c6'], ['D', 'amplifica el ruido', 'bad']], d: 9, cap: 'Con 1/(s+1)³ y solo P, la salida se queda en 0,8.',
+    say: 'La proporcional sola deja error: con la planta de prácticas, uno entre s más uno al cubo, se queda en cero coma ocho. La integral elimina ese error, pero a cambio oscila más. La derivativa amortigua esa oscilación. Su pega es que amplifica el ruido del sensor, por eso se filtra.' },
+  { t: 'formula', label: 'D filtrada', f: 'T_{d}s / (1 + T_{d}s/N),   N ≈ 3 a 20', note: 'Limita la ganancia de la D a Kₚ·N en alta frecuencia.', d: 7, cap: 'Una derivada pura tiene ganancia infinita en alta frecuencia.',
+    say: 'Por eso la derivativa nunca se pone pura: se divide entre uno más T d s entre N, con N entre tres y veinte. Así su ganancia en alta frecuencia queda limitada.' },
+  { t: 'end', items: ['P presente, I pasado, D futuro', 'I quita el error', 'D amortigua, pero se filtra'], d: 6, say: 'Presente, pasado y futuro. La integral quita el error y la derivativa amortigua, siempre filtrada.' } ] },
+{ id: 'ic-windup', tema: 'T2', title: 'Windup y antiwindup', link: 'pid.html', scenes: [
+  { t: 'steps', head: 'El problema', items: ['El actuador satura: la válvula no pasa del 100 %', 'El error baja despacio, pero la integral sigue sumando', 'Al llegar a la consigna, la integral está «cargada»', 'Resultado: sobrepico grande y recuperación lenta'], d: 12, cap: 'Es la cuestión de examen más repetida.',
+    say: 'Esta es la pregunta de teoría que más se repite. El actuador tiene límites: una válvula no se abre más del cien por cien. Si la señal de control pide más, el actuador se satura, y el error baja más despacio de lo que el controlador espera. Pero la integral sigue sumando error. Cuando por fin llegas a la consigna, la integral está cargada y sigue empujando: un sobrepico enorme y una recuperación lenta. Eso es el windup.' },
+  { t: 'formula', label: 'Solución: recálculo (back-calculation)', f: 'dI/dt = (Kₚ/Tᵢ)·e + (1/T_{t})·(u − v)', fs: 30, note: 'v: lo que pide el PID. u: lo que da el actuador. T_{t} ≈ √(Tᵢ·T_{d}).', d: 9, cap: 'Mientras no hay saturación, u = v y no hace nada.',
+    say: 'La solución clásica es el recálculo. Comparas lo que pide el PID, v, con lo que realmente da el actuador, u. La diferencia se resta al integrador. Mientras no hay saturación son iguales y no cambia nada; cuando satura, frena la integral. La otra solución es la integración condicional: congelar la integral mientras el actuador está saturado.' },
+  { t: 'end', items: ['Saturación + integral = windup', 'Recálculo: resta (u − v)/T_{t}', 'O congelar la integral'], d: 6, say: 'Responde siempre con el problema, su causa y la solución con su ecuación.' } ] },
+{ id: 'ic-patada', tema: 'T2', title: 'La patada derivativa', link: 'pid.html', scenes: [
+  { t: 'steps', head: 'Un escalón en la consigna', items: ['e = r − y salta de golpe', 'de/dt es enorme: un pico brutal en u', 'La P también da un salto brusco', 'Ogata: «patada en el punto de consigna»'], d: 10, cap: 'Preguntado en 2024: «problemas con un setpoint en escalón».',
+    say: 'Si cambias la consigna de golpe, el error salta de golpe, y su derivada es enorme. La parte derivativa da un pico brutal en la señal de control. La proporcional también da un salto. Esto se llama la patada derivativa.' },
+  { t: 'formula', label: 'PID de dos grados de libertad', f: 'u = Kₚ[(b·r − y) + (1/Tᵢs)(r − y) + T_{d}s(c·r − y)]', fs: 24, note: 'c = 0: la D solo mira la medida. 0 ≤ b ≤ 1 suaviza la P. La I siempre ve el error completo.', d: 10, cap: 'Con b = 0 y c = 0 queda el I-PD.',
+    say: 'La solución es el PID de dos grados de libertad. La derivativa actúa solo sobre la medida, con c igual a cero, así que un salto de consigna no la afecta. La proporcional usa una consigna ponderada, b por r, con b entre cero y uno. Y la integral sigue viendo el error completo, así que el error permanente sigue siendo cero.' },
+  { t: 'end', items: ['Escalón en r → pico en u', 'D sobre la medida (c = 0)', 'P con peso b'], d: 6, say: 'Derivada sobre la medida y proporcional con peso b. La integral, intacta.' } ] },
+{ id: 'ic-discreto', tema: 'T2', title: 'PID en un ordenador', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Forma de posición', f: 'u_{k} = Kₚ[e_{k} + (T/Tᵢ)Σeᵢ + (T_{d}/T)(e_{k} − e_{k−1})]', fs: 24, note: 'La integral se suma por rectángulos; la derivada, por diferencias hacia atrás.', d: 9, cap: 'T es el periodo de muestreo.',
+    say: 'Un ordenador calcula la señal de control cada T segundos. La proporcional queda igual. La integral se convierte en una suma de rectángulos, y la derivada en la diferencia entre el error actual y el anterior, dividida entre T.' },
+  { t: 'steps', head: 'Forma de velocidad', items: ['Calcula solo el incremento Δu_{k}', 'No arrastra ningún sumatorio', 'No sufre windup', 'El paso de manual a automático es suave'], d: 9, cap: 'Pregunta de 2015: «explica un método de discretización».',
+    say: 'La alternativa es la forma de velocidad: en vez de la señal entera, calculas cuánto cambia respecto a la anterior. Como no guarda ningún sumatorio, no sufre windup, y el cambio de manual a automático no da saltos.' },
+  { t: 'end', items: ['Integral: Σ por rectángulos', 'Derivada: (e_{k} − e_{k−1})/T', 'Velocidad: solo Δu'], d: 6, say: 'Integral por rectángulos, derivada por diferencias, y la forma de velocidad para evitar el windup.' } ] },
+/* ================= T3 · Sintonía ================= */
+{ id: 'ic-zn1', tema: 'T3', title: 'Ziegler–Nichols con la curva en S', link: 'pid.html', scenes: [
+  { t: 'curve', head: 'Escalón a la planta, sin controlador', fns: [{ fn: function (t) { var x = t * 10; return 1 - Math.exp(-x) * (1 + x + x * x / 2); }, c: 'c2', w: 3.5 }, { fn: function (t) { var x = t * 10; return Math.max(-.05, Math.min(1.05, (x - .81) / 3.69)); }, c: 'c4', w: 2, dash: [7, 6], delay: .45, label: 'tangente' }], ymax: 1.1, d: 9, cap: 'Tangente en el punto de inflexión: corta el 0 en L y el valor final en L + T.',
+    say: 'El primer método de Ziegler y Nichols se hace en lazo abierto. Das un escalón a la planta y sale una curva en forma de S. Trazas la tangente en el punto de inflexión. Donde corta el cero está el retardo aparente L; donde llega al valor final, L más T.' },
+  { t: 'table', head: 'Tabla 8-1 (K, L, T)', rows: [['P', 'Kₚ = T/(K·L)'], ['PI', '0,9·T/(KL) · Tᵢ = L/0,3'], ['PID', '1,2·T/(KL) · Tᵢ = 2L · T_{d} = 0,5L', 'c6']], d: 9, cap: 'Solo vale si la respuesta no oscila y la planta no tiene integradores.',
+    say: 'Con K, L y T vas a la tabla. Para el PID, la ganancia es uno coma dos por T entre K L, el tiempo integral dos L, y el derivativo medio L. Este método solo sirve si la planta no oscila y no tiene integradores.' },
+  { t: 'steps', head: '1/(s+1)³: L = 0,81 s, T = 3,69 s, K = 1', items: ['Kₚ = 1,2·3,69/0,81 = 5,5', 'Tᵢ = 2·0,81 = 1,6 s', 'T_{d} = 0,5·0,81 = 0,4 s'], d: 10, try: 0, tryq: 'Con L = 0,81, T = 3,69 y K = 1, calcula el PID de la tabla.', cap: 'Es un punto de partida, no el ajuste final.',
+    say: 'Con la planta de prácticas, la tangente da L cero coma ochenta y uno y T tres coma sesenta y nueve. La ganancia sale cinco coma cinco, el tiempo integral uno coma seis segundos y el derivativo cero coma cuatro.' },
+  { t: 'end', items: ['Tangente: L y T', 'PID: 1,2T/(KL), 2L, 0,5L', 'Sin oscilación ni integradores'], d: 6, say: 'Tangente en la inflexión, L y T, y la tabla.' } ] },
+{ id: 'ic-zn2', tema: 'T3', title: 'Ganancia crítica (ZN en lazo cerrado)', link: 'pid.html', scenes: [
+  { t: 'splane', head: 'Solo P sobre 1/(s+1)³: sube K', R: 2.6, trail: true, poles: function (u) { var k = 12 * u, c = Math.cbrt(k); return [[-1 - c, 0], [-1 + c / 2, c * Math.sqrt(3) / 2], [-1 + c / 2, -c * Math.sqrt(3) / 2]]; }, readout: function (u) { var k = 12 * u; return 'K = ' + nf(k, 1) + (k < 7.95 ? '  estable' : k < 8.05 ? '  ¡oscila sin parar!' : '  inestable'); }, interactive: 'Mueve K y busca dónde cruzan el eje', d: 10, cap: 'Con K = 8 dos polos llegan al eje jω: oscilación sostenida.',
+    say: 'El segundo método se hace en lazo cerrado y solo con proporcional. Vas subiendo la ganancia hasta que la salida oscila de forma sostenida, ni crece ni se apaga. En el plano s es cuando dos polos tocan el eje vertical. Esa ganancia es la crítica, y el periodo de la oscilación, P c r.' },
+  { t: 'steps', head: 'Sobre el papel: Routh', items: ['1 + K/(s+1)³ = 0 → s³ + 3s² + 3s + 1 + K', 'Fila s¹: (9 − (1 + K))/3 = 0 → K_{cr} = 8', 'Auxiliar: 3s² + 9 = 0 → ω = √3', 'P_{cr} = 2π/√3 = 3,63 s'], d: 12, try: 1, tryq: 'Monta la tabla de Routh. ¿Qué K anula la fila s¹?', cap: 'La fila que se anula da K_{cr}; la ecuación auxiliar, la frecuencia.',
+    say: 'En el examen se hace con Routh. La ecuación característica es s al cubo más tres s cuadrado más tres s más uno más K. La fila de s a la uno se anula cuando K vale ocho: esa es la ganancia crítica. La ecuación auxiliar de la fila de arriba da omega igual a raíz de tres, y el periodo, dos pi entre raíz de tres, tres coma sesenta y tres segundos.' },
+  { t: 'table', head: 'Tabla 8-2 con K_{cr} = 8, P_{cr} = 3,63', rows: [['P', 'Kₚ = 0,5·8 = 4'], ['PI', '3,6 · Tᵢ = 3,02 s'], ['PID', '4,8 · Tᵢ = 1,81 · T_{d} = 0,45', 'c6']], d: 9, cap: 'PID: 0,6K_{cr}, 0,5P_{cr} y 0,125P_{cr}.',
+    say: 'Y a la segunda tabla. El PID lleva cero coma seis por la ganancia crítica, cuatro coma ocho; el tiempo integral, la mitad del periodo; y el derivativo, un octavo del periodo.' },
+  { t: 'end', items: ['Sube K hasta oscilar', 'Routh: K_{cr} y ω_{cr}', 'PID: 0,6K, 0,5P, 0,125P'], d: 6, say: 'Ganancia crítica con Routh, frecuencia con la auxiliar, y la tabla.' } ] },
+{ id: 'ic-rele', tema: 'T3', title: 'El método del relé', link: 'pid.html', scenes: [
+  { t: 'curve', head: 'Un relé ±d en lugar del controlador', fns: [{ fn: function (t) { return Math.sin(t * 2 * PI * 3) >= 0 ? .9 : -.9; }, c: 'c4', w: 2 }, { fn: function (t) { return .55 * Math.sin(t * 2 * PI * 3 - 1.2); }, c: 'c2', w: 3.5, delay: .2, label: 'salida' }], ymax: 1.1, d: 9, cap: 'El lazo entra solo en un ciclo límite pequeño, justo en la frecuencia de −180°.',
+    say: 'Llevar una planta real al borde de la inestabilidad es peligroso. Åström y Hägglund propusieron sustituir el controlador por un relé, un interruptor que da más d o menos d según el signo del error. El lazo entra solo en una oscilación pequeña y controlada, y lo hace justo en la frecuencia donde la fase vale menos ciento ochenta.' },
+  { t: 'formula', label: 'Lo que se mide', f: 'K_{u} ≈ 4d / (π·a)     P_{u} = periodo', note: 'a: amplitud de la oscilación de la salida. Después, la tabla 8-2.', d: 8, cap: 'Es automático y seguro: lo usan los autoajustes industriales.',
+    say: 'Mides la amplitud a de la salida y su periodo. La ganancia última es cuatro d entre pi a, y el periodo es el que mides. Con esos dos datos usas la misma tabla que con la ganancia crítica.' },
+  { t: 'end', items: ['Relé ±d → ciclo límite', 'K_{u} = 4d/(πa)', 'Luego la tabla 8-2'], d: 6, say: 'Relé, ciclo límite, cuatro d entre pi a, y la tabla.' } ] },
+{ id: 'ic-polos', tema: 'T3', title: 'PI por asignación de polos', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Planta K/(τs+1) con un PI', f: 's² + ((1 + KKₚ)/τ)s + KKₚ/(τTᵢ) = s² + 2ζωₙs + ωₙ²', fs: 24, note: 'Del sobrepico sacas ζ; del tiempo de establecimiento, ωₙ. Igualas coeficientes.', d: 10, cap: 'Aquí no se ensaya nada: se calcula.',
+    say: 'Si la planta es de primer orden y pones un PI, el lazo cerrado es de segundo orden. Entonces puedes elegir dónde quieres los polos: del sobrepico que te piden sacas zeta, del tiempo de establecimiento sacas omega n, e igualas coeficientes con la ecuación característica.' },
+  { t: 'steps', head: 'K = 1, τ = 1 s; quiero ζ = 0,7 y ωₙ = 2', items: ['2ζωₙ = 2,8 = 1 + Kₚ → Kₚ = 1,8', 'ωₙ² = 4 = Kₚ/Tᵢ → Tᵢ = 1,8/4 = 0,45 s', 'Comprueba: s² + 2,8s + 4 ✓'], d: 11, try: 0, tryq: 'Iguala el término en s y el independiente. ¿Kₚ y Tᵢ?', cap: 'Fórmulas: Kₚ = (2ζωₙτ − 1)/K y Tᵢ = KKₚ/(τωₙ²).',
+    say: 'Un ejemplo con planta uno entre s más uno. Quiero zeta cero coma siete y omega n dos. El término en s debe ser dos zeta omega n, dos coma ocho, que es uno más K p: K p uno coma ocho. El independiente debe ser cuatro, que es K p entre T i: T i cero coma cuarenta y cinco segundos.' },
+  { t: 'end', items: ['Especificaciones → ζ y ωₙ', 'Iguala coeficientes', 'Comprueba el polinomio'], d: 6, say: 'De las especificaciones a zeta y omega n, igualas coeficientes y compruebas.' } ] },
+/* ================= T4 · Estructuras ================= */
+{ id: 'ic-ff', tema: 'T4', title: 'Feedforward', link: 'pid.html', scenes: [
+  { t: 'formula', label: 'Compensar la perturbación antes de que llegue', f: 'G_{ff}(s) = −G_{d}(s) / Gₚ(s)', note: 'Con y = Gₚu + G_{d}d, impones Gₚ·G_{ff} + G_{d} = 0.', d: 9, cap: 'Como frenar al ver el semáforo en ámbar.',
+    say: 'Un PID reacciona cuando el daño ya está hecho. El feedforward mide la perturbación y la compensa por adelantado. La salida es Gp por u más Gd por d. Para que d no llegue a la salida, impones que Gp por Gff más Gd sea cero, y de ahí sale Gff igual a menos Gd entre Gp.' },
+  { t: 'steps', head: 'Gₚ = 1/(5s+1),  G_{d} = 1/(2s+1)', items: ['G_{ff} = −(5s + 1)/(2s + 1)', 'Si no es realizable: solo la estática', 'G_{ff} = −K_{d}/Kₚ = −1', 'El feedback corrige lo que quede'], d: 11, try: 0, tryq: 'Calcula G_{ff} = −G_{d}/Gₚ.', cap: 'Feedforward y feedback siempre van juntos.',
+    say: 'Con estas dos funciones, Gff es menos cinco s más uno entre dos s más uno. Si la planta tuviera más retardo que la perturbación, esa inversa no se podría construir, y te quedas con la ganancia estática: menos uno. Lo que el feedforward no corrija, lo corrige el feedback.' },
+  { t: 'end', items: ['G_{ff} = −G_{d}/Gₚ', 'Si no es realizable: estática', 'Siempre con feedback'], d: 6, say: 'Menos Gd entre Gp, la estática si no se puede, y siempre con realimentación.' } ] },
+{ id: 'ic-cascada', tema: 'T4', title: 'Cascada y relación', link: 'pid.html', scenes: [
+  { t: 'blocks', head: 'Dos lazos anidados', items: ['r', { t: 'C₁ (lento)', c: 'c6' }, { t: 'C₂ (rápido)', c: 'c2' }, { t: 'G₂ válvula', c: 'c4' }, { t: 'G₁ proceso', c: 'c4' }, 'y'], d: 9, cap: 'El primario da la consigna al secundario.',
+    say: 'En cascada hay dos lazos, uno dentro de otro. El controlador primario mide la variable principal, por ejemplo la temperatura, y en vez de mover la válvula le da la consigna al secundario, que controla una variable intermedia más rápida, el caudal. Las perturbaciones que entran en la válvula las corrige el lazo interno antes de que lleguen a la salida.' },
+  { t: 'table', head: 'Reglas de examen', rows: [['Lazo interno', '3 a 5 veces más rápido'], ['Secundario', 'suele ser un P'], ['Se sintoniza', 'primero el interno'], ['Ratio', 'consigna = R·caudal medido', 'c6']], d: 9, cap: 'Practica el dibujo de memoria con todas las letras.',
+    say: 'Las reglas: el lazo interno tiene que ser de tres a cinco veces más rápido; el controlador secundario suele ser un proporcional; y se sintoniza primero el interno. El control de relación es parecido: mantiene la proporción entre dos caudales, y la consigna del controlado es R por el caudal medido.' },
+  { t: 'end', items: ['Primario → consigna del secundario', 'Interno 3–5× más rápido', 'Sintoniza primero el interno'], d: 6, say: 'El primario manda al secundario, el interno más rápido, y se ajusta primero.' } ] },
+/* ================= T5 · Frecuencia ================= */
+{ id: 'ic-senoide', tema: 'T5', title: 'Entra una senoide, sale una senoide', link: 'frecuencia.html', scenes: [
+  { t: 'formula', label: 'Sistema lineal y estable', f: 'y = A·|G(jω)|·sen(ωt + ∠G(jω))', note: 'Misma frecuencia. Cambian la amplitud y la fase.', d: 8, cap: 'Sustituye s = jω, calcula el módulo y el argumento.',
+    say: 'Si a un sistema lineal y estable le metes una senoide, a la salida, una vez pasado el transitorio, sale otra senoide de la misma frecuencia. Solo cambian dos cosas: la amplitud se multiplica por el módulo de G de j omega, y la fase se desplaza su argumento.' },
+  { t: 'curve', head: 'G = 1/(s+1)² a ω = 1 rad/s', fns: [{ fn: function (t) { return Math.sin(t * 6 * PI); }, c: 'mut', w: 2, label: 'entrada' }, { fn: function (t) { return .5 * Math.sin(t * 6 * PI - PI / 2); }, c: 'c2', w: 3.5, delay: .3, label: 'salida' }], ymax: 1.2, d: 8, cap: '|G(j1)| = 1/2 y ∠G = −90°: la mitad de grande y un cuarto de vuelta por detrás.',
+    say: 'Por ejemplo, uno entre s más uno al cuadrado a un radián por segundo. El módulo es un medio y la fase menos noventa grados. La salida sale la mitad de grande y retrasada un cuarto de periodo.' },
+  { t: 'steps', head: 'Examen: amplitud 2 a 10 rad/s, G = 10/(s+10)', items: ['G(j10) = 10/(10 + 10j)', '|G| = 10/√200 = 0,707', '∠G = −arctan(1) = −45°', 'y = 1,41·sen(10t − 45°)'], d: 11, try: 1, tryq: 'Calcula el módulo y la fase de G(j10).', cap: 'La frecuencia no cambia: sigue siendo 10 rad/s.',
+    say: 'La cuestión típica: entra una senoide de amplitud dos a diez radianes por segundo. Sustituyes s por diez j. El módulo es diez entre la raíz de doscientos, cero coma setecientos siete, así que la amplitud de salida es uno coma cuarenta y uno. La fase es menos el arco tangente de uno, menos cuarenta y cinco grados. Y la frecuencia sigue siendo diez.' },
+  { t: 'end', items: ['Misma frecuencia', 'Amplitud × |G(jω)|', 'Fase + ∠G(jω)'], d: 6, say: 'Misma frecuencia, amplitud por el módulo y fase más el argumento.' } ] },
+{ id: 'ic-bode', tema: 'T5', title: 'Bode a mano: las piezas', link: 'bode.html', scenes: [
+  { t: 'table', head: 'Cada factor, una recta', rows: [['Integrador 1/s', '−20 dB/déc · −90°'], ['Polo 1/(1+jωT)', '−20 desde 1/T · 0° → −90°'], ['Cero (1+jωT)', '+20 desde 1/T · 0° → +90°'], ['Par complejo', '−40 desde ωₙ · pico si ζ < 0,5']], d: 10, cap: 'Con logaritmos, multiplicar factores es sumar sus gráficas.',
+    say: 'El truco del Bode a mano es que, en decibelios, multiplicar factores es sumar sus gráficas. Así que descompones la función en piezas y cada una es una recta. Un integrador baja veinte decibelios por década con fase menos noventa. Un polo es plano hasta su esquina y luego baja veinte. Un cero, al revés. Y un par complejo baja cuarenta, con un pico si zeta es pequeño.' },
+  { t: 'bode', head: 'L = 40/(s(s+2))', L: function (w) { return esc(L1(w), 10); }, wr: [0.1, 100], db: [-40, 60], ph: [-200, -60], d: 10, cap: 'Baja 20 dB/déc hasta la esquina en ω = 2 y después 40. La fase va de −90° a −180°.',
+    say: 'Aquí la tienes dibujada. Empieza bajando veinte por década por el integrador. En omega igual a dos llega la esquina del polo y pasa a bajar cuarenta. La fase empieza en menos noventa y se acerca a menos ciento ochenta.' },
+  { t: 'steps', head: 'La receta', items: ['Forma de Bode: saca factor común (1 + jω/esquina)', 'K_{B}: lo que queda fuera → 20 log K_{B} en ω = 1', 'Ordena las esquinas y cambia la pendiente en cada una', 'Fase: suma las rampas de ±90° (una década a cada lado)', 'Corrige: −3 dB en cada polo, pico −20 log 2ζ'], d: 13, cap: 'Final: pendiente −20(n − m) y fase −90(n − m)°.',
+    say: 'La receta. Primero, pon la función en forma de Bode sacando factor común en cada paréntesis; lo que queda fuera es la ganancia de Bode. Segundo, la recta de baja frecuencia pasa por veinte logaritmo de esa ganancia en omega igual a uno. Tercero, ordena las esquinas y cambia la pendiente en cada una. Cuarto, la fase: cada polo resta noventa grados repartidos en una década a cada lado de su esquina. Y al final corrige: tres decibelios por debajo en cada polo y el pico en los pares complejos.' },
+  { t: 'end', items: ['Sumar piezas', 'Pendientes ±20 por esquina', 'Comprueba el final: −20(n − m)'], d: 6, say: 'Piezas que se suman, pendientes que cambian en cada esquina, y comprueba el final.' } ] },
+{ id: 'ic-bode-ej', tema: 'T5', title: 'El Bode clásico paso a paso', link: 'bode.html', scenes: [
+  { t: 'formula', label: 'Ejemplo resuelto', f: 'G = 20s(1+s) / ((2 + 0,6s + 0,5s²)(10 + s))', fs: 28, note: 'Saca el 2 y el 10: K_{B} = 20/(2·10) = 1 → 0 dB.', d: 8, cap: 'Un cero en el origen, un cero en 1, un par complejo en 2 y un polo en 10.',
+    say: 'El ejemplo clásico de Bode. Lo primero es la forma de Bode: sacas el dos del primer paréntesis y el diez del segundo, y la ganancia queda veinte entre veinte, uno: cero decibelios.' },
+  { t: 'steps', head: 'Módulo', items: ['Cero en el origen: +20 dB/déc, 0 dB en ω = 1', 'ω = 1 (cero): pendiente +40', 'ω = 2 (par, ζ = 0,3): pendiente 0 y pico de 4,4 dB', 'ω = 10 (polo): pendiente −20'], d: 12, try: 1, tryq: 'Ve esquina a esquina: ¿qué pendiente queda después de cada una?', cap: 'Par complejo: 1/ωₙ² = 0,25 → ωₙ = 2;  2ζ/ωₙ = 0,3 → ζ = 0,3.',
+    say: 'El módulo. Empieza subiendo veinte por década por el cero en el origen. En omega uno, el cero suma veinte más: sube cuarenta. En omega dos, el par complejo resta cuarenta: queda plano, con un pico de cuatro coma cuatro decibelios porque zeta es cero coma tres. Y en diez, el polo lo hace bajar veinte.' },
+  { t: 'steps', head: 'Fase', items: ['Empieza en +90° (cero en el origen)', '+90° del cero, entre 0,1 y 10', '−180° del par, entre 0,2 y 20', '−90° del polo, entre 1 y 100 → final −90° ✓'], d: 11, cap: 'Comprueba: n − m = 3 − 2 = 1 → −90°.',
+    say: 'La fase empieza en más noventa. El cero en uno suma noventa entre cero coma uno y diez. El par complejo resta ciento ochenta entre cero coma dos y veinte. El polo resta noventa entre uno y cien. Al final quedan menos noventa grados, que cuadra con tres polos menos dos ceros.' },
+  { t: 'end', items: ['Forma de Bode: K_{B}', 'Pendiente esquina a esquina', 'Comprueba con n − m'], d: 6, say: 'Ganancia de Bode, pendientes esquina a esquina y comprobación con n menos m.' } ] },
+{ id: 'ic-margenes', tema: 'T5', title: 'Margen de fase y de ganancia', link: 'margenes.html', scenes: [
+  { t: 'formula', label: 'L(jω) = −1: el borde de la inestabilidad', f: 'MF = 180° + ∠L(jω_{c})      MG = −20 log|L(jω₁₈₀)|', fs: 26, note: 'ω_{c}: donde |L| = 1 (0 dB).  ω₁₈₀: donde la fase vale −180°.', d: 9, cap: 'Diseño típico: MF entre 40° y 60°, MG por encima de 6–10 dB.',
+    say: 'El lazo cerrado oscila sin parar si uno más L vale cero, es decir, si L vale menos uno: módulo uno y fase menos ciento ochenta a la vez. Los márgenes miden lo lejos que estás de eso. El margen de fase: en la frecuencia donde el módulo es uno, cuánto le falta a la fase para llegar a menos ciento ochenta. El de ganancia: en la frecuencia de menos ciento ochenta, cuántos decibelios le faltan al módulo para llegar a cero.' },
+  { t: 'bode', head: 'L = 5/(s(s+1)(s+6))', L: L3, wr: [0.05, 50], db: [-60, 40], ph: [-270, -80], margins: true, d: 10, cap: 'MF ≈ 49° en ω_{c} ≈ 0,68 rad/s;  MG ≈ 18,5 dB en ω₁₈₀ ≈ 2,45 rad/s.',
+    say: 'Aquí los ves en el Bode. La raya verde es el margen de fase: en el cruce por cero decibelios, la distancia de la fase a menos ciento ochenta, unos cuarenta y nueve grados. La naranja es el margen de ganancia: donde la fase vale menos ciento ochenta, lo que le falta al módulo para llegar a cero, dieciocho coma cinco decibelios.' },
+  { t: 'bode', head: 'Sube K en L = K·4/(s(s+2))', full: true, interactive: 'Mueve K (de 1 a 25)', L: function (w, u) { return esc(L1(w), 1 + 24 * u); }, readout: function (u) { return 'K = ' + nf(1 + 24 * u, 1); }, wr: [0.1, 100], db: [-40, 60], ph: [-200, -60], margins: true, d: 10, cap: 'Más K → el cruce se va a la derecha, donde la fase es peor → menos MF.',
+    say: 'Mira qué pasa al subir la ganancia. La curva de módulo sube entera, el cruce por cero se va hacia la derecha, donde la fase está más cerca de menos ciento ochenta, y el margen de fase baja. Con ganancia diez, la del ejemplo del Ogata, queda en unos dieciocho grados: hace falta un compensador. Pausa y muévelo tú.' },
+  { t: 'end', items: ['MF en ω_{c} (|L| = 1)', 'MG en ω₁₈₀ (fase −180°)', 'Más K → menos MF'], d: 6, say: 'Margen de fase donde el módulo es uno, margen de ganancia donde la fase es menos ciento ochenta, y más ganancia, menos margen.' } ] },
+{ id: 'ic-margen-calc', tema: 'T5', title: 'Márgenes sin gráfica', link: 'margenes.html', scenes: [
+  { t: 'steps', head: 'L = 40/(s(s+2)): ω_{c}', items: ['|L| = 40/(ω√(ω² + 4)) = 1', 'ω²(ω² + 4) = 1600 → t² + 4t − 1600 = 0', 't = ω² = 38,05', 'ω_{c} = 6,17 rad/s'], d: 12, try: 1, tryq: 'Iguala el módulo a 1 y eleva al cuadrado. ¿Qué ecuación sale?', cap: 'Truco: llama t = ω² y queda de segundo grado.',
+    say: 'Así se calcula sin dibujar. Para el cruce, igualas el módulo a uno: cuarenta entre omega por la raíz de omega cuadrado más cuatro. Elevas al cuadrado para quitar la raíz y, llamando t a omega cuadrado, queda una ecuación de segundo grado. Sale t treinta y ocho coma cero cinco, y omega c seis coma diecisiete radianes por segundo.' },
+  { t: 'steps', head: 'Fase y margen', items: ['∠L = −90° − arctan(6,17/2)', '= −90° − 72° = −162°', 'MF = 180° − 162° = 18°'], d: 9, try: 0, tryq: 'Suma los ángulos de cada factor en ω = 6,17.', cap: 'Si la fase te sale positiva y rara, réstale 360°.',
+    say: 'La fase se suma factor a factor: menos noventa del integrador y menos el arco tangente de seis coma diecisiete entre dos, setenta y dos grados. Total, menos ciento sesenta y dos. El margen de fase es dieciocho grados: poco.' },
+  { t: 'steps', head: 'ω₁₈₀: parte imaginaria = 0', items: ['Separa D(jω) en real + j·imaginaria', 'Im = 0 → ω₁₈₀', 'Sustituye: MG = 1/|L(jω₁₈₀)|', 'Orden 2 sin retardo: la fase no llega a −180° → MG = ∞'], d: 10, cap: 'Con s(s+1)(s+6): Im = 6ω − ω³ = 0 → ω₁₈₀ = √6.',
+    say: 'Para el margen de ganancia buscas dónde la fase vale menos ciento ochenta: separas el denominador en parte real e imaginaria y haces la imaginaria igual a cero. Con un sistema de segundo orden como este, la fase nunca llega a menos ciento ochenta, así que el margen de ganancia es infinito.' },
+  { t: 'end', items: ['|L| = 1 → ω_{c}', 'Suma ángulos → MF', 'Im = 0 → ω₁₈₀ → MG'], d: 6, say: 'Módulo uno para el cruce, suma de ángulos para el margen de fase, e imaginaria cero para el de ganancia.' } ] },
+{ id: 'ic-nyquist', tema: 'T5', title: 'Nyquist: vueltas al −1', link: 'nyquist.html', scenes: [
+  { t: 'formula', label: 'Criterio de Nyquist', f: 'Z = N + P', note: 'Z: polos inestables del lazo cerrado. N: vueltas horarias al −1. P: polos inestables de L.', d: 8, cap: 'Casi siempre P = 0: estable ⇔ la curva no rodea el −1.',
+    say: 'El Nyquist dibuja L de j omega en el plano complejo, para todas las frecuencias, y cuenta cuántas vueltas da alrededor del punto menos uno. Z igual a N más P: los polos inestables del lazo cerrado son las vueltas más los polos inestables del lazo abierto. Casi siempre P es cero, y entonces es estable si la curva no rodea el menos uno.' },
+  { t: 'nyquist', head: 'K/(s(s+1)(0,5s+1)): sube K', full: true, interactive: 'Mueve K (de 1 a 6)', L: function (w, u) { return esc(L2(w), 1 + 5 * u); }, wr: [0.3, 60], c: [-1.2, -0.6], R: 2.6, mirror: true, readout: function (u) { var k = 1 + 5 * u; return 'K = ' + nf(k, 1) + '  corte en −' + nf(k / 3, 2) + (k < 2.97 ? '  estable' : k < 3.03 ? '  crítico' : '  inestable'); }, d: 11, cap: 'Corta el eje real en −K/3: con K = 3 pasa justo por −1.',
+    say: 'Esta es la planta que más se repite. La curva corta el eje real negativo en menos K tercios. Mientras ese corte quede a la derecha de menos uno, no lo rodea y es estable. Con K igual a tres pasa justo por menos uno: es la ganancia crítica. Con más, lo rodea y el lazo cerrado es inestable.' },
+  { t: 'steps', head: 'Con K = 5 (Ogata 7-27)', items: ['Im = 0: ω − 0,5ω³ = 0 → ω₁₈₀ = √2', 'Re(√2) = −K/3 = −1,67', 'A la izquierda de −1 → N = 2', 'P = 0 → Z = 2: INESTABLE'], d: 11, try: 1, tryq: 'Calcula dónde corta el eje real con K = 5.', cap: 'MG = −20 log(5/3) = −4,4 dB: negativo.',
+    say: 'Con K igual a cinco. La parte imaginaria se anula en raíz de dos, y ahí la parte real vale menos cinco tercios, menos uno coma sesenta y siete. Está a la izquierda de menos uno, así que la curva completa lo rodea dos veces. P es cero, Z es dos: dos polos del lazo cerrado en el semiplano derecho. Inestable.' },
+  { t: 'end', items: ['Z = N + P', 'Corte con el eje real: Im = 0', 'Izquierda de −1 → rodea'], d: 6, say: 'Z igual a N más P, el corte con el eje real, y si queda a la izquierda de menos uno, lo rodea.' } ] },
+{ id: 'ic-ancho', tema: 'T5', title: 'Ancho de banda y MF ≈ 100ζ', link: 'frecuencia.html', scenes: [
+  { t: 'formula', label: 'Ancho de banda', f: '|T(jω_{b})| = |T(0)| / √2   (−3 dB)', note: 'Suele cumplirse ω_{c} < ω_{b} < 2ω_{c}.', d: 8, cap: 'Más ancho de banda → más rápido, pero deja pasar más ruido.',
+    say: 'El ancho de banda es la frecuencia a la que el lazo cerrado cae tres decibelios respecto a su valor en baja frecuencia. Cuanto mayor, más rápida es la respuesta, pero también deja pasar más ruido. Y suele estar entre omega c y dos omega c.' },
+  { t: 'table', head: 'Del Bode al tiempo', rows: [['MF ≈ 100·ζ', 'MF 50° → ζ ≈ 0,5'], ['MF pequeño', 'mucho sobrepico', 'bad'], ['ζ pequeño', 'pico de resonancia alto', 'c4'], ['ω_{b} alto', 'respuesta rápida', 'c6']], d: 9, cap: 'Por eso un MF de 18° es un sistema muy oscilante.',
+    say: 'Una regla muy útil: el margen de fase en grados es más o menos cien veces zeta. Un margen de cincuenta grados es zeta cero coma cinco, un sobrepico razonable. Un margen de dieciocho grados es zeta cero coma dieciocho: muy oscilante.' },
+  { t: 'end', items: ['ω_{b}: −3 dB del lazo cerrado', 'MF ≈ 100ζ', 'Poco MF → oscila'], d: 6, say: 'Ancho de banda a menos tres decibelios, margen de fase cien zeta, y poco margen es mucha oscilación.' } ] },
+/* ================= T6 · Diseño ================= */
+{ id: 'ic-adelanto', tema: 'T6', title: 'Compensador de adelanto', link: 'diseno.html', scenes: [
+  { t: 'formula', label: 'Presta fase justo en el cruce', f: 'G_{c} = K_{c}α(Ts + 1)/(αTs + 1)', note: 'sen φ_{m} = (1 − α)/(1 + α)      ω_{m} = 1/(T√α)', d: 9, cap: 'Más rápido: sube el ancho de banda.',
+    say: 'El compensador de adelanto le presta fase al sistema justo donde la necesita, en la frecuencia de cruce. Aporta como máximo fi m, que depende de alfa, y lo aporta en omega m. El sistema queda más rápido.' },
+  { t: 'steps', head: 'Ogata 7-26: Kᵥ = 20, MF ≥ 50°', items: ['Kᵥ = 2K = 20 → K = 10, G₁ = 40/(s(s+2))', 'MF de G₁ = 18° (ω_{c} = 6,2)', 'φ_{m} = 50 − 18 + 5 = 37° → α = 0,24', 'Nuevo cruce donde |G₁| = −20 log(1/√α) = −6,2 dB → 9 rad/s', 'Cero 4,41, polo 18,4 → G_{c} = 41,7(s + 4,41)/(s + 18,4)'], d: 15, try: 2, tryq: 'Te faltan 32° (+5° de colchón). ¿Cuánto vale α?', cap: 'El truco: ω_{m} va en el nuevo cruce, no en el antiguo.',
+    say: 'El ejemplo del Ogata. Primero, la ganancia para el error: K diez. El margen de fase sin compensar es dieciocho grados. Necesitas cincuenta, más cinco de colchón: treinta y siete grados de fi m, que da alfa cero coma veinticuatro. El truco es poner omega m en el nuevo cruce: el compensador sube la ganancia allí uno entre raíz de alfa, así que buscas dónde la planta vale menos seis coma dos decibelios, nueve radianes por segundo. Y de ahí salen el cero y el polo.' },
+  { t: 'bode', head: 'Compensado: G_{c}·G', L: function (w) { var g = L1(w), c = tf([41.7, 41.7 * 4.41], [1, 18.4])(w); return [g[0] * c[0] - g[1] * c[1], g[0] * c[1] + g[1] * c[0]]; }, wr: [0.5, 200], db: [-40, 50], ph: [-200, -60], margins: true, d: 9, cap: 'El MF llega a 50°.',
+    say: 'Y aquí está el resultado en el Bode: el cruce se ha ido a unos nueve radianes por segundo y el margen de fase llega a cincuenta grados.' },
+  { t: 'end', items: ['K para el error', 'φ_{m} = falta + 5° → α', 'ω_{m} en el nuevo cruce'], d: 6, say: 'Ganancia para el error, alfa a partir de la fase que falta, y omega m en el nuevo cruce.' } ] },
+{ id: 'ic-atraso', tema: 'T6', title: 'Compensador de atraso', link: 'diseno.html', scenes: [
+  { t: 'formula', label: 'Baja la ganancia en alta frecuencia', f: 'G_{c} = K_{c}β(Ts + 1)/(βTs + 1),  β > 1', note: 'El cruce se va a la izquierda, donde la planta ya tenía fase de sobra.', d: 9, cap: 'Más lento, pero más tranquilo y menos ruidoso.',
+    say: 'El atraso hace lo contrario: no presta fase, baja la ganancia en alta frecuencia. Así el cruce se va a la izquierda, a una frecuencia donde la planta ya tenía fase de sobra. El sistema queda más lento, pero más tranquilo y menos ruidoso.' },
+  { t: 'steps', head: 'Ogata 7-27: Kᵥ = 5, MF ≥ 40°', items: ['K = 5: G₁ = 5/(s(s+1)(0,5s+1)), inestable', 'Fase objetivo −180 + 40 + 12 = −128° → ω ≈ 0,5', 'Allí |G₁| ≈ 20 dB → β = 10', 'Cero en 0,1 (una década abajo), polo en 0,01', 'G_{c} = 0,5(s + 0,1)/(s + 0,01)'], d: 15, try: 2, tryq: 'Si |G₁| = 20 dB en el nuevo cruce, ¿cuánto vale β?', cap: 'Resultado: MF ≈ 42° y MG ≈ 14 dB.',
+    say: 'El ejemplo. Con K cinco la planta es inestable. Buscas la frecuencia donde la fase vale menos ciento veintiocho, que es menos ciento ochenta más los cuarenta pedidos más doce de colchón: cero coma cinco radianes por segundo. Allí el módulo vale veinte decibelios, así que beta es diez, para bajarlo a cero. El cero se pone una década por debajo, en cero coma uno, y el polo en cero coma cero uno.' },
+  { t: 'end', items: ['Busca la fase objetivo', 'β = 10^{|G₁|/20}', 'Cero una década abajo'], d: 6, say: 'Fase objetivo, beta a partir del módulo, y el cero una década por debajo del nuevo cruce.' } ] },
+{ id: 'ic-elegir', tema: 'T6', title: '¿Adelanto o atraso?', link: 'diseno.html', scenes: [
+  { t: 'table', head: 'Cuál elegir', rows: [['Más velocidad o ancho de banda', 'adelanto', 'c6'], ['Atenuar ruido de alta frecuencia', 'atraso', 'c4'], ['Faltan más de 55–60°', 'dos adelantos o adelanto-atraso'], ['«Mínimo compensador»', 'prueba antes una ganancia', 'c6']], d: 11, cap: 'Junio 2024: mínimo compensador para MF > 90° y MG > 70 dB.',
+    say: 'Para decidir: si te piden más rapidez, adelanto. Si te piden atenuar el ruido de alta frecuencia, o la planta ya es rápida de sobra, atraso. Si te falta muchísima fase, más de cincuenta y cinco o sesenta grados, un adelanto solo no llega: dos en serie o un adelanto-atraso. Y si piden el mínimo compensador, prueba primero con una simple ganancia.' },
+  { t: 'end', items: ['Rapidez → adelanto', 'Ruido → atraso', 'Mínimo → prueba una ganancia'], d: 6, say: 'Rapidez, adelanto; ruido, atraso; y lo mínimo, una ganancia.' } ] },
+/* ================= Examen julio 2026 ================= */
+{ id: 'ic-ex-a', tema: 'Examen', title: 'Julio 2026 · a) y b): polar y estabilidad', link: 'examenes.html', scenes: [
+  { t: 'formula', label: 'G = 1/(s+1), D = 1, H = 5/s', f: 'L = D·G·H = 5/(s(s+1))', note: 'Lazo cerrado: T = DG/(1 + DGH) = s/(s² + s + 5).', d: 8, cap: 'Ojo: el integrador está en el sensor H.',
+    say: 'El problema del examen. La planta es uno entre s más uno, el controlador uno y el sensor cinco entre s. En serie se multiplican: el lazo abierto es cinco entre s por s más uno. El integrador viene del sensor. Y el lazo cerrado sale s entre s cuadrado más s más cinco.' },
+  { t: 'nyquist', head: 'Diagrama polar de 5/(s(s+1))', L: LJ, wr: [0.35, 40], c: [-1.8, -1.2], R: 3, mirror: true, unit: true, d: 9, cap: 'Asíntota Re = −5, no cruza el eje real negativo: MG = ∞. MF ≈ 25°.',
+    say: 'El polar empieza abajo, pegado a la asíntota vertical en menos cinco, y llega al origen con menos ciento ochenta. Nunca cruza el semieje real negativo a frecuencia finita, así que el margen de ganancia es infinito. Corta el círculo unidad en dos coma trece radianes por segundo, con un margen de fase de unos veinticinco grados.' },
+  { t: 'steps', head: 'b) ¿Es estable?', items: ['P = 0 (polos 0 y −1)', 'No rodea el −1: N = 0', 'Z = N + P = 0 → ESTABLE', 'Routh: s² + s + 5, polos −0,5 ± j2,18 ✓'], d: 10, try: 2, tryq: 'Cuenta P y N. ¿Cuánto vale Z?', cap: 'Estable, pero con poco colchón (25°).',
+    say: 'Para la estabilidad: los polos de L son cero y menos uno, ninguno en el semiplano derecho, así que P es cero. La curva no rodea el menos uno, N es cero. Z igual a cero: estable. Y lo compruebas con Routh: s cuadrado más s más cinco tiene todos los coeficientes positivos.' },
+  { t: 'end', items: ['L = DGH', 'MG = ∞, MF ≈ 25°', 'Z = 0: estable'], d: 6, say: 'Multiplica los tres bloques, lee los márgenes en el polar y aplica Z igual a N más P.' } ] },
+{ id: 'ic-ex-c', tema: 'Examen', title: 'Julio 2026 · c): ¿cuándo no hay desfase?', link: 'examenes.html', scenes: [
+  { t: 'formula', label: 'T(jω) = jω / (5 − ω² + jω)', f: '∠T = 90° − ∠(5 − ω² + jω) = 0', note: 'Fase cero si el denominador también vale 90°: parte real nula.', d: 9, cap: 'El numerador jω ya aporta +90°.',
+    say: 'El apartado c pregunta para qué frecuencia la salida no tiene desfase. El lazo cerrado en j omega es j omega entre cinco menos omega cuadrado más j omega. El numerador aporta noventa grados, así que el denominador también tiene que valer noventa: su parte real tiene que ser cero.' },
+  { t: 'steps', head: 'Resolución', items: ['5 − ω² = 0', 'ω = √5 ≈ 2,24 rad/s', 'T(j√5) = j√5 / j√5 = 1', 'Ni desfase ni atenuación'], d: 9, try: 0, tryq: 'Iguala a cero la parte real del denominador.', cap: 'Por debajo adelanta, por encima retrasa.',
+    say: 'Cinco menos omega cuadrado igual a cero: omega igual a raíz de cinco, dos coma veinticuatro. Y compruebas: T vale exactamente uno. A esa frecuencia la senoide sale igual que entra.' },
+  { t: 'end', items: ['Fase de T = 0', 'Parte real del denominador = 0', 'ω = √5'], d: 6, say: 'Fase cero, parte real nula, raíz de cinco.' } ] },
+{ id: 'ic-ex-de', tema: 'Examen', title: 'Julio 2026 · d) y e): compensadores mínimos', link: 'examenes.html', scenes: [
+  { t: 'steps', head: 'd) MF = 50° con una ganancia', items: ['Fase pedida en el cruce: −130°', '−90° − arctan ω_{c} = −130° → ω_{c} = tan 40° = 0,839', 'K = ω_{c}√(1 + ω_{c}²)/5 = 0,22', 'MG = ∞ ≥ 10 dB ✓'], d: 12, try: 1, tryq: 'Si la fase en el cruce debe ser −130°, ¿dónde está el cruce?', cap: 'Una ganancia no cambia la fase: solo mueve el cruce.',
+    say: 'Apartado d: margen de fase cincuenta con el compensador mínimo, una ganancia. Una ganancia no cambia la fase, solo mueve dónde está el cruce. Así que buscas la frecuencia donde la fase vale menos ciento treinta: tangente de cuarenta grados, cero coma ochocientos treinta y nueve. Y eliges la ganancia que hace que el módulo valga uno allí: cero coma veintidós.' },
+  { t: 'steps', head: 'e) MF = 50° y Kᵥ > 10', items: ['Kᵥ = 5·D(0) > 10 → D(0) = 2,2 (Kᵥ = 11)', 'Solo con ganancia: MF ≈ 17°, faltan 33°', 'Adelanto α = 0,2 → φ_{m} = 41,8° en ω_{m} = 4,9', 'D = 11(s + 2,2)/(s + 11) → MF ≈ 53° ✓'], d: 14, cap: 'Un cero y un polo: el compensador de menor orden posible.',
+    say: 'Apartado e: además pide K v mayor que diez. K v es cinco por D en cero, así que la ganancia estática tiene que ser más de dos: dos coma dos. Con solo eso el margen cae a diecisiete grados. Faltan treinta y tres: un adelanto con alfa cero coma dos aporta cuarenta y uno coma ocho grados. Lo colocas en el nuevo cruce, cuatro coma nueve, y sale once por s más dos coma dos entre s más once, con cincuenta y tres grados.' },
+  { t: 'end', items: ['Mínimo: prueba una ganancia', 'Kᵥ fija la ganancia estática', 'Lo que falte: adelanto'], d: 6, say: 'Primero una ganancia, la constante de error fija la estática, y lo que falte de fase, con un adelanto.' } ] },
+{ id: 'ic-ex-c1', tema: 'Examen', title: 'Julio 2026 · C1: feedforward + feedback', link: 'examenes.html', scenes: [
+  { t: 'steps', head: 'u = F_{f}·R + C·(R − Y),  Y = G·u', items: ['Y = G(F_{f}R + CR − CY)', 'Y(1 + GC) = G(C + F_{f})R', 'Y/R = G(C + F_{f})/(1 + GC)', 'Seguimiento perfecto (H = 1): F_{f} = 1/G'], d: 12, try: 1, tryq: 'Pasa los términos con Y a la izquierda.', cap: 'El feedforward anticipa; el feedback corrige lo que queda.',
+    say: 'La cuestión uno. El controlador suma el feedforward de la referencia y el feedback del error. Sustituyes en la salida, pasas la Y a la izquierda y despejas: Y entre R es G por C más F f, entre uno más G C. Para seguimiento perfecto, F f tiene que ser uno entre G.' },
+  { t: 'formula', label: 'Con H = 5/s', f: 'F_{f} = 1/G + D(H − 1) = s + 5/s', note: 'La s pura es una derivada: no es propia, solo se puede aproximar.', d: 9, cap: 'Merece la pena comentarlo: suma puntos.',
+    say: 'Y con el sensor del problema, cinco entre s, la fórmula general da s más cinco entre s. Ojo: ese término s es una derivada pura, y un bloque así no se puede construir exactamente, solo aproximar. Decirlo suma.' },
+  { t: 'end', items: ['Despeja Y/R', 'F_{f} = 1/G (H = 1)', 'Si no es propia: aproxima'], d: 6, say: 'Despeja, inversa de la planta, y si sale una derivada pura, dilo.' } ] }
 ];
+})();
