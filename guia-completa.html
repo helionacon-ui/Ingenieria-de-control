@@ -1532,6 +1532,46 @@ Gm_dB = 20*log10(Gm)              % MG en dB</code></pre>
 </div></details></article>
 </div>
 
+<h3 id="examen-practicas-dic25">Examen de prácticas · Diciembre 2025</h3>
+<p>Segundo parcial de laboratorio del curso 2024-25.</p>
+<div class="ex-list">
+<article class="ex"><div class="ex-top"><h4>Comandos de MATLAB para un Bode con datos experimentales</h4><span class="tag pra">Prácticas · Dic 2025 · C1 · 1 pt</span><span class="tag">T5</span></div>
+<div class="enun"><p>Escribe los comandos de MATLAB que usarías para dibujar un diagrama de Bode a partir de los datos de un experimento real:</p>
+<div class="tw"><table><tr><th>Frecuencia de la senoidal</th><th>Relación de amplitudes (Y/X)</th><th>Desfase</th></tr>
+<tr><td>0,1</td><td>1,2</td><td>−2°</td></tr><tr><td>0,3</td><td>0,8</td><td>−20°</td></tr><tr><td>1</td><td>0,2</td><td>−30°</td></tr><tr><td>4</td><td>0,1</td><td>−50°</td></tr><tr><td>10</td><td>0,05</td><td>−80°</td></tr></table></div></div>
+<details class="sol"><summary>Ver solución paso a paso</summary><div class="body">
+<p>Se guardan las tres columnas en vectores, se pasa la relación de amplitudes a dB y se dibuja con el eje de frecuencias logarítmico.</p>
+<pre><code>w    = [0.1 0.3 1 4 10];          % frecuencias (rad/s)
+A    = [1.2 0.8 0.2 0.1 0.05];    % relación de amplitudes Y/X
+fase = [-2 -20 -30 -50 -80];      % desfase en grados
+
+subplot(2,1,1)
+semilogx(w, 20*log10(A), 'o-')    % módulo en dB
+grid on, ylabel('Módulo (dB)')
+
+subplot(2,1,2)
+semilogx(w, fase, 'o-')           % fase en grados
+grid on, ylabel('Fase (°)'), xlabel('\omega (rad/s)')</code></pre>
+<p>Alternativa con la Control System Toolbox:</p>
+<pre><code>sys = frd(A.*exp(1j*fase*pi/180), w);   % respuesta en frecuencia medida
+bode(sys, 'o-'), grid on</code></pre>
+<p class="res">Las tres claves: semilogx (eje logarítmico), 20*log10(A) (pasar a dB) y dos gráficas, módulo y fase.</p>
+</div></details></article>
+
+<article class="ex"><div class="ex-top"><h4>Identificar el depósito y elegir el regulador</h4><span class="tag pra">Prácticas · Dic 2025 · C2 · 1 pt</span><span class="tag">T1 · T2</span></div>
+<div class="enun"><p>En un experimento en lazo abierto sobre la maqueta de tanques acoplados, usando un solo depósito, la salida sube sin oscilar desde 0 hasta 1,6 m y se asienta hacia t = 25 s. La entrada es un escalón de 6,4 V en la bomba. Identifica la función de transferencia. ¿Qué regulador usarías para controlar ese sistema con realimentación unitaria y por qué?</p></div>
+<details class="sol"><summary>Ver solución paso a paso</summary><div class="body">
+<ol><li><b>Forma:</b> sube sin oscilar ni sobrepasar: primer orden, G(s) = K/(τs + 1).</li>
+<li><b>Ganancia:</b> K = salida final / entrada = 1,6 m / 6,4 V = <b>0,25 m/V</b>.</li>
+<li><b>Constante de tiempo:</b> el 63 % del valor final es 0,63·1,6 = 1,01 m; en la gráfica se alcanza hacia t ≈ 8 s → <b>τ ≈ 8 s</b>.</li>
+<li><b>G(s) ≈ 0,25/(8s + 1)</b>.</li></ol>
+<figure class="fig"><svg viewBox="0 0 440 200" class="plot" role="img" aria-label="Respuesta al escalón del depósito: sube hasta 1,6 m, con el 63 % en unos 8 s"><line x1="40" y1="170" x2="430" y2="170" stroke="var(--muted)"/><line x1="40" y1="170" x2="40" y2="12" stroke="var(--muted)"/><line x1="40" y1="36.7" x2="430" y2="36.7" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="100.8" y1="170" x2="100.8" y2="85.8" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="40" y1="85.8" x2="100.8" y2="85.8" stroke="var(--muted)" stroke-dasharray="4 4"/><polyline points="40.0,170.0 41.9,165.9 43.8,161.9 45.7,158.0 47.6,154.3 49.5,150.6 51.5,147.1 53.4,143.7 55.3,140.4 57.2,137.2 59.1,134.1 61.0,131.1 62.9,128.1 64.8,125.3 66.7,122.6 68.6,119.9 70.6,117.3 72.5,114.8 74.4,112.4 76.3,110.1 78.2,107.8 80.1,105.6 82.0,103.5 83.9,101.4 85.8,99.4 87.7,97.5 89.6,95.6 91.6,93.8 93.5,92.0 95.4,90.3 97.3,88.6 99.2,87.0 101.1,85.5 103.0,84.0 104.9,82.5 106.8,81.1 108.7,79.7 110.7,78.4 112.6,77.1 114.5,75.8 116.4,74.6 118.3,73.5 120.2,72.3 122.1,71.2 124.0,70.1 125.9,69.1 127.8,68.1 129.7,67.1 131.7,66.2 133.6,65.3 135.5,64.4 137.4,63.5 139.3,62.7 141.2,61.9 143.1,61.1 145.0,60.4 146.9,59.6 148.8,58.9 150.8,58.2 152.7,57.6 154.6,56.9 156.5,56.3 158.4,55.7 160.3,55.1 162.2,54.5 164.1,54.0 166.0,53.4 167.9,52.9 169.8,52.4 171.8,51.9 173.7,51.5 175.6,51.0 177.5,50.6 179.4,50.1 181.3,49.7 183.2,49.3 185.1,48.9 187.0,48.5 188.9,48.2 190.9,47.8 192.8,47.5 194.7,47.1 196.6,46.8 198.5,46.5 200.4,46.2 202.3,45.9 204.2,45.6 206.1,45.3 208.0,45.1 209.9,44.8 211.9,44.6 213.8,44.3 215.7,44.1 217.6,43.9 219.5,43.6 221.4,43.4 223.3,43.2 225.2,43.0 227.1,42.8 229.0,42.6 231.0,42.4 232.9,42.3 234.8,42.1 236.7,41.9 238.6,41.8 240.5,41.6 242.4,41.4 244.3,41.3 246.2,41.2 248.1,41.0 250.1,40.9 252.0,40.7 253.9,40.6 255.8,40.5 257.7,40.4 259.6,40.3 261.5,40.2 263.4,40.0 265.3,39.9 267.2,39.8 269.1,39.7 271.1,39.6 273.0,39.6 274.9,39.5 276.8,39.4 278.7,39.3 280.6,39.2 282.5,39.1 284.4,39.1 286.3,39.0 288.2,38.9 290.2,38.8 292.1,38.8 294.0,38.7 295.9,38.6 297.8,38.6 299.7,38.5 301.6,38.5 303.5,38.4 305.4,38.4 307.3,38.3 309.2,38.3 311.2,38.2 313.1,38.2 315.0,38.1 316.9,38.1 318.8,38.0 320.7,38.0 322.6,37.9 324.5,37.9 326.4,37.9 328.3,37.8 330.3,37.8 332.2,37.8 334.1,37.7 336.0,37.7 337.9,37.7 339.8,37.6 341.7,37.6 343.6,37.6 345.5,37.5 347.4,37.5 349.3,37.5 351.3,37.5 353.2,37.4 355.1,37.4 357.0,37.4 358.9,37.4 360.8,37.3 362.7,37.3 364.6,37.3 366.5,37.3 368.4,37.3 370.4,37.2 372.3,37.2 374.2,37.2 376.1,37.2 378.0,37.2 379.9,37.2 381.8,37.1 383.7,37.1 385.6,37.1 387.5,37.1 389.4,37.1 391.4,37.1 393.3,37.1 395.2,37.1 397.1,37.0 399.0,37.0 400.9,37.0 402.8,37.0 404.7,37.0 406.6,37.0 408.5,37.0 410.5,37.0 412.4,37.0 414.3,36.9 416.2,36.9 418.1,36.9 420.0,36.9" fill="none" stroke="var(--signal)" stroke-width="2.2"/><circle cx="100.8" cy="85.8" r="4" fill="var(--warn)"/><text x="108.8" y="99.8" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">63 % = 1,01 m</text><text x="34" y="40.7" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">1,6</text><text x="101" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">τ ≈ 8</text><text x="230" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">25</text><text x="420" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">50 s</text></svg><figcaption>Curva de 0,25/(8s + 1) ante un escalón de 6,4 V. La constante de tiempo se lee donde la salida alcanza el 63 % del valor final.</figcaption></figure>
+<ol start="5"><li><b>Regulador: un PI.</b> La planta es tipo 0 (sin integrador): con solo P queda error permanente 1/(1 + K<sub>p</sub>·0,25). La acción integral lo anula.</li>
+<li>La acción derivativa no hace falta: un primer orden no oscila, y la D amplificaría el ruido del sensor de nivel.</li></ol>
+<p class="res">El valor de τ depende de cómo se lea la gráfica (aquí, el 63 %). Lo que puntúa es el método: K = Δsalida/Δentrada y τ en el 63 %.</p>
+</div></details></article>
+</div>
+
 </section>
 <!-- ===================== MAQUETA ===================== -->
 <section class="sec" style="--tc:var(--c2);--tcs:var(--c2s)">
@@ -1996,6 +2036,15 @@ function exCard(e,kind){const tag=`<span class="tag ${kind}">${e.src}</span>`;
   return `<article class="ex"><div class="ex-top"><h4>${e.t}</h4>${tag}<span class="tag">${e.tema}</span></div><div class="enun">${e.q}</div>${ap}
   <details class="sol"><summary>Ver solución paso a paso</summary><div class="body">${e.s}${chk?`<div>${chk}</div>`:''}</div></details></article>`}
 const EX=[
+{t:'Senoide, efecto de Kc y del sensor: G(s) = 7(2s+1)/((3s+1)(s+a))',src:'Dic 2025 · P1 · 3 pts',tema:'T5',q:'<p>Sistema en lazo cerrado con G(s) = 7(2s + 1)/((3s + 1)(s + a)) y H(s) = 1.</p>',
+ ap:['(1 pt) Con a = 1 y referencia r(t) = X·sen(ωt), calcular la frecuencia para que la amplitud de la salida sea 0,5·X.','(0,5 pt) Con a = 1, si se añade K<sub>c</sub> = 2 el efecto es: a) MF baja · b) MF y MG bajan · c) MF sube · d) ninguna de las anteriores.','(0,5 pt) Con a = 1, si el sensor pasa a ser H(s) = (2s + 1)/(0,2s + 1): a) MF y MG suben · b) MF y MG bajan · c) MG sube · d) ninguna de las anteriores.','(1 pt) Con a = 0, ¿cuánto debe valer K<sub>c</sub> para tener MF = 88°? Con ese K<sub>c</sub>, calcular el MG.'],
+ s:`<ol><li><b>a)</b> La referencia entra al lazo cerrado, así que se usa T(s) = G/(1 + G) = 7(2s + 1)/(3s² + 18s + 8). Se impone |T(jω)| = 0,5: 49(1 + 4ω²) = 0,25·[(8 − 3ω²)² + 324ω²] → 9ω⁴ − 508ω² − 132 = 0 → ω² = 56,7 → <b>ω = 7,53 rad/s</b>.</li>
+<li><b>b.1)</b> Fase de G: arctan 2ω − arctan 3ω − arctan ω. Nunca llega a −180° (un cero y dos polos: tiende a −90°), así que <b>MG = ∞</b> con cualquier ganancia. Con K<sub>c</sub> = 2 el cruce sube de 4,57 a 9,29 rad/s y el MF pasa de 100,3° a 95,1°. Respuesta: <b>a) MF baja</b>.</li>
+<li><b>b.2)</b> El lazo abierto pasa a ser G·H. El MG sigue siendo ∞ (la fase tampoco llega a −180°), y el cruce se va a 46 rad/s con MF = 96,6°, algo menor que 100,3°. El MF baja y el MG no cambia: <b>d) ninguna de las anteriores</b>.</li>
+<li><b>c)</b> Con a = 0: L = K<sub>c</sub>·7(2s + 1)/(s(3s + 1)), fase −90° + arctan 2ω − arctan 3ω. MF = 88° → fase −92° → arctan 3ω − arctan 2ω = 2° → ω/(1 + 6ω²) = tan 2° = 0,0349 → 0,2095ω² − ω + 0,0349 = 0 → <b>ω = 4,74 rad/s</b> (o 0,0352 rad/s).</li>
+<li>K<sub>c</sub> = ω·√(1 + 9ω²)/(7·√(1 + 4ω²)). Con ω = 4,74: <b>K<sub>c</sub> = 1,01</b>. Con la otra solución, K<sub>c</sub> = 0,00504, un lazo unas 130 veces más lento. <b>MG = ∞</b> en los dos casos: la fase nunca baja de −101,5°.</li></ol>
+<p class="res">Hay dos frecuencias con fase −92° porque la fase baja hasta −101,5° en ω = 0,41 rad/s y luego vuelve a −90°. La respuesta natural es K<sub>c</sub> ≈ 1.</p>`,chk:['7(2s+1)','(3s+1)(s+1)',1,4.57,1]},
+
 {t:'Alerón de avión: G(s) = 0,2/(s(s+0,1))',src:'Dic 2026 · P1 · 3 pts',tema:'T1 · T5 · T6',q:'<p>Sistema de posicionamiento hidráulico del alerón de un avión, con G(s) = 0,2/(s(s + 0,1)), entrada u(t) en voltios, salida θ(t) en grados y realimentación unitaria.</p>',
  ap:['Mínimo compensador que consiga un error de velocidad en régimen permanente ≤ 0,25°.','Con ese compensador, calcular MF y MG y dibujar de forma aproximada la respuesta del lazo cerrado ante un escalón unitario.','Mínimo compensador para que, además de la condición a), el sistema tenga MF ≥ 40° y MG ≥ 20 dB.'],
  s:`<ol><li><b>a)</b> Tipo 1: basta una ganancia K. K<sub>v</sub> = lím s·K·G(s) = K·0,2/0,1 = 2K. Error ante rampa = 1/K<sub>v</sub> ≤ 0,25 → K<sub>v</sub> ≥ 4 → <b>K = 2</b>.</li>
@@ -2004,14 +2053,14 @@ const EX=[
 <li><b>c)</b> Red de adelanto manteniendo K = 2. φ<sub>m</sub> = 40° − 9° + 5° (margen) ≈ 36° → α = (1 − sen 36°)/(1 + sen 36°) = <b>0,26</b>. Nueva ω<sub>c</sub> donde |L| = √α = 0,51 (−5,85 dB): <b>ω<sub>m</sub> = 0,883 rad/s</b>. T = 1/(√α·ω<sub>m</sub>) = 2,22 s; αT = 0,578 s.</li>
 <li>G<sub>c</sub>(s) = 2·(1 + 2,22s)/(1 + 0,578s) = 7,69·(s + 0,450)/(s + 1,731). Comprobación: <b>MF = 42,4°</b> en 0,883 rad/s y <b>MG = ∞</b> (orden 2 más adelanto: la fase no cruza −180°). K<sub>v</sub> sigue valiendo 4.</li></ol>
 <p class="res">Con solo la ganancia se cumple el error pero queda MF = 9° (muy oscilante); el adelanto sube el MF a 42° sin tocar el error.</p>`,chk:['0.2','s(s+0.1)',2,0.629,1]},
-{t:'Método de sintonía del relé',src:'Dic 2026 · C1 · 1 pt',tema:'T3',q:'<p>Explica el método de sintonía del relé (<i>feedback relay</i>).</p>',
+{t:'Método de sintonía del relé',src:'Dic 2025 y Dic 2026 · C1 · 1 pt',tema:'T3',q:'<p>Explica el método de sintonía del relé (<i>feedback relay</i>).</p>',
  s:`<ol><li>Se sustituye el controlador por un relé de amplitud ±d, con el lazo cerrado.</li>
 <li>El sistema entra solo en una oscilación mantenida (ciclo límite). Se miden su amplitud a y su periodo P<sub>u</sub>.</li>
 <li>Por la función descriptiva del relé, la ganancia crítica es <b>K<sub>u</sub> = 4d/(π·a)</b>.</li>
 <li>Con K<sub>u</sub> y P<sub>u</sub> se entra en la tabla de Ziegler–Nichols de lazo cerrado. Para un PID: K<sub>p</sub> = 0,6·K<sub>u</sub>, T<sub>i</sub> = 0,5·P<sub>u</sub>, T<sub>d</sub> = 0,125·P<sub>u</sub>.</li>
 <li>Ventajas: es automático (autotuning), la amplitud de la oscilación se controla con d y no hay que llevar la planta al borde de la inestabilidad.</li></ol>
 <p class="res">Acompáñalo con el dibujo del lazo con el relé y las dos ondas: cuadrada en u, casi senoidal en y.</p>`},
-{t:'Identificar un PID por su respuesta',src:'Dic 2026 · C2 · 1 pt',tema:'T2',q:'<p>Un lazo con realimentación unitaria se sintonizó con PID2 (K<sub>p</sub> = 6, K<sub>i</sub> = 2, K<sub>d</sub> = 0,5) y después se modificaron los parámetros hasta obtener PID1. En la gráfica, PID2 tiene un sobrepico de 1,23 aproximadamente y oscila alrededor de 1; PID1 tiene menos sobrepico (1,1 aproximadamente) y al final se queda algo por debajo de 1. La planta no tiene polos en el origen. Identifica los parámetros del controlador modificado: a) K<sub>p</sub> = 6, K<sub>i</sub> = 2, K<sub>d</sub> = 1 · b) K<sub>p</sub> = 7, K<sub>i</sub> = 2, K<sub>d</sub> = 0,5 · c) K<sub>p</sub> = 6, K<sub>i</sub> = 3, K<sub>d</sub> = 0,5 · d) K<sub>p</sub> = 6, K<sub>i</sub> = 0, K<sub>d</sub> = 1.</p><p class="muted">El enunciado original pide «PID2», que ya está dado: es una errata y lo que se identifica es PID1.</p>',
+{t:'Identificar un PID por su respuesta',src:'Dic 2025 y Dic 2026 · C2 · 1 pt',tema:'T2',q:'<p>Un lazo con realimentación unitaria se sintonizó con PID2 (K<sub>p</sub> = 6, K<sub>i</sub> = 2, K<sub>d</sub> = 0,5) y después se modificaron los parámetros hasta obtener PID1. En la gráfica, PID2 tiene un sobrepico de 1,23 aproximadamente y oscila alrededor de 1; PID1 tiene menos sobrepico (1,1 aproximadamente) y al final se queda algo por debajo de 1. La planta no tiene polos en el origen. Identifica los parámetros del controlador modificado: a) K<sub>p</sub> = 6, K<sub>i</sub> = 2, K<sub>d</sub> = 1 · b) K<sub>p</sub> = 7, K<sub>i</sub> = 2, K<sub>d</sub> = 0,5 · c) K<sub>p</sub> = 6, K<sub>i</sub> = 3, K<sub>d</sub> = 0,5 · d) K<sub>p</sub> = 6, K<sub>i</sub> = 0, K<sub>d</sub> = 1.</p><p class="muted">El enunciado original pide «PID2», que ya está dado: es una errata y lo que se identifica es PID1.</p>',
  s:`<ol><li><b>b)</b> Más K<sub>p</sub> y <b>c)</b> más K<sub>i</sub> darían <b>más</b> sobrepico, y PID1 tiene menos: descartadas.</li>
 <li>Menos sobrepico apunta a más derivada (K<sub>d</sub> = 1): quedan a) y d).</li>
 <li>PID1 acaba por debajo de 1 sin corregirse: eso es <b>error permanente</b>. Sin acción integral y con una planta sin polos en el origen, el lazo es tipo 0 y el error ante escalón vale 1/(1 + K<sub>p</sub>·K). Para eso da el enunciado el dato de los polos.</li>
