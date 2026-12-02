@@ -723,6 +723,81 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 <figcaption><b>Lazo cerrado con realimentación unitaria.</b> Gris discontinuo: la referencia. Azul: la salida. El chip muestra el error al final de la simulación y el valor teórico.</figcaption>
 <p class="try">elige tipo 0 con rampa: el error crece sin parar. Con tipo 1 y rampa, el error se queda fijo en 1/K.</p>
 </figure>
+<h3 id="dibujar-respuesta">Cómo dibujar la respuesta ante un escalón y ante una rampa</h3>
+<p>En el examen piden «dibuja de forma aproximada la respuesta». No hay que calcular la curva punto a punto: se calculan unos pocos números, se marcan y se unen.</p>
+<div class="zero"><p class="ft">Antes de dibujar: tres datos</p>
+<ol><li><b>Lazo cerrado.</b> Con realimentación unitaria, T(s) = G/(1 + G). Su denominador da ω<sub>n</sub> y ζ.</li>
+<li><b>Tipo del sistema.</b> Cuenta los factores 1/s de G(s): ese número decide el error.</li>
+<li><b>Forma.</b> ζ &lt; 1: oscila. ζ ≥ 1 o primer orden: sube sin pasarse.</li></ol></div>
+
+<h4>Entrada escalón, paso a paso</h4>
+<ol class="steps">
+<li><b>Valor final.</b> Dibuja una línea horizontal discontinua. Tipo 0: se queda en K<sub>p</sub>/(1 + K<sub>p</sub>), por debajo de 1. Tipo 1 o más: llega a 1.</li>
+<li><b>Arranque.</b> Sale de 0. Un primer orden arranca con pendiente (valor final)/τ; un segundo orden arranca con pendiente 0, tumbado.</li>
+<li><b>Si es primer orden:</b> marca el 63 % en t = τ y el 98 % en t = 4τ, y une con una curva que se va frenando.</li>
+<li><b>Si es segundo orden con ζ &lt; 1:</b> marca el pico. Altura: valor final·(1 + M<sub>p</sub>), con M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup>. Instante: t<sub>p</sub> = π/ω<sub>d</sub>, con ω<sub>d</sub> = ω<sub>n</sub>√(1−ζ²).</li>
+<li><b>Oscilaciones.</b> Cada pico o valle llega t<sub>p</sub> segundos después del anterior, y cada uno se aleja menos del valor final.</li>
+<li><b>Final.</b> Marca t<sub>s</sub> ≈ 4/(ζω<sub>n</sub>): a partir de ahí la curva va pegada al valor final (banda del ±2 %).</li>
+</ol>
+
+<h4>Entrada rampa, paso a paso</h4>
+<ol class="steps">
+<li><b>Dibuja la rampa</b> r(t) = t en discontinuo: una recta a 45° desde el origen.</li>
+<li><b>Calcula el error final</b> con el tipo: K<sub>v</sub> = lím s·G(s) y error = 1/K<sub>v</sub>.</li>
+<li><b>Dibuja la asíntota.</b> Tipo 1: una recta paralela a la rampa, desplazada 1/K<sub>v</sub> hacia la derecha (corta el eje de tiempos en t = 1/K<sub>v</sub>). Es la recta y = t − 1/K<sub>v</sub>.</li>
+<li><b>Arranque.</b> La salida sale de 0 con pendiente 0: empieza tumbada, por debajo de la rampa.</li>
+<li><b>Une.</b> La curva sube hasta la asíntota y, si ζ &lt; 1, oscila alrededor de ella con el mismo ritmo que en el escalón (picos cada t<sub>p</sub>), hasta pegarse hacia t<sub>s</sub>.</li>
+</ol>
+<div class="tw"><table><tr><th>Tipo de G(s)</th><th>Ante escalón</th><th>Ante rampa</th><th>Cómo queda el dibujo de la rampa</th></tr>
+<tr><td><b>0</b> (sin 1/s)</td><td>error 1/(1 + K<sub>p</sub>)</td><td>error infinito</td><td>La salida sube con menos pendiente que la rampa y se separa cada vez más.</td></tr>
+<tr><td><b>1</b> (un 1/s)</td><td>error 0</td><td>error 1/K<sub>v</sub></td><td>Paralela a la rampa, por debajo una distancia fija.</td></tr>
+<tr><td><b>2</b> (dos 1/s)</td><td>error 0</td><td>error 0</td><td>Acaba encima de la rampa.</td></tr></table></div>
+
+<figure class="fig">
+<p class="ft">Pruébalo · G(s) = K/(s(s + a)) con realimentación unitaria</p>
+<div class="ctrl">
+<label for="dbK">K <input id="dbK" type="range" min="0.5" max="40" step="0.5" value="4"> <output id="dbKo"></output></label>
+<label for="dbA">a <input id="dbA" type="range" min="0.2" max="8" step="0.1" value="2"> <output id="dbAo"></output></label>
+</div>
+<div class="figs2"><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Escalón</b></p><div id="dbStep"></div></div><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Rampa</b></p><div id="dbRamp"></div></div></div>
+<div class="readout" id="dbOut"></div>
+<figcaption><b>Izquierda:</b> valor final (discontinua), pico (rojo), banda del ±2 % (verde) y t<sub>s</sub>. <b>Derecha:</b> rampa (discontinua gris), asíntota y = t − 1/K<sub>v</sub> (punteada) y el error final (rojo).</figcaption>
+<p class="try">sube K: en el escalón crece el pico, y en la rampa baja el error. Por eso luego hace falta el compensador.</p>
+</figure>
+
+<details class="sol"><summary>Ejemplo resuelto: G(s) = 4/(s(s + 2))</summary><div class="body">
+<ol><li><b>Lazo cerrado:</b> T(s) = 4/(s² + 2s + 4) → ω<sub>n</sub> = 2 rad/s; 2ζω<sub>n</sub> = 2 → ζ = 0,5. Tipo 1.</li>
+<li><b>Escalón.</b> Valor final 1. M<sub>p</sub> = e<sup>−0,5π/√0,75</sup> = 16,3 % → pico en 1,16. ω<sub>d</sub> = 2·√0,75 = 1,73 → t<sub>p</sub> = π/1,73 = 1,81 s. t<sub>s</sub> ≈ 4/(0,5·2) = 4 s.</li>
+<li><b>Dibujo del escalón:</b> sale tumbada de 0, pico de 1,16 en 1,8 s, pequeño valle hacia 3,6 s y pegada a 1 desde los 4 s.</li>
+<li><b>Rampa.</b> K<sub>v</sub> = lím s·G = 4/2 = 2 → error = 0,5. Asíntota: y = t − 0,5.</li>
+<li><b>Dibujo de la rampa:</b> recta a 45°, paralela que corta el eje en t = 0,5, y la salida que sale tumbada de 0, alcanza la paralela hacia los 2 s con una pequeña oscilación y se queda sobre ella.</li></ol>
+<p class="res">Son los valores con los que arranca la figura de arriba (K = 4, a = 2).</p>
+</div></details>
+<h3 id="errores-kp-kv-ka">Errores de posición, velocidad y aceleración</h3>
+<p>Son los tres errores en régimen permanente, uno por cada entrada de prueba. Cada uno tiene su constante. En el examen de diciembre de 2026 se pidió «un error de velocidad menor o igual a 0,25°».</p>
+<div class="tw"><table><tr><th>Error de…</th><th>Entrada</th><th>Constante</th><th>Error final</th></tr>
+<tr><td><b>Posición</b></td><td>Escalón, r = 1</td><td>K<sub>p</sub> = lím G(s)</td><td>1/(1 + K<sub>p</sub>)</td></tr>
+<tr><td><b>Velocidad</b></td><td>Rampa, r = t</td><td>K<sub>v</sub> = lím s·G(s)</td><td>1/K<sub>v</sub></td></tr>
+<tr><td><b>Aceleración</b></td><td>Parábola, r = t²/2</td><td>K<sub>a</sub> = lím s²·G(s)</td><td>1/K<sub>a</sub></td></tr></table></div>
+<p>Los límites son con s → 0 y G(s) es el <b>lazo abierto</b> (con H(s), se usa G·H). El resultado depende del tipo:</p>
+<div class="tw"><table><tr><th>Tipo (n.º de 1/s)</th><th>Posición</th><th>Velocidad</th><th>Aceleración</th></tr>
+<tr><td><b>0</b></td><td>1/(1 + K<sub>p</sub>)</td><td>∞</td><td>∞</td></tr>
+<tr><td><b>1</b></td><td>0</td><td>1/K<sub>v</sub></td><td>∞</td></tr>
+<tr><td><b>2</b></td><td>0</td><td>0</td><td>1/K<sub>a</sub></td></tr></table></div>
+<div class="zero"><p class="ft">Receta de examen</p>
+<ol><li><b>Mira el tipo:</b> cuenta los 1/s del lazo abierto.</li>
+<li><b>Elige la constante</b> según la entrada que nombre el enunciado: posición → K<sub>p</sub>, velocidad → K<sub>v</sub>, aceleración → K<sub>a</sub>.</li>
+<li><b>Calcula el límite</b> dejando la ganancia K como incógnita.</li>
+<li><b>Impón el error</b> y despeja K. Si la entrada no es unitaria (escalón de altura A o rampa de pendiente A), el error se multiplica por A.</li>
+<li><b>Si sale ∞</b> con cualquier K, hace falta subir el tipo: añadir un integrador (acción I).</li></ol></div>
+<details class="sol"><summary>Ejemplo del examen de diciembre de 2026: G(s) = 0,2/(s(s + 0,1))</summary><div class="body">
+<p><b>Enunciado:</b> mínimo compensador para un error de velocidad en régimen permanente ≤ 0,25°.</p>
+<ol><li><b>Tipo:</b> hay un 1/s → tipo 1. El error de posición ya es 0 y el de velocidad es finito, así que basta una ganancia K.</li>
+<li><b>Constante:</b> K<sub>v</sub> = lím s·K·0,2/(s(s + 0,1)) = K·0,2/0,1 = 2K.</li>
+<li><b>Error de velocidad:</b> 1/K<sub>v</sub> = 1/(2K) ≤ 0,25 → K<sub>v</sub> ≥ 4 → <b>K ≥ 2</b>.</li>
+<li><b>Los otros dos errores</b> con K = 2: posición 0 (K<sub>p</sub> = ∞) y aceleración ∞ (K<sub>a</sub> = 0).</li></ol>
+<p class="res">Significado: si el alerón tiene que seguir una consigna que sube 1° por segundo, irá siempre 0,25° por detrás. El problema completo está en <a href="#examenes">Exámenes y teoría</a>.</p>
+</div></details>
 <div class="examen"><span class="label">Cómo cae en el examen</span><p>No como pregunta propia, pero lo necesitas en el problema grande: el apartado «error &lt; X» y el «dibuja la respuesta al escalón» salen de aquí.</p></div>
 </section>
 <section class="sec" style="--tc:var(--c2);--tcs:var(--c2s)">
@@ -3046,5 +3121,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 </script>
 <script src="anim-manim.js?v=31304" defer></script>
 <script src="anim-temas.js?v=31215" defer></script>
+<script src="assets/dibujar.js?v=2"></script>
 </body>
 </html>
