@@ -208,6 +208,59 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 
 <h3>Práctica 7 · Ejercicios</h3>
 <div class="ex-list" id="pracList"></div>
+
+<h3 id="examen-practicas-dic26">Examen de prácticas · Diciembre 2026</h3>
+<p>Los dos ejercicios del examen de prácticas, reconstruidos de memoria. El primero se contesta escribiendo los comandos de MATLAB; el segundo, dibujando el modelo de Simulink con sus bloques.</p>
+<div class="ex-list">
+<article class="ex"><div class="ex-top"><h4>Comandos de MATLAB para MF y MG</h4><span class="tag pra">Prácticas · Dic 2026 · Ej. 1</span><span class="tag">T5</span></div>
+<div class="enun"><p>Se dan G(s), H(s) y la figura de un lazo cerrado con G en la cadena directa y H en la realimentación. Escribe los comandos de MATLAB para obtener el margen de fase y el margen de ganancia.</p></div>
+<details class="sol"><summary>Ver solución paso a paso</summary><div class="body">
+<p>Los márgenes se calculan con el <b>lazo abierto G·H</b>, no con el lazo cerrado.</p>
+<pre><code>s = tf('s');                  % variable de Laplace
+G = 10/(s*(s+1)*(s+5));       % la G del enunciado (ejemplo)
+H = 1/(0.1*s+1);              % la H del enunciado (ejemplo)
+
+L = G*H;                      % lazo abierto
+margin(L)                     % dibuja el Bode con MG y MF marcados
+
+[Gm, Pm, Wcg, Wcp] = margin(L);   % valores numéricos
+Gm_dB = 20*log10(Gm)              % MG en dB</code></pre>
+<div class="tw"><table><tr><th>Salida</th><th>Qué es</th></tr>
+<tr><td><code>Gm</code></td><td>Margen de ganancia en valor absoluto (por eso se pasa a dB).</td></tr>
+<tr><td><code>Pm</code></td><td>Margen de fase en grados.</td></tr>
+<tr><td><code>Wcg</code></td><td>Frecuencia donde la fase vale −180° (ahí se mide el MG).</td></tr>
+<tr><td><code>Wcp</code></td><td>Frecuencia donde la ganancia vale 0 dB (ahí se mide el MF).</td></tr></table></div>
+<p class="res">Si además piden el lazo cerrado: T = feedback(G, H) y step(T).</p>
+</div></details></article>
+
+<article class="ex"><div class="ex-top"><h4>Control de un tanque de agua en Simulink</h4><span class="tag pra">Prácticas · Dic 2026 · Ej. 2</span><span class="tag">T2</span></div>
+<div class="enun"><p>Dibuja el diagrama de bloques del control de nivel de un tanque de agua con su PID y una señal de control limitada a un máximo de 250. Explica cada bloque con su nombre, tal como aparece en Simulink, incluido el Scope, y pon una función de transferencia de ejemplo para el tanque, por ejemplo 0,2/(1 + 200s).</p></div>
+<details class="sol"><summary>Ver solución paso a paso</summary><div class="body">
+<figure class="fig"><div style="overflow-x:auto"><svg viewBox="0 0 760 200" class="plot" style="min-width:640px" role="img" aria-label="Modelo de Simulink: Step, Sum, PID Controller, Saturation, Transfer Fcn y Scope, con realimentación de la salida al Sum">
+<g stroke="var(--fg)" stroke-width="1.5" fill="none"><path d="M70 70H112M144 70H190M270 70H320M380 70H430M550 70H660"/><path d="M600 70V150H128V86"/></g>
+<g fill="var(--fg)"><path d="M112 70l-8-4v8z"/><path d="M190 70l-8-4v8z"/><path d="M320 70l-8-4v8z"/><path d="M430 70l-8-4v8z"/><path d="M660 70l-8-4v8z"/><path d="M128 86l-4 8h8z"/><circle cx="600" cy="70" r="3"/></g>
+<rect x="20" y="48" width="50" height="44" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><path d="M30 82H44V58H60" stroke="var(--signal)" stroke-width="2" fill="none"/>
+<circle cx="128" cy="70" r="16" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><text x="116" y="74" font-family="ui-monospace,monospace" font-size="12" fill="var(--fg)" text-anchor="middle">+</text><text x="128" y="84" font-family="ui-monospace,monospace" font-size="12" fill="var(--fg)" text-anchor="middle">−</text>
+<rect x="190" y="48" width="80" height="44" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><text x="230" y="74" font-family="ui-monospace,monospace" font-size="12" fill="var(--fg)" text-anchor="middle">PID(s)</text>
+<rect x="320" y="48" width="60" height="44" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><path d="M330 84H342L358 56H370" stroke="var(--signal)" stroke-width="2" fill="none"/>
+<rect x="430" y="44" width="120" height="52" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><text x="490" y="64" font-family="ui-monospace,monospace" font-size="12" fill="var(--fg)" text-anchor="middle">0.2</text><line x1="455" y1="70" x2="525" y2="70" stroke="var(--fg)"/><text x="490" y="86" font-family="ui-monospace,monospace" font-size="12" fill="var(--fg)" text-anchor="middle">200s+1</text>
+<rect x="660" y="44" width="50" height="52" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><rect x="668" y="52" width="34" height="24" fill="none" stroke="var(--signal)" stroke-width="1.5"/>
+<g font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)" text-anchor="middle"><text x="45" y="110">Step</text><text x="128" y="36">Sum</text><text x="230" y="110">PID Controller</text><text x="350" y="110">Saturation</text><text x="350" y="124">0 … 250</text><text x="490" y="114">Transfer Fcn</text><text x="685" y="114">Scope</text><text x="364" y="168">realimentación del nivel medido</text></g>
+</svg></div><figcaption>Los nombres bajo cada bloque son los que pone Simulink por defecto.</figcaption></figure>
+<div class="tw"><table><tr><th>Bloque</th><th>Librería</th><th>Qué hace</th><th>Parámetros</th></tr>
+<tr><td><b>Step</b></td><td>Sources</td><td>Consigna de nivel (referencia).</td><td>Step time, Final value</td></tr>
+<tr><td><b>Sum</b></td><td>Math Operations</td><td>Calcula el error = consigna − nivel.</td><td>List of signs: <code>+-</code></td></tr>
+<tr><td><b>PID Controller</b></td><td>Continuous</td><td>Calcula la señal de control a partir del error.</td><td>P, I, D y N (filtro derivativo)</td></tr>
+<tr><td><b>Saturation</b></td><td>Discontinuities</td><td>Limita la señal de control al máximo del actuador.</td><td>Upper limit: <code>250</code>, Lower limit: <code>0</code></td></tr>
+<tr><td><b>Transfer Fcn</b></td><td>Continuous</td><td>La planta (el tanque).</td><td>Numerator <code>[0.2]</code>, Denominator <code>[200 1]</code></td></tr>
+<tr><td><b>Scope</b></td><td>Sinks</td><td>Muestra el nivel en el tiempo.</td><td>—</td></tr></table></div>
+<ol><li><b>Realimentación:</b> sale de la salida de Transfer Fcn y vuelve a la entrada «−» del Sum.</li>
+<li><b>Planta de ejemplo:</b> 0,2/(200s + 1) es un primer orden con ganancia 0,2 y constante de tiempo de 200 s.</li>
+<li><b>El límite de 250</b> también se puede poner dentro del PID Controller: pestaña «Output saturation», «Limit output», Upper limit 250, con Anti-windup method «clamping». Así el integrador no se dispara mientras el actuador está saturado.</li></ol>
+<p class="res">Orden de la cadena: Step → Sum → PID Controller → Saturation → Transfer Fcn → Scope.</p>
+</div></details></article>
+</div>
+
 </section>
 
 <section class="sec" style="--tc:var(--c8);--tcs:var(--c8s)">
