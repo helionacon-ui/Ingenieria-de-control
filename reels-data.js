@@ -10,7 +10,7 @@ function so(zeta, wn, t) { var wd = wn * Math.sqrt(1 - zeta * zeta); return 1 - 
 var L1 = tf([4], [1, 2, 0]), L2 = tf([1], [0.5, 1.5, 1, 0]), L3 = tf([5], [1, 7, 6, 0]), LJ = tf([5], [1, 1, 0]);
 window.REELS = [
 /* ================= T1 · Sistemas controlados ================= */
-{ id: 'ic-lazo', tema: 'T1', title: 'El lazo de control en 30 s', link: 'pid.html', scenes: [
+{ id: 'ic-lazo', tema: 'T1', title: 'El lazo de control en 30 s', link: 'tema-1.html', scenes: [
   { t: 'title', kick: 'TEMA 1', text: 'Medir, comparar, corregir', sub: 'Lo que hace cualquier sistema de control', d: 4, cap: 'Un termostato, el control de crucero o un piloto automático hacen lo mismo.',
     say: 'Todos los sistemas de control, desde un termostato hasta un piloto automático, hacen lo mismo: miden lo que está pasando, lo comparan con lo que quieren y corrigen. Vamos a ponerle nombre a cada pieza.' },
   { t: 'blocks', head: 'Las piezas del lazo', items: ['r', { t: 'C(s)', c: 'c6' }, { t: 'G(s)', c: 'c4' }, 'y'], d: 9, cap: 'r es la consigna, y la salida, C el controlador, G la planta. El error es e = r − y.',
@@ -18,7 +18,7 @@ window.REELS = [
   { t: 'formula', label: 'Lazo cerrado con realimentación unitaria', f: 'T(s) = C·G / (1 + C·G)', note: 'L = C·G es el lazo abierto. Los polos de 1 + L = 0 deciden si es estable.', d: 8, cap: '«La directa entre uno más el lazo»: la fórmula que más vas a usar.',
     say: 'Si el sensor no cambia la medida, es decir realimentación unitaria, la función de transferencia en lazo cerrado es el camino directo, C por G, entre uno más el lazo. A C por G lo llamamos lazo abierto, L. Y los ceros de uno más L son los polos del lazo cerrado: ellos deciden si el sistema es estable.' },
   { t: 'end', items: ['e = r − y', 'T = CG/(1 + CG)', 'Estabilidad: 1 + L = 0'], d: 6, say: 'Error igual a r menos y, lazo cerrado igual a la directa entre uno más el lazo, y la estabilidad sale de uno más L igual a cero.' } ] },
-{ id: 'ic-orden1', tema: 'T1', title: 'Primer orden: la constante de tiempo', link: 'pid.html', scenes: [
+{ id: 'ic-orden1', tema: 'T1', title: 'Primer orden: la constante de tiempo', link: 'tema-1.html', scenes: [
   { t: 'formula', label: 'Un solo polo, en s = −1/τ', f: 'G(s) = K / (τs + 1)', note: 'Ante un escalón: y(t) = K(1 − e^{−t/τ}). Sin oscilación.', d: 8, cap: 'Un depósito que se llena o un horno que se calienta.',
     say: 'El sistema más sencillo tiene un solo polo. Lo escribimos como K entre tau s más uno. K es la ganancia: dónde acaba. Tau es la constante de tiempo: lo rápido que llega. Ante un escalón sube como una exponencial, sin pasarse nunca.' },
   { t: 'curve', head: 'Mueve τ y mira la curva', full: true, interactive: 'Mueve τ (de 0,5 a 3 s)', fns: [{ fn: function (t, u) { var tau = .5 + 2.5 * u; return 1 - Math.exp(-t * 10 / tau); }, c: 'c2', w: 3.5 }, { fn: function () { return .632; }, c: 'c4', w: 1.5, dash: [6, 6] }], ymax: 1.1,
@@ -27,7 +27,7 @@ window.REELS = [
   { t: 'table', head: 'Lo que hay que saber de memoria', rows: [['t = τ', '63 %'], ['t = 2τ', '86 %'], ['t = 3τ', '95 %'], ['t = 4τ', '98 %: asentado', 'c6']], d: 8, cap: 'Tiempo de establecimiento: unos 4τ.',
     say: 'Estos porcentajes caen en el examen: en un tau, sesenta y tres por ciento; en tres taus, noventa y cinco; en cuatro, noventa y ocho, que se considera asentado. Por eso el tiempo de establecimiento de un primer orden es unas cuatro veces tau.' },
   { t: 'end', items: ['G = K/(τs + 1)', '63 % en t = τ', 'Asentado en ≈ 4τ'], d: 6, say: 'K dice dónde acaba, tau lo rápido que llega, sesenta y tres por ciento en un tau y asentado en cuatro.' } ] },
-{ id: 'ic-orden2', tema: 'T1', title: 'Segundo orden: ζ y ωₙ', link: 'pid.html', scenes: [
+{ id: 'ic-orden2', tema: 'T1', title: 'Segundo orden: ζ y ωₙ', link: 'tema-1.html', scenes: [
   { t: 'formula', label: 'Dos polos: puede oscilar', f: 'T(s) = ωₙ² / (s² + 2ζωₙs + ωₙ²)', note: 'Polos s = −ζωₙ ± jω_{d},  con ω_{d} = ωₙ√(1 − ζ²).', d: 8, cap: 'ζ decide cuánto oscila; ωₙ, lo rápido que va.',
     say: 'Con dos polos aparece la oscilación. Este es el segundo orden estándar. Zeta, el amortiguamiento, decide cuánto oscila. Omega n, la frecuencia natural, decide lo rápido que va. Si zeta está entre cero y uno, los polos son complejos y la respuesta se pasa de la consigna.' },
   { t: 'curve', head: 'Mueve ζ', full: true, interactive: 'Mueve ζ (de 0,1 a 1)', fns: [{ fn: function (t, u) { var z = .1 + .9 * u; return so(Math.min(z, .999), 1, t * 15); }, c: 'c2', w: 3.5 }, { fn: function () { return 1; }, c: 'mut', w: 1.5, dash: [6, 6] }], ymax: 1.8,
@@ -38,7 +38,7 @@ window.REELS = [
   { t: 'steps', head: 'ζ = 0,5 y ωₙ = 2 rad/s', items: ['Mp = e^{−ζπ/√(1−ζ²)} = e^{−1,81} = 16,3 %', 'ω_{d} = 2·√0,75 = 1,73 rad/s', 't_{p} = π/ω_{d} = 1,81 s', 't_{s} ≈ 4/(ζωₙ) = 4 s'], d: 12, try: 0, tryq: 'Con ζ = 0,5 y ωₙ = 2, calcula el sobrepico, el tiempo de pico y el de establecimiento.', cap: 'Las tres fórmulas de la chuleta, aplicadas.',
     say: 'Hagamos el cálculo típico. El sobrepico solo depende de zeta: e elevado a menos zeta pi entre la raíz de uno menos zeta al cuadrado. Con cero coma cinco sale dieciséis coma tres por ciento. La frecuencia amortiguada es omega n por la raíz de uno menos zeta al cuadrado: uno coma setenta y tres. El tiempo de pico es pi entre ese valor, uno coma ochenta y uno segundos. Y el de establecimiento, cuatro entre zeta omega n: cuatro segundos.' },
   { t: 'end', items: ['Mp solo depende de ζ', 't_{p} = π/ω_{d}', 't_{s} ≈ 4/(ζωₙ)'], d: 6, say: 'El sobrepico solo depende de zeta, el tiempo de pico es pi entre omega d, y el de establecimiento cuatro entre zeta omega n.' } ] },
-{ id: 'ic-error', tema: 'T1', title: 'Error permanente: el tipo', link: 'pid.html', scenes: [
+{ id: 'ic-error', tema: 'T1', title: 'Error permanente: el tipo', link: 'tema-1.html', scenes: [
   { t: 'formula', label: 'Cuenta los integradores 1/s del lazo abierto', f: 'tipo = nº de polos en s = 0', note: 'K_{p} = lím_{s→0} L(s)      K_{v} = lím_{s→0} s·L(s)', d: 8, cap: 'El tipo te dice qué señales sigue sin error.',
     say: 'El error en régimen permanente depende de una sola cosa: cuántos integradores, factores uno entre s, tiene el lazo abierto. Ese número es el tipo del sistema. Y para calcular el error se usan dos constantes: la de posición, el límite de L cuando s tiende a cero, y la de velocidad, el límite de s por L.' },
   { t: 'table', head: 'Error según el tipo', rows: [['tipo 0', 'escalón 1/(1+Kₚ) · rampa ∞'], ['tipo 1', 'escalón 0 · rampa 1/Kᵥ'], ['tipo 2', 'escalón 0 · rampa 0'], ['más K', 'menos error', 'c6']], d: 9, cap: 'Por eso el primer paso de cualquier diseño es elegir K para el error.',
@@ -47,7 +47,7 @@ window.REELS = [
     say: 'Un ejemplo. Este lazo tiene un integrador, así que es tipo uno. Para la constante de velocidad multiplicas por s, se cancela con el integrador, y en s igual a cero queda cuatro entre uno: cuatro. El error ante rampa es un cuarto. Y ante escalón, cero.' },
   { t: 'end', items: ['Tipo = integradores en L', 'Kᵥ = lím s·L', 'e = 1/(1+Kₚ) o 1/Kᵥ'], d: 6, say: 'Cuenta integradores, calcula la constante que toque y el error sale directo.' } ] },
 /* ================= T2 · PID ================= */
-{ id: 'ic-pid', tema: 'T2', title: 'P, I y D en 40 s', link: 'pid.html', scenes: [
+{ id: 'ic-pid', tema: 'T2', title: 'P, I y D en 40 s', link: 'tema-2.html', scenes: [
   { t: 'formula', label: 'Tres reacciones sumadas', f: 'u = Kₚ(e + (1/Tᵢ)∫e dt + T_{d}·de/dt)', fs: 28, note: 'P: el presente. I: el pasado. D: el futuro.', d: 8, cap: 'Como conducir por el centro del carril.',
     say: 'El PID suma tres reacciones al error. Piensa en conducir por el centro del carril. La proporcional es el presente: cuanto más desviado, más giras. La integral es el pasado: si llevas rato desviado, vas girando cada vez más. Y la derivativa es el futuro: si ves que te acercas rápido, empiezas a enderezar antes.' },
   { t: 'table', head: 'Qué hace cada una', rows: [['P sola', 'deja error permanente', 'c4'], ['+ I', 'error 0, pero oscila más', 'c6'], ['+ D', 'amortigua la oscilación', 'c6'], ['D', 'amplifica el ruido', 'bad']], d: 9, cap: 'Con 1/(s+1)³ y solo P, la salida se queda en 0,8.',
@@ -55,26 +55,26 @@ window.REELS = [
   { t: 'formula', label: 'D filtrada', f: 'T_{d}s / (1 + T_{d}s/N),   N ≈ 3 a 20', note: 'Limita la ganancia de la D a Kₚ·N en alta frecuencia.', d: 7, cap: 'Una derivada pura tiene ganancia infinita en alta frecuencia.',
     say: 'Por eso la derivativa nunca se pone pura: se divide entre uno más T d s entre N, con N entre tres y veinte. Así su ganancia en alta frecuencia queda limitada.' },
   { t: 'end', items: ['P presente, I pasado, D futuro', 'I quita el error', 'D amortigua, pero se filtra'], d: 6, say: 'Presente, pasado y futuro. La integral quita el error y la derivativa amortigua, siempre filtrada.' } ] },
-{ id: 'ic-windup', tema: 'T2', title: 'Windup y antiwindup', link: 'pid.html', scenes: [
+{ id: 'ic-windup', tema: 'T2', title: 'Windup y antiwindup', link: 'tema-2.html', scenes: [
   { t: 'steps', head: 'El problema', items: ['El actuador satura: la válvula no pasa del 100 %', 'El error baja despacio, pero la integral sigue sumando', 'Al llegar a la consigna, la integral está «cargada»', 'Resultado: sobrepico grande y recuperación lenta'], d: 12, cap: 'Es la cuestión de examen más repetida.',
     say: 'Esta es la pregunta de teoría que más se repite. El actuador tiene límites: una válvula no se abre más del cien por cien. Si la señal de control pide más, el actuador se satura, y el error baja más despacio de lo que el controlador espera. Pero la integral sigue sumando error. Cuando por fin llegas a la consigna, la integral está cargada y sigue empujando: un sobrepico enorme y una recuperación lenta. Eso es el windup.' },
   { t: 'formula', label: 'Solución: recálculo (back-calculation)', f: 'dI/dt = (Kₚ/Tᵢ)·e + (1/T_{t})·(u − v)', fs: 30, note: 'v: lo que pide el PID. u: lo que da el actuador. T_{t} ≈ √(Tᵢ·T_{d}).', d: 9, cap: 'Mientras no hay saturación, u = v y no hace nada.',
     say: 'La solución clásica es el recálculo. Comparas lo que pide el PID, v, con lo que realmente da el actuador, u. La diferencia se resta al integrador. Mientras no hay saturación son iguales y no cambia nada; cuando satura, frena la integral. La otra solución es la integración condicional: congelar la integral mientras el actuador está saturado.' },
   { t: 'end', items: ['Saturación + integral = windup', 'Recálculo: resta (u − v)/T_{t}', 'O congelar la integral'], d: 6, say: 'Responde siempre con el problema, su causa y la solución con su ecuación.' } ] },
-{ id: 'ic-patada', tema: 'T2', title: 'La patada derivativa', link: 'pid.html', scenes: [
+{ id: 'ic-patada', tema: 'T2', title: 'La patada derivativa', link: 'tema-2.html', scenes: [
   { t: 'steps', head: 'Un escalón en la consigna', items: ['e = r − y salta de golpe', 'de/dt es enorme: un pico brutal en u', 'La P también da un salto brusco', 'Ogata: «patada en el punto de consigna»'], d: 10, cap: 'Preguntado en 2024: «problemas con un setpoint en escalón».',
     say: 'Si cambias la consigna de golpe, el error salta de golpe, y su derivada es enorme. La parte derivativa da un pico brutal en la señal de control. La proporcional también da un salto. Esto se llama la patada derivativa.' },
   { t: 'formula', label: 'PID de dos grados de libertad', f: 'u = Kₚ[(b·r − y) + (1/Tᵢs)(r − y) + T_{d}s(c·r − y)]', fs: 24, note: 'c = 0: la D solo mira la medida. 0 ≤ b ≤ 1 suaviza la P. La I siempre ve el error completo.', d: 10, cap: 'Con b = 0 y c = 0 queda el I-PD.',
     say: 'La solución es el PID de dos grados de libertad. La derivativa actúa solo sobre la medida, con c igual a cero, así que un salto de consigna no la afecta. La proporcional usa una consigna ponderada, b por r, con b entre cero y uno. Y la integral sigue viendo el error completo, así que el error permanente sigue siendo cero.' },
   { t: 'end', items: ['Escalón en r → pico en u', 'D sobre la medida (c = 0)', 'P con peso b'], d: 6, say: 'Derivada sobre la medida y proporcional con peso b. La integral, intacta.' } ] },
-{ id: 'ic-discreto', tema: 'T2', title: 'PID en un ordenador', link: 'pid.html', scenes: [
+{ id: 'ic-discreto', tema: 'T2', title: 'PID en un ordenador', link: 'tema-2.html', scenes: [
   { t: 'formula', label: 'Forma de posición', f: 'u_{k} = Kₚ[e_{k} + (T/Tᵢ)Σeᵢ + (T_{d}/T)(e_{k} − e_{k−1})]', fs: 24, note: 'La integral se suma por rectángulos; la derivada, por diferencias hacia atrás.', d: 9, cap: 'T es el periodo de muestreo.',
     say: 'Un ordenador calcula la señal de control cada T segundos. La proporcional queda igual. La integral se convierte en una suma de rectángulos, y la derivada en la diferencia entre el error actual y el anterior, dividida entre T.' },
   { t: 'steps', head: 'Forma de velocidad', items: ['Calcula solo el incremento Δu_{k}', 'No arrastra ningún sumatorio', 'No sufre windup', 'El paso de manual a automático es suave'], d: 9, cap: 'Pregunta de 2015: «explica un método de discretización».',
     say: 'La alternativa es la forma de velocidad: en vez de la señal entera, calculas cuánto cambia respecto a la anterior. Como no guarda ningún sumatorio, no sufre windup, y el cambio de manual a automático no da saltos.' },
   { t: 'end', items: ['Integral: Σ por rectángulos', 'Derivada: (e_{k} − e_{k−1})/T', 'Velocidad: solo Δu'], d: 6, say: 'Integral por rectángulos, derivada por diferencias, y la forma de velocidad para evitar el windup.' } ] },
 /* ================= T3 · Sintonía ================= */
-{ id: 'ic-zn1', tema: 'T3', title: 'Ziegler–Nichols con la curva en S', link: 'pid.html', scenes: [
+{ id: 'ic-zn1', tema: 'T3', title: 'Ziegler–Nichols con la curva en S', link: 'tema-3.html', scenes: [
   { t: 'curve', head: 'Escalón a la planta, sin controlador', fns: [{ fn: function (t) { var x = t * 10; return 1 - Math.exp(-x) * (1 + x + x * x / 2); }, c: 'c2', w: 3.5 }, { fn: function (t) { var x = t * 10; return Math.max(-.05, Math.min(1.05, (x - .81) / 3.69)); }, c: 'c4', w: 2, dash: [7, 6], delay: .45, label: 'tangente' }], ymax: 1.1, d: 9, cap: 'Tangente en el punto de inflexión: corta el 0 en L y el valor final en L + T.',
     say: 'El primer método de Ziegler y Nichols se hace en lazo abierto. Das un escalón a la planta y sale una curva en forma de S. Trazas la tangente en el punto de inflexión. Donde corta el cero está el retardo aparente L; donde llega al valor final, L más T.' },
   { t: 'table', head: 'Tabla 8-1 (K, L, T)', rows: [['P', 'Kₚ = T/(K·L)'], ['PI', '0,9·T/(KL) · Tᵢ = L/0,3'], ['PID', '1,2·T/(KL) · Tᵢ = 2L · T_{d} = 0,5L', 'c6']], d: 9, cap: 'Solo vale si la respuesta no oscila y la planta no tiene integradores.',
@@ -82,7 +82,7 @@ window.REELS = [
   { t: 'steps', head: '1/(s+1)³: L = 0,81 s, T = 3,69 s, K = 1', items: ['Kₚ = 1,2·3,69/0,81 = 5,5', 'Tᵢ = 2·0,81 = 1,6 s', 'T_{d} = 0,5·0,81 = 0,4 s'], d: 10, try: 0, tryq: 'Con L = 0,81, T = 3,69 y K = 1, calcula el PID de la tabla.', cap: 'Es un punto de partida, no el ajuste final.',
     say: 'Con la planta de prácticas, la tangente da L cero coma ochenta y uno y T tres coma sesenta y nueve. La ganancia sale cinco coma cinco, el tiempo integral uno coma seis segundos y el derivativo cero coma cuatro.' },
   { t: 'end', items: ['Tangente: L y T', 'PID: 1,2T/(KL), 2L, 0,5L', 'Sin oscilación ni integradores'], d: 6, say: 'Tangente en la inflexión, L y T, y la tabla.' } ] },
-{ id: 'ic-zn2', tema: 'T3', title: 'Ganancia crítica (ZN en lazo cerrado)', link: 'pid.html', scenes: [
+{ id: 'ic-zn2', tema: 'T3', title: 'Ganancia crítica (ZN en lazo cerrado)', link: 'tema-3.html', scenes: [
   { t: 'splane', head: 'Solo P sobre 1/(s+1)³: sube K', R: 2.6, trail: true, poles: function (u) { var k = 12 * u, c = Math.cbrt(k); return [[-1 - c, 0], [-1 + c / 2, c * Math.sqrt(3) / 2], [-1 + c / 2, -c * Math.sqrt(3) / 2]]; }, readout: function (u) { var k = 12 * u; return 'K = ' + nf(k, 1) + (k < 7.95 ? '  estable' : k < 8.05 ? '  ¡oscila sin parar!' : '  inestable'); }, interactive: 'Mueve K y busca dónde cruzan el eje', d: 10, cap: 'Con K = 8 dos polos llegan al eje jω: oscilación sostenida.',
     say: 'El segundo método se hace en lazo cerrado y solo con proporcional. Vas subiendo la ganancia hasta que la salida oscila de forma sostenida, ni crece ni se apaga. En el plano s es cuando dos polos tocan el eje vertical. Esa ganancia es la crítica, y el periodo de la oscilación, P c r.' },
   { t: 'steps', head: 'Sobre el papel: Routh', items: ['1 + K/(s+1)³ = 0 → s³ + 3s² + 3s + 1 + K', 'Fila s¹: (9 − (1 + K))/3 = 0 → K_{cr} = 8', 'Auxiliar: 3s² + 9 = 0 → ω = √3', 'P_{cr} = 2π/√3 = 3,63 s'], d: 12, try: 1, tryq: 'Monta la tabla de Routh. ¿Qué K anula la fila s¹?', cap: 'La fila que se anula da K_{cr}; la ecuación auxiliar, la frecuencia.',
@@ -90,26 +90,26 @@ window.REELS = [
   { t: 'table', head: 'Tabla 8-2 con K_{cr} = 8, P_{cr} = 3,63', rows: [['P', 'Kₚ = 0,5·8 = 4'], ['PI', '3,6 · Tᵢ = 3,02 s'], ['PID', '4,8 · Tᵢ = 1,81 · T_{d} = 0,45', 'c6']], d: 9, cap: 'PID: 0,6K_{cr}, 0,5P_{cr} y 0,125P_{cr}.',
     say: 'Y a la segunda tabla. El PID lleva cero coma seis por la ganancia crítica, cuatro coma ocho; el tiempo integral, la mitad del periodo; y el derivativo, un octavo del periodo.' },
   { t: 'end', items: ['Sube K hasta oscilar', 'Routh: K_{cr} y ω_{cr}', 'PID: 0,6K, 0,5P, 0,125P'], d: 6, say: 'Ganancia crítica con Routh, frecuencia con la auxiliar, y la tabla.' } ] },
-{ id: 'ic-rele', tema: 'T3', title: 'El método del relé', link: 'pid.html', scenes: [
+{ id: 'ic-rele', tema: 'T3', title: 'El método del relé', link: 'tema-3.html', scenes: [
   { t: 'curve', head: 'Un relé ±d en lugar del controlador', fns: [{ fn: function (t) { return Math.sin(t * 2 * PI * 3) >= 0 ? .9 : -.9; }, c: 'c4', w: 2 }, { fn: function (t) { return .55 * Math.sin(t * 2 * PI * 3 - 1.2); }, c: 'c2', w: 3.5, delay: .2, label: 'salida' }], ymax: 1.1, d: 9, cap: 'El lazo entra solo en un ciclo límite pequeño, justo en la frecuencia de −180°.',
     say: 'Llevar una planta real al borde de la inestabilidad es peligroso. Åström y Hägglund propusieron sustituir el controlador por un relé, un interruptor que da más d o menos d según el signo del error. El lazo entra solo en una oscilación pequeña y controlada, y lo hace justo en la frecuencia donde la fase vale menos ciento ochenta.' },
   { t: 'formula', label: 'Lo que se mide', f: 'K_{u} ≈ 4d / (π·a)     P_{u} = periodo', note: 'a: amplitud de la oscilación de la salida. Después, la tabla 8-2.', d: 8, cap: 'Es automático y seguro: lo usan los autoajustes industriales.',
     say: 'Mides la amplitud a de la salida y su periodo. La ganancia última es cuatro d entre pi a, y el periodo es el que mides. Con esos dos datos usas la misma tabla que con la ganancia crítica.' },
   { t: 'end', items: ['Relé ±d → ciclo límite', 'K_{u} = 4d/(πa)', 'Luego la tabla 8-2'], d: 6, say: 'Relé, ciclo límite, cuatro d entre pi a, y la tabla.' } ] },
-{ id: 'ic-polos', tema: 'T3', title: 'PI por asignación de polos', link: 'pid.html', scenes: [
+{ id: 'ic-polos', tema: 'T3', title: 'PI por asignación de polos', link: 'tema-3.html', scenes: [
   { t: 'formula', label: 'Planta K/(τs+1) con un PI', f: 's² + ((1 + KKₚ)/τ)s + KKₚ/(τTᵢ) = s² + 2ζωₙs + ωₙ²', fs: 24, note: 'Del sobrepico sacas ζ; del tiempo de establecimiento, ωₙ. Igualas coeficientes.', d: 10, cap: 'Aquí no se ensaya nada: se calcula.',
     say: 'Si la planta es de primer orden y pones un PI, el lazo cerrado es de segundo orden. Entonces puedes elegir dónde quieres los polos: del sobrepico que te piden sacas zeta, del tiempo de establecimiento sacas omega n, e igualas coeficientes con la ecuación característica.' },
   { t: 'steps', head: 'K = 1, τ = 1 s; quiero ζ = 0,7 y ωₙ = 2', items: ['2ζωₙ = 2,8 = 1 + Kₚ → Kₚ = 1,8', 'ωₙ² = 4 = Kₚ/Tᵢ → Tᵢ = 1,8/4 = 0,45 s', 'Comprueba: s² + 2,8s + 4 ✓'], d: 11, try: 0, tryq: 'Iguala el término en s y el independiente. ¿Kₚ y Tᵢ?', cap: 'Fórmulas: Kₚ = (2ζωₙτ − 1)/K y Tᵢ = KKₚ/(τωₙ²).',
     say: 'Un ejemplo con planta uno entre s más uno. Quiero zeta cero coma siete y omega n dos. El término en s debe ser dos zeta omega n, dos coma ocho, que es uno más K p: K p uno coma ocho. El independiente debe ser cuatro, que es K p entre T i: T i cero coma cuarenta y cinco segundos.' },
   { t: 'end', items: ['Especificaciones → ζ y ωₙ', 'Iguala coeficientes', 'Comprueba el polinomio'], d: 6, say: 'De las especificaciones a zeta y omega n, igualas coeficientes y compruebas.' } ] },
 /* ================= T4 · Estructuras ================= */
-{ id: 'ic-ff', tema: 'T4', title: 'Feedforward', link: 'pid.html', scenes: [
+{ id: 'ic-ff', tema: 'T4', title: 'Feedforward', link: 'tema-4.html', scenes: [
   { t: 'formula', label: 'Compensar la perturbación antes de que llegue', f: 'G_{ff}(s) = −G_{d}(s) / Gₚ(s)', note: 'Con y = Gₚu + G_{d}d, impones Gₚ·G_{ff} + G_{d} = 0.', d: 9, cap: 'Como frenar al ver el semáforo en ámbar.',
     say: 'Un PID reacciona cuando el daño ya está hecho. El feedforward mide la perturbación y la compensa por adelantado. La salida es Gp por u más Gd por d. Para que d no llegue a la salida, impones que Gp por Gff más Gd sea cero, y de ahí sale Gff igual a menos Gd entre Gp.' },
   { t: 'steps', head: 'Gₚ = 1/(5s+1),  G_{d} = 1/(2s+1)', items: ['G_{ff} = −(5s + 1)/(2s + 1)', 'Si no es realizable: solo la estática', 'G_{ff} = −K_{d}/Kₚ = −1', 'El feedback corrige lo que quede'], d: 11, try: 0, tryq: 'Calcula G_{ff} = −G_{d}/Gₚ.', cap: 'Feedforward y feedback siempre van juntos.',
     say: 'Con estas dos funciones, Gff es menos cinco s más uno entre dos s más uno. Si la planta tuviera más retardo que la perturbación, esa inversa no se podría construir, y te quedas con la ganancia estática: menos uno. Lo que el feedforward no corrija, lo corrige el feedback.' },
   { t: 'end', items: ['G_{ff} = −G_{d}/Gₚ', 'Si no es realizable: estática', 'Siempre con feedback'], d: 6, say: 'Menos Gd entre Gp, la estática si no se puede, y siempre con realimentación.' } ] },
-{ id: 'ic-cascada', tema: 'T4', title: 'Cascada y relación', link: 'pid.html', scenes: [
+{ id: 'ic-cascada', tema: 'T4', title: 'Cascada y relación', link: 'tema-4.html', scenes: [
   { t: 'blocks', head: 'Dos lazos anidados', items: ['r', { t: 'C₁ (lento)', c: 'c6' }, { t: 'C₂ (rápido)', c: 'c2' }, { t: 'G₂ válvula', c: 'c4' }, { t: 'G₁ proceso', c: 'c4' }, 'y'], d: 9, cap: 'El primario da la consigna al secundario.',
     say: 'En cascada hay dos lazos, uno dentro de otro. El controlador primario mide la variable principal, por ejemplo la temperatura, y en vez de mover la válvula le da la consigna al secundario, que controla una variable intermedia más rápida, el caudal. Las perturbaciones que entran en la válvula las corrige el lazo interno antes de que lleguen a la salida.' },
   { t: 'table', head: 'Reglas de examen', rows: [['Lazo interno', '3 a 5 veces más rápido'], ['Secundario', 'suele ser un P'], ['Se sintoniza', 'primero el interno'], ['Ratio', 'consigna = R·caudal medido', 'c6']], d: 9, cap: 'Practica el dibujo de memoria con todas las letras.',

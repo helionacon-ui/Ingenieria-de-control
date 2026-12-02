@@ -48,10 +48,10 @@ var GEN = {
    return ['Adelanto con α = ' + f(al, 3) + '. ¿Fase máxima φ_{m}?', dist(f(fm, 1) + '°', [f(90 * (1 - al), 1) + '°', f(fm / 2, 1) + '°', f(fm + 20, 1) + '°']), 0, 'sen φ_{m} = (1 − α)/(1 + α) = ' + f((1 - al) / (1 + al), 3) + '.']; }
 };
 var L = [
- ['l-t1', 'T1', 'Sistemas controlados', 'pid.html', ['ic-lazo', 'ic-orden1', 'ic-orden2', 'ic-error']],
- ['l-t2', 'T2', 'El controlador PID y sus mejoras', 'pid.html', ['ic-pid', 'ic-windup', 'ic-patada', 'ic-discreto']],
- ['l-t3', 'T3', 'Sintonía del PID', 'pid.html', ['ic-zn1', 'ic-zn2', 'ic-rele', 'ic-polos']],
- ['l-t4', 'T4', 'Estructuras de control', 'pid.html', ['ic-ff', 'ic-cascada']],
+ ['l-t1', 'T1', 'Sistemas controlados', 'tema-1.html', ['ic-lazo', 'ic-orden1', 'ic-orden2', 'ic-error']],
+ ['l-t2', 'T2', 'El controlador PID y sus mejoras', 'tema-2.html', ['ic-pid', 'ic-windup', 'ic-patada', 'ic-discreto']],
+ ['l-t3', 'T3', 'Sintonía del PID', 'tema-3.html', ['ic-zn1', 'ic-zn2', 'ic-rele', 'ic-polos']],
+ ['l-t4', 'T4', 'Estructuras de control', 'tema-4.html', ['ic-ff', 'ic-cascada']],
  ['l-t5a', 'T5', 'Respuesta en frecuencia y Bode', 'frecuencia.html', ['ic-senoide', 'ic-bode', 'ic-bode-ej', 'ic-ancho']],
  ['l-t5b', 'T5', 'Márgenes y Nyquist', 'margenes.html', ['ic-margenes', 'ic-margen-calc', 'ic-nyquist']],
  ['l-t6', 'T6', 'Diseño en frecuencia', 'diseno.html', ['ic-adelanto', 'ic-atraso', 'ic-elegir']],

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>T1 · Sistemas controlados · Ingeniería de Control</title>
+<meta content="Temas 1 a 4: respuesta de los sistemas, el controlador PID y sus mejoras, sintonía y estructuras de control." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
+<script>
+window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css?v=20261202e" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head>
+<body class="pg-tema-1">
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" id="srch-out"></div>
+</div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Temas</span><span class="sep">›</span><span>T1 · Sistemas controlados</span></div>
+<p class="crumb-desc">Variables del lazo, primer y segundo orden, cómo dibujar la respuesta al escalón y a la rampa, y los errores de posición, velocidad y aceleración.</p>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a aria-current="page" class="cur" href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<div class="subs"><a href="#dibujar-respuesta" style="--tc:var(--c2)">Dibujar escalón y rampa</a><a href="#errores-kp-kv-ka" style="--tc:var(--c2)">Errores Kp, Kv y Ka</a></div>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<a href="chuleta.html" style="--tc:var(--c0)">Chuleta para imprimir</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<a href="examen-rapido.html" style="--tc:var(--c4)">Examen rápido</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec" style="--tc:var(--c1);--tcs:var(--c1s)">
+<div class="sh"><span aria-hidden="true" class="badge">T1</span><div class="shx"><p class="kick">Bloque 1 · PID</p><h2 id="t1">Sistemas controlados</h2><p class="sub2">Variables del lazo, respuesta transitoria y error permanente. Ogata 5-2, 5-3, 5-6 y 5-8.</p></div></div><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Primer orden: la constante de tiempo:</b> El sistema más simple tiene un solo polo, en s = −1/τ.</li><li><b>Segundo orden: amortiguamiento y oscilación:</b> Con dos polos aparece la oscilación.</li><li><b>Error permanente: el tipo del sistema:</b> Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo .</li><li><b>Windup: integral + actuador saturado:</b> El actuador tiene límites: una válvula no se abre más del 100 %.</li><li><b>Setpoint en escalón: la patada derivativa:</b> Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control.</li></ul><div class="go"><a href="reels.html#r-pid-1">▶ Reels del tema →</a></div></div>
+<div class="cero">
+<div class="label">Desde cero</div>
+<p>Cuando cambias la consigna (pides 38 °C en vez de 30 °C), la salida no salta al instante. Hace un recorrido: sube, a veces se pasa, oscila y se asienta. Ese recorrido es la <b>respuesta transitoria</b>. Lo que queda al final, la diferencia entre lo que pediste y lo que tienes, es el <b>error en régimen permanente</b>. Un buen control sube rápido, se pasa poco y acaba sin error.</p>
+</div>
+<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Sistemas de primer orden: explicación detallada" class="yt" data-yt="nF_748YmLWs" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/nF_748YmLWs/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Sistemas de primer orden: explicación detallada</b><span>Constante de tiempo τ y respuesta al escalón (63 % en τ). Guía docente, tema 1.</span><a href="https://www.youtube.com/watch?v=nF_748YmLWs" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Respuesta en el tiempo de los sistemas de segundo orden" class="yt" data-yt="9lLRefbit54" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/9lLRefbit54/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Respuesta en el tiempo de los sistemas de segundo orden</b><span>ζ, ωn, sobreoscilación y tiempos de pico y de establecimiento. Tema 1.</span><a href="https://www.youtube.com/watch?v=9lLRefbit54" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Error en estado estacionario" class="yt" data-yt="qhXPb-cJ94c" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/qhXPb-cJ94c/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Error en estado estacionario</b><span>Tipo del sistema y constantes Kp, Kv: el error ante escalón y rampa. Tema 1.</span><a href="https://www.youtube.com/watch?v=qhXPb-cJ94c" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<div class="chuleta">
+<div class="label">Chuleta</div>
+<div class="rows">
+<div class="row"><span class="label">Primer orden</span><div class="eq">\[G=\frac{K}{\tau s+1}\;\Rightarrow\;y(t)=K\big(1-e^{-t/\tau}\big)\]</div></div>
+<div class="row"><span class="label">Segundo orden</span><div class="eq">\[\frac{C(s)}{R(s)}=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}\]</div></div>
+<div class="row"><span class="label">Sobrepico y tiempos</span><div class="eq">\[M_p=e^{-\zeta\pi/\sqrt{1-\zeta^2}}\quad t_p=\frac{\pi}{\omega_d}\quad t_s\approx\frac{4}{\zeta\omega_n}\]</div></div>
+<div class="row"><span class="label">Errores (realimentación unitaria)</span><div class="eq">\[e_{\text{esc}}=\frac{1}{1+K_p}\quad e_{\text{rampa}}=\frac{1}{K_v}\quad K_v=\lim_{s\to0}sG\]</div></div>
+</div>
+</div>
+<div class="prose">
+<p>Un sistema de control mide la <b>variable controlada</b> y, y la compara con la <b>referencia</b> r (consigna o setpoint). El <b>controlador</b> convierte el error e = r − y en la <b>señal de control</b> u, que mueve el <b>actuador</b>. Las <b>perturbaciones</b> d empujan la salida por su cuenta.</p>
+</div>
+<figure class="fig">
+<div class="plot" id="dLoop"></div>
+<figcaption><b>Lazo de realimentación.</b> C(s) es el controlador, G(s) la planta (actuador + proceso) y H(s) el sensor. En casi todos los problemas H(s) = 1: realimentación unitaria.</figcaption>
+</figure>
+<h3>Primer orden: la constante de tiempo</h3>
+<div class="prose"><p>El sistema más simple tiene un solo polo, en s = −1/τ. Responde sin oscilar y su rapidez la da τ: a los τ segundos ha recorrido el 63 % del camino, y a los 4τ, el 98 %. Un depósito que se llena o un horno que se calienta se comportan así.</p></div>
+<figure class="fig">
+<div class="ctrl"><label for="tau">τ = <span class="mono" id="tauV">2.0</span> s<input id="tau" max="8" min="0.5" step="0.1" type="range" value="2"/></label><div class="readout" id="rtau"></div></div>
+<div class="plot" id="pTau"></div>
+<figcaption><b>Respuesta al escalón de 1/(τs+1).</b> El punto marca t = τ, donde la salida vale 0,632. La línea discontinua es la tangente en el origen: corta el valor final justo en t = τ.</figcaption>
+</figure>
+<h3>Segundo orden: amortiguamiento y oscilación</h3>
+<div class="prose">
+<p>Con dos polos aparece la oscilación. Si los polos son complejos, s = −ζω<sub>n</sub> ± jω<sub>d</sub>, la respuesta se pasa de la consigna y oscila. El <b>amortiguamiento</b> ζ (entre 0 y 1) fija cuánto oscila: con ζ pequeño, mucho. La <b>frecuencia natural</b> ω<sub>n</sub> fija lo rápido que va. Fíjate en la relación MF ≈ 100·ζ: un margen de fase pequeño (Tema 5) significa un sistema muy oscilante.</p>
+</div>
+<figure class="fig">
+<div class="ctrl">
+<label for="zeta">ζ = <span class="mono" id="zetaV">0.40</span><input id="zeta" max="1.5" min="0.05" step="0.01" type="range" value="0.4"/></label>
+<div class="readout" id="zetaR"></div>
+</div>
+<div class="figs2"><div class="plot" id="pStep2"></div><div class="plot" id="pPoles"></div></div>
+<figcaption><b>Segundo orden con ω<sub>n</sub> = 1 rad/s.</b> A la izquierda, la salida; a la derecha, los polos en el plano s. Con ζ ≥ 1 los polos son reales y no hay sobrepico.</figcaption>
+<p class="try">baja ζ hasta 0,1: los polos se acercan al eje vertical y la respuesta casi no deja de oscilar. Con ζ = 0 estarían sobre el eje y la oscilación no pararía nunca.</p>
+</figure>
+<h3>Error permanente: el tipo del sistema</h3>
+<div class="prose">
+<p>Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el <b>tipo</b>. Un tipo 0 sigue un escalón con error 1/(1+K<sub>p</sub>), y una rampa no la puede seguir. Un tipo 1 sigue el escalón sin error y la rampa con error 1/K<sub>v</sub>. Cuanta más ganancia, menos error. Por eso el primer paso de cualquier diseño es elegir K para cumplir el error que pide el enunciado.</p>
+</div>
+<figure class="fig">
+<div class="ctrl">
+<div aria-label="Tipo" class="seg" role="group"><button aria-pressed="true" id="ty0">Tipo 0: K/(s+1)</button><button aria-pressed="false" id="ty1">Tipo 1: K/(s(s+1))</button></div>
+<div aria-label="Entrada" class="seg" role="group"><button aria-pressed="true" id="inS">Escalón</button><button aria-pressed="false" id="inR">Rampa</button></div>
+<label for="kty">K = <span class="mono" id="ktyV">4.0</span><input id="kty" max="20" min="0.5" step="0.5" type="range" value="4"/></label>
+<div class="readout" id="rty"></div>
+</div>
+<div class="plot" id="pType"></div>
+<figcaption><b>Lazo cerrado con realimentación unitaria.</b> Gris discontinuo: la referencia. Azul: la salida. El chip muestra el error al final de la simulación y el valor teórico.</figcaption>
+<p class="try">elige tipo 0 con rampa: el error crece sin parar. Con tipo 1 y rampa, el error se queda fijo en 1/K.</p>
+</figure>
+<h3 id="dibujar-respuesta">Cómo dibujar la respuesta ante un escalón y ante una rampa</h3>
+<p>En el examen piden «dibuja de forma aproximada la respuesta». No hay que calcular la curva punto a punto: se calculan unos pocos números, se marcan y se unen.</p>
+<div class="zero"><p class="ft">Antes de dibujar: tres datos</p>
+<ol><li><b>Lazo cerrado.</b> Con realimentación unitaria, T(s) = G/(1 + G). Su denominador da ω<sub>n</sub> y ζ.</li>
+<li><b>Tipo del sistema.</b> Cuenta los factores 1/s de G(s): ese número decide el error.</li>
+<li><b>Forma.</b> ζ &lt; 1: oscila. ζ ≥ 1 o primer orden: sube sin pasarse.</li></ol></div>
+<h4>Entrada escalón, paso a paso</h4>
+<ol class="steps">
+<li><b>Valor final.</b> Dibuja una línea horizontal discontinua. Tipo 0: se queda en K<sub>p</sub>/(1 + K<sub>p</sub>), por debajo de 1. Tipo 1 o más: llega a 1.</li>
+<li><b>Arranque.</b> Sale de 0. Un primer orden arranca con pendiente (valor final)/τ; un segundo orden arranca con pendiente 0, tumbado.</li>
+<li><b>Si es primer orden:</b> marca el 63 % en t = τ y el 98 % en t = 4τ, y une con una curva que se va frenando.</li>
+<li><b>Si es segundo orden con ζ &lt; 1:</b> marca el pico. Altura: valor final·(1 + M<sub>p</sub>), con M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup>. Instante: t<sub>p</sub> = π/ω<sub>d</sub>, con ω<sub>d</sub> = ω<sub>n</sub>√(1−ζ²).</li>
+<li><b>Oscilaciones.</b> Cada pico o valle llega t<sub>p</sub> segundos después del anterior, y cada uno se aleja menos del valor final.</li>
+<li><b>Final.</b> Marca t<sub>s</sub> ≈ 4/(ζω<sub>n</sub>): a partir de ahí la curva va pegada al valor final (banda del ±2 %).</li>
+</ol>
+<h4>Entrada rampa, paso a paso</h4>
+<ol class="steps">
+<li><b>Dibuja la rampa</b> r(t) = t en discontinuo: una recta a 45° desde el origen.</li>
+<li><b>Calcula el error final</b> con el tipo: K<sub>v</sub> = lím s·G(s) y error = 1/K<sub>v</sub>.</li>
+<li><b>Dibuja la asíntota.</b> Tipo 1: una recta paralela a la rampa, desplazada 1/K<sub>v</sub> hacia la derecha (corta el eje de tiempos en t = 1/K<sub>v</sub>). Es la recta y = t − 1/K<sub>v</sub>.</li>
+<li><b>Arranque.</b> La salida sale de 0 con pendiente 0: empieza tumbada, por debajo de la rampa.</li>
+<li><b>Une.</b> La curva sube hasta la asíntota y, si ζ &lt; 1, oscila alrededor de ella con el mismo ritmo que en el escalón (picos cada t<sub>p</sub>), hasta pegarse hacia t<sub>s</sub>.</li>
+</ol>
+<div class="tw"><table><tr><th>Tipo de G(s)</th><th>Ante escalón</th><th>Ante rampa</th><th>Cómo queda el dibujo de la rampa</th></tr>
+<tr><td><b>0</b> (sin 1/s)</td><td>error 1/(1 + K<sub>p</sub>)</td><td>error infinito</td><td>La salida sube con menos pendiente que la rampa y se separa cada vez más.</td></tr>
+<tr><td><b>1</b> (un 1/s)</td><td>error 0</td><td>error 1/K<sub>v</sub></td><td>Paralela a la rampa, por debajo una distancia fija.</td></tr>
+<tr><td><b>2</b> (dos 1/s)</td><td>error 0</td><td>error 0</td><td>Acaba encima de la rampa.</td></tr></table></div>
+<figure class="fig">
+<p class="ft">Pruébalo · G(s) = K/(s(s + a)) con realimentación unitaria</p>
+<div class="ctrl">
+<label for="dbK">K <input id="dbK" max="40" min="0.5" step="0.5" type="range" value="4"/> <output id="dbKo"></output></label>
+<label for="dbA">a <input id="dbA" max="8" min="0.2" step="0.1" type="range" value="2"/> <output id="dbAo"></output></label>
+</div>
+<div class="figs2"><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Escalón</b></p><div id="dbStep"></div></div><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Rampa</b></p><div id="dbRamp"></div></div></div>
+<div class="readout" id="dbOut"></div>
+<figcaption><b>Izquierda:</b> valor final (discontinua), pico (rojo), banda del ±2 % (verde) y t<sub>s</sub>. <b>Derecha:</b> rampa (discontinua gris), asíntota y = t − 1/K<sub>v</sub> (punteada) y el error final (rojo).</figcaption>
+<p class="try">sube K: en el escalón crece el pico, y en la rampa baja el error. Por eso luego hace falta el compensador.</p>
+</figure>
+<details class="sol"><summary>Ejemplo resuelto: G(s) = 4/(s(s + 2))</summary><div class="body">
+<ol><li><b>Lazo cerrado:</b> T(s) = 4/(s² + 2s + 4) → ω<sub>n</sub> = 2 rad/s; 2ζω<sub>n</sub> = 2 → ζ = 0,5. Tipo 1.</li>
+<li><b>Escalón.</b> Valor final 1. M<sub>p</sub> = e<sup>−0,5π/√0,75</sup> = 16,3 % → pico en 1,16. ω<sub>d</sub> = 2·√0,75 = 1,73 → t<sub>p</sub> = π/1,73 = 1,81 s. t<sub>s</sub> ≈ 4/(0,5·2) = 4 s.</li>
+<li><b>Dibujo del escalón:</b> sale tumbada de 0, pico de 1,16 en 1,8 s, pequeño valle hacia 3,6 s y pegada a 1 desde los 4 s.</li>
+<li><b>Rampa.</b> K<sub>v</sub> = lím s·G = 4/2 = 2 → error = 0,5. Asíntota: y = t − 0,5.</li>
+<li><b>Dibujo de la rampa:</b> recta a 45°, paralela que corta el eje en t = 0,5, y la salida que sale tumbada de 0, alcanza la paralela hacia los 2 s con una pequeña oscilación y se queda sobre ella.</li></ol>
+<p class="res">Son los valores con los que arranca la figura de arriba (K = 4, a = 2).</p>
+</div></details>
+<h3 id="errores-kp-kv-ka">Errores de posición, velocidad y aceleración</h3>
+<p>Son los tres errores en régimen permanente, uno por cada entrada de prueba. Cada uno tiene su constante. En el examen de diciembre de 2026 se pidió «un error de velocidad menor o igual a 0,25°».</p>
+<div class="tw"><table><tr><th>Error de…</th><th>Entrada</th><th>Constante</th><th>Error final</th></tr>
+<tr><td><b>Posición</b></td><td>Escalón, r = 1</td><td>K<sub>p</sub> = lím G(s)</td><td>1/(1 + K<sub>p</sub>)</td></tr>
+<tr><td><b>Velocidad</b></td><td>Rampa, r = t</td><td>K<sub>v</sub> = lím s·G(s)</td><td>1/K<sub>v</sub></td></tr>
+<tr><td><b>Aceleración</b></td><td>Parábola, r = t²/2</td><td>K<sub>a</sub> = lím s²·G(s)</td><td>1/K<sub>a</sub></td></tr></table></div>
+<p>Los límites son con s → 0 y G(s) es el <b>lazo abierto</b> (con H(s), se usa G·H). El resultado depende del tipo:</p>
+<div class="tw"><table><tr><th>Tipo (n.º de 1/s)</th><th>Posición</th><th>Velocidad</th><th>Aceleración</th></tr>
+<tr><td><b>0</b></td><td>1/(1 + K<sub>p</sub>)</td><td>∞</td><td>∞</td></tr>
+<tr><td><b>1</b></td><td>0</td><td>1/K<sub>v</sub></td><td>∞</td></tr>
+<tr><td><b>2</b></td><td>0</td><td>0</td><td>1/K<sub>a</sub></td></tr></table></div>
+<div class="zero"><p class="ft">Receta de examen</p>
+<ol><li><b>Mira el tipo:</b> cuenta los 1/s del lazo abierto.</li>
+<li><b>Elige la constante</b> según la entrada que nombre el enunciado: posición → K<sub>p</sub>, velocidad → K<sub>v</sub>, aceleración → K<sub>a</sub>.</li>
+<li><b>Calcula el límite</b> dejando la ganancia K como incógnita.</li>
+<li><b>Impón el error</b> y despeja K. Si la entrada no es unitaria (escalón de altura A o rampa de pendiente A), el error se multiplica por A.</li>
+<li><b>Si sale ∞</b> con cualquier K, hace falta subir el tipo: añadir un integrador (acción I).</li></ol></div>
+<details class="sol"><summary>Ejemplo del examen de diciembre de 2026: G(s) = 0,2/(s(s + 0,1))</summary><div class="body">
+<p><b>Enunciado:</b> mínimo compensador para un error de velocidad en régimen permanente ≤ 0,25°.</p>
+<ol><li><b>Tipo:</b> hay un 1/s → tipo 1. El error de posición ya es 0 y el de velocidad es finito, así que basta una ganancia K.</li>
+<li><b>Constante:</b> K<sub>v</sub> = lím s·K·0,2/(s(s + 0,1)) = K·0,2/0,1 = 2K.</li>
+<li><b>Error de velocidad:</b> 1/K<sub>v</sub> = 1/(2K) ≤ 0,25 → K<sub>v</sub> ≥ 4 → <b>K ≥ 2</b>.</li>
+<li><b>Los otros dos errores</b> con K = 2: posición 0 (K<sub>p</sub> = ∞) y aceleración ∞ (K<sub>a</sub> = 0).</li></ol>
+<p class="res">Significado: si el alerón tiene que seguir una consigna que sube 1° por segundo, irá siempre 0,25° por detrás. El problema completo está en <a href="examenes.html#examenes">Exámenes y teoría</a>.</p>
+</div></details>
+<div class="examen"><span class="label">Cómo cae en el examen</span><p>No como pregunta propia, pero lo necesitas en el problema grande: el apartado «error &lt; X» y el «dibuja la respuesta al escalón» salen de aquí.</p></div>
+</section>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="empezar.html" style="--tc:var(--c0)"><span class="pg-lab">← Anterior · paso 1</span><span class="pg-t"><i>0</i>Empieza aquí</span></a><a class="pg-card next" href="tema-2.html" style="--tc:var(--c2)"><span class="pg-lab">Siguiente → · paso 3</span><span class="pg-t"><i>T2</i>Controlador PID</span></a></nav>
+<footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
+</main>
+</div>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
+<script defer="" src="anim-manim.js?v=31304"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<script src="assets/igual.js?v=20261202e"></script>
+<script src="assets/dibujar.js?v=2"></script>
+</body>
+</html>

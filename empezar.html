@@ -15,7 +15,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202d" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202e" rel="stylesheet"/>
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -141,12 +141,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="subs"><a href="#t0" style="--tc:var(--c0)">Empieza aquí</a><a href="#examen" style="--tc:var(--c0)">Cómo es el examen</a><a href="#apuntes" style="--tc:var(--c0)">Qué entra y cuánto pesa</a><a href="#ogata" style="--tc:var(--c0)">Qué leer del Ogata</a><a href="#progreso" style="--tc:var(--c0)">Tu progreso</a></div>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
-<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
-<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
-<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
-<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
-<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
-<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
 <div class="grp">Ver y repasar</div>
 <a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
 <a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
@@ -167,6 +170,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <main>
 <section class="sec" style="--tc:var(--c0);--tcs:var(--c0s)">
 <div class="sh"><span aria-hidden="true" class="badge">0</span><div class="shx"><p class="kick">Empezar</p><h2 id="t0">Empieza aquí</h2><p class="sub2">Qué es controlar algo y las cuatro herramientas matemáticas que usa toda la asignatura.</p></div></div>
+<div class="box key"><p><b>¿No sabes por dónde empezar?</b> Sigue el <a href="index.html#ruta">orden de estudio en 15 pasos</a>. Esta página es el paso 1; al final de cada página, el botón «Siguiente» te lleva al paso que toca.</p></div>
 <div class="cero">
 <div class="label">Desde cero · la ducha</div>
 <p>Abres la ducha y quieres el agua a 38 °C. Tocas el agua con la mano (eso es un <b>sensor</b>), notas que está fría, piensas «le falta» (eso es el <b>controlador</b>) y giras el grifo (el <b>actuador</b>). Repites hasta que está bien. Si alguien abre otro grifo de la casa, el agua se enfría de golpe: es una <b>perturbación</b>, y tú la corriges sin pensarlo.</p>
@@ -282,15 +286,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="check"><input id="pg10" type="checkbox"/><label for="pg10">Ziegler–Nichols (dos métodos), relé y PI por asignación de polos</label></div>
 </div>
 </section>
-<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="index.html" style="--tc:var(--c0)"><span class="pg-lab">← Anterior</span><span class="pg-t">Portada</span></a><a class="pg-card next" href="pid.html" style="--tc:var(--c2)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>PID</i>Sistemas controlados y PID</span></a></nav>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="index.html" style="--tc:var(--c0)"><span class="pg-lab">← Anterior</span><span class="pg-t">Portada</span></a><a class="pg-card next" href="tema-1.html" style="--tc:var(--c2)"><span class="pg-lab">Siguiente → · paso 2</span><span class="pg-t"><i>T1</i>Sistemas controlados</span></a></nav>
 <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202d"></script>
-<script src="assets/facil.js?v=20261202d"></script>
-<script src="assets/guia.js?v=20261202d"></script>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
 <button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202d"></script>
+<script src="assets/igual.js?v=20261202e"></script>
 </body>
 </html>

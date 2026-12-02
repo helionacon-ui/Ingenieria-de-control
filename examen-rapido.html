@@ -13,7 +13,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css?v=20261202d">
+<link rel="stylesheet" href="assets/guia.css?v=20261202e">
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -138,12 +138,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
-<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
-<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
-<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
-<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
-<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
-<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
 <div class="grp">Ver y repasar</div>
 <a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
 <a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
@@ -174,20 +177,21 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div id="xrSum" aria-live="polite"></div>
 </div>
 <div class="tw"><table><tr><th>Pregunta</th><th>Qué se evalúa</th><th>Dónde repasarlo</th></tr>
-<tr><td>1</td><td>Ganancia K para un error ante rampa</td><td><a href="pid.html#t1">Sistemas controlados</a></td></tr>
+<tr><td>1</td><td>Ganancia K para un error ante rampa</td><td><a href="tema-1.html#t1">Sistemas controlados</a></td></tr>
 <tr><td>2 y 3</td><td>Frecuencia de cruce y margen de fase</td><td><a href="margenes.html#margenes">Margen de fase y de ganancia</a></td></tr>
 <tr><td>4 y 5</td><td>Frecuencia de −180° y margen de ganancia</td><td><a href="margenes.html#margenes">Margen de fase y de ganancia</a></td></tr>
 <tr><td>6</td><td>Salida ante una senoide</td><td><a href="frecuencia.html#t5">Respuesta en frecuencia</a></td></tr>
-<tr><td>7</td><td>Sobrepico de un segundo orden</td><td><a href="pid.html#t1">Sistemas controlados</a></td></tr>
+<tr><td>7</td><td>Sobrepico de un segundo orden</td><td><a href="tema-1.html#t1">Sistemas controlados</a></td></tr>
 <tr><td>8</td><td>α de un compensador de adelanto</td><td><a href="diseno.html#t6">Diseño de compensadores</a></td></tr></table></div>
 <div class="box key"><p><b>Consejo.</b> Las preguntas de dibujar y de explicar no se pueden corregir solas: para esas están el <a href="simulacro.html">simulacro de examen</a> y los <a href="entrena.html">entrenadores</a>.</p></div>
 </section>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="examenes.html" style="--tc:var(--c8)"><span class="pg-lab">← Anterior · paso 13</span><span class="pg-t"><i>EX</i>Exámenes y teoría</span></a><a class="pg-card next" href="simulacro.html" style="--tc:var(--c4)"><span class="pg-lab">Siguiente → · paso 15</span><span class="pg-t"><i>2 h</i>Simulacro de examen</span></a></nav>
 </main>
 </div>
 <a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
-<script src="assets/datos.js?v=20261202d"></script>
-<script src="assets/facil.js?v=20261202d"></script>
-<script src="assets/guia.js?v=20261202d"></script>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
 <button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
 <style>.xr-list{padding-left:1.4em}.xr-list li{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.xr-list li.ok{border-color:var(--good)}.xr-list li.ko{border-color:var(--warn)}.xr-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.xr-in input{font:inherit;font-family:var(--mono);font-size:17px;width:9ch;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.xr-sol{margin:10px 0 0;font-size:16px}#xrTime{font-family:var(--display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch}.xr-score{font-family:var(--display);font-size:44px;font-weight:800;color:var(--accent);line-height:1.1}.xr-score span{font-size:20px;color:var(--muted)}</style>
 <script>
@@ -198,7 +202,7 @@ function fx(v,d){var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).
 function bis(f,a,b){var fa=f(a);for(var i=0;i<80;i++){var m=Math.sqrt(a*b),fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return Math.sqrt(a*b)}
 function gen(){var q=[];
  /* 1 */var p=pk([1,2,4,5,10]),e=pk([0.05,0.1,0.2,0.25]);q.push({t:'El sistema G(s) = K/(s(s + '+p+')) tiene realimentación unitaria. ¿Qué K hace que el error ante una rampa unitaria sea '+fx(e,2)+'?',u:'',a:p/e,tol:0.02,
-  s:'K<sub>v</sub> = lím s·G(s) = K/'+p+'. Error = 1/K<sub>v</sub> = '+fx(e,2)+' → K<sub>v</sub> = '+fx(1/e,2)+' → <b>K = '+fx(p/e,2)+'</b>.',r:['pid.html#t1','error en régimen permanente']});
+  s:'K<sub>v</sub> = lím s·G(s) = K/'+p+'. Error = 1/K<sub>v</sub> = '+fx(e,2)+' → K<sub>v</sub> = '+fx(1/e,2)+' → <b>K = '+fx(p/e,2)+'</b>.',r:['tema-1.html#t1','error en régimen permanente']});
  /* 2-3 */var p2=pk([1,2,4,5]),K2=pk([4,10,20,40,50]);var wc=bis(function(w){return K2/(w*Math.hypot(w,p2))-1},1e-3,1e3),MF=90-Math.atan(wc/p2)*D;
  var G2='G(s) = '+K2+'/(s(s + '+p2+'))';
  q.push({t:'Para '+G2+', calcula la frecuencia de cruce de ganancia ω<sub>c</sub>.',u:'rad/s',a:wc,tol:0.03,s:'|G| = 1 → '+K2+' = ω·√(ω² + '+p2*p2+') → ω⁴ + '+p2*p2+'ω² − '+K2*K2+' = 0 → <b>ω<sub>c</sub> = '+fx(wc,3)+' rad/s</b>.',r:['margenes.html#margenes','cálculo de ω<sub>c</sub>']});
@@ -210,7 +214,7 @@ function gen(){var q=[];
  /* 6 */var k6=pk([2,5,10]),p6=pk([1,2,4,5]),A=pk([1,2,3]),w6=pk([1,2,3,4,5]);var amp=A*k6/Math.hypot(w6,p6);
  q.push({t:'Al sistema G(s) = '+k6+'/(s + '+p6+') se le aplica x(t) = '+A+'·sen('+w6+'t). ¿Qué amplitud tiene la salida en régimen permanente?',u:'',a:amp,tol:0.03,s:'|G(j'+w6+')| = '+k6+'/√('+w6*w6+' + '+p6*p6+') = '+fx(k6/Math.hypot(w6,p6),4)+' → amplitud '+A+'·'+fx(k6/Math.hypot(w6,p6),4)+' = <b>'+fx(amp,3)+'</b>. El desfase es −arctan('+w6+'/'+p6+') = '+fx(-Math.atan(w6/p6)*D,1)+'°.',r:['frecuencia.html#t5','salida ante una senoide']});
  /* 7 */var a7,K7,z;do{a7=pk([1,2,3,4,6]);K7=pk([4,9,16,25,36]);z=a7/(2*Math.sqrt(K7))}while(z<0.15||z>0.8);var Mp=100*Math.exp(-z*Math.PI/Math.sqrt(1-z*z));
- q.push({t:'El sistema G(s) = '+K7+'/(s(s + '+a7+')) se realimenta con H(s) = 1. ¿Qué sobrepico (en %) tiene la respuesta al escalón?',u:'%',a:Mp,abs:1,s:'Lazo cerrado '+K7+'/(s² + '+a7+'s + '+K7+'): ω<sub>n</sub> = '+fx(Math.sqrt(K7),2)+', ζ = '+a7+'/(2·'+fx(Math.sqrt(K7),2)+') = '+fx(z,3)+'. M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup> = <b>'+fx(Mp,1)+' %</b>.',r:['pid.html#t1','sobrepico de un segundo orden']});
+ q.push({t:'El sistema G(s) = '+K7+'/(s(s + '+a7+')) se realimenta con H(s) = 1. ¿Qué sobrepico (en %) tiene la respuesta al escalón?',u:'%',a:Mp,abs:1,s:'Lazo cerrado '+K7+'/(s² + '+a7+'s + '+K7+'): ω<sub>n</sub> = '+fx(Math.sqrt(K7),2)+', ζ = '+a7+'/(2·'+fx(Math.sqrt(K7),2)+') = '+fx(z,3)+'. M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup> = <b>'+fx(Mp,1)+' %</b>.',r:['tema-1.html#t1','sobrepico de un segundo orden']});
  /* 8 */var ph=pk([30,35,40,45,50]),al=(1-Math.sin(ph/D))/(1+Math.sin(ph/D));
  q.push({t:'Un compensador de adelanto tiene que aportar φ<sub>m</sub> = '+ph+'°. ¿Cuánto vale α?',u:'',a:al,abs:0.01,s:'α = (1 − sen '+ph+'°)/(1 + sen '+ph+'°) = <b>'+fx(al,3)+'</b>. El adelanto sube '+fx(-10*Math.log10(al),2)+' dB en ω<sub>m</sub>.',r:['diseno.html#t6','compensador de adelanto']});
  return q}
@@ -230,6 +234,6 @@ $('xrStart').addEventListener('click',start);$('xrSend').addEventListener('click
 window.__xr={gen:gen};
 })();
 </script>
-<script src="assets/igual.js?v=20261202d"></script>
+<script src="assets/igual.js?v=20261202e"></script>
 </body>
 </html>

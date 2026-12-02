@@ -11,7 +11,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202d" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202e" rel="stylesheet"/>
 <script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
@@ -143,12 +143,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
-<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
-<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
-<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
-<a aria-current="page" class="cur" href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
-<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
-<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a aria-current="page" class="cur" href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
 <div class="grp">Ver y repasar</div>
 <a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
 <a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
@@ -236,20 +239,20 @@ details.fold>.fold-in{padding:0 16px 14px}
 <li>Confundir dónde empieza el tipo 1: no empieza en el origen ni en el eje real, sino en el infinito, abajo.</li>
 </ul></div>
 </section>
-<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="bode.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior</span><span class="pg-t"><i>B</i>Bode a mano</span></a><a class="pg-card next" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">Siguiente →</span><span class="pg-t"><i>MF</i>Margen de fase y de ganancia</span></a></nav>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="bode.html" style="--tc:var(--c5)"><span class="pg-lab">← Anterior · paso 7</span><span class="pg-t"><i>T5</i>Bode a mano</span></a><a class="pg-card next" href="margenes.html" style="--tc:var(--c6)"><span class="pg-lab">Siguiente → · paso 9</span><span class="pg-t"><i>T5</i>Margen de fase y de ganancia</span></a></nav>
 <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
 <!--manim:ic-nyq--><figure class="fig manim-fig" id="anim-ic-nyq"><p class="ft">Animación · Diagrama de Nyquist</p><div class="manim" data-anim="ic-nyq"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro.</figcaption></figure><!--/manim-->
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202d"></script>
-<script src="assets/facil.js?v=20261202d"></script>
-<script src="assets/guia.js?v=20261202d"></script>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
 <script defer="" src="anim-manim.js?v=31304"></script>
 <script defer="" src="anim-temas.js?v=31215"></script>
 <script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
 addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202d"></script>
+<script src="assets/igual.js?v=20261202e"></script>
 </body>
 </html>

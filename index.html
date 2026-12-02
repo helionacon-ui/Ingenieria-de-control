@@ -13,7 +13,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css?v=20261202d">
+<link rel="stylesheet" href="assets/guia.css?v=20261202e">
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -120,6 +120,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<style>.ruta{list-style:none;padding:0;margin:8px 0 18px;counter-reset:none}.ruta li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-left:5px solid var(--tc,var(--accent));border-radius:12px;background:var(--surface);max-width:none;counter-increment:list-item}.ruta li::before{content:counter(list-item);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--tc,var(--accent));color:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px}.ruta li a{grid-column:2;text-decoration:none;color:var(--fg);font-size:18px}.ruta li a:hover{color:var(--tc,var(--accent))}.ruta-d{grid-column:2;color:var(--muted);font-size:15.5px;line-height:1.5}.ruta-t{grid-column:3;grid-row:1/3;font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}@media (max-width:560px){.ruta li{grid-template-columns:36px minmax(0,1fr)}.ruta-t{grid-column:2;grid-row:auto}.ruta li::before{width:34px;height:34px;font-size:16px}}</style>
 </head>
 <body class="pg-index">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
@@ -164,12 +165,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
-<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
-<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
-<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
-<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
-<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
-<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
 <div class="grp">Ver y repasar</div>
 <a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
 <a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
@@ -188,9 +192,36 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
 </nav>
 <main>
+<section class="sec" style="--tc:var(--c1);--tcs:var(--c1s)">
+<div class="sh"><span aria-hidden="true" class="badge">1→15</span><div class="shx"><p class="kick">Empezar</p><h2 id="ruta">Por dónde empezar: el orden de estudio</h2><p class="sub2">Quince pasos en orden. Cada página termina con un botón «Siguiente» que te lleva al paso que toca.</p></div></div>
+<h3 style="--tc:var(--c0)">Antes de empezar</h3><ol class="ruta" start="1" style="--tc:var(--c0)">
+<li><a href="empezar.html"><b>Empieza aquí</b></a><span class="ruta-d">Qué es la asignatura, cómo es el examen y qué pesa cada parte.</span><span class="ruta-t">15 min</span></li>
+</ol>
+<h3 style="--tc:var(--c2)">Bloque 1 · PID (cuestiones de 1 punto)</h3><ol class="ruta" start="2" style="--tc:var(--c2)">
+<li><a href="tema-1.html"><b>T1 · Sistemas controlados</b></a><span class="ruta-d">El lazo, primer y segundo orden, dibujar escalón y rampa, y los errores.</span><span class="ruta-t">1 h</span></li>
+<li><a href="tema-2.html"><b>T2 · Controlador PID</b></a><span class="ruta-d">Qué hace cada acción y las mejoras: de aquí salen cuestiones de teoría.</span><span class="ruta-t">1 h</span></li>
+<li><a href="tema-3.html"><b>T3 · Sintonía del PID</b></a><span class="ruta-d">Ziegler–Nichols y el relé: cuestión casi fija del examen.</span><span class="ruta-t">45 min</span></li>
+<li><a href="tema-4.html"><b>T4 · Estructuras de control</b></a><span class="ruta-d">Feedforward y cascada, con sus esquemas.</span><span class="ruta-t">30 min</span></li>
+</ol>
+<h3 style="--tc:var(--c5)">Bloque 2 · Frecuencia (el problema grande)</h3><ol class="ruta" start="6" style="--tc:var(--c5)">
+<li><a href="frecuencia.html"><b>T5 · Respuesta en frecuencia</b></a><span class="ruta-d">La idea de la senoide: base de todo el problema grande.</span><span class="ruta-t">45 min</span></li>
+<li><a href="bode.html"><b>T5 · Bode a mano</b></a><span class="ruta-d">Dibujar módulo y fase por asíntotas.</span><span class="ruta-t">1 h 30</span></li>
+<li><a href="nyquist.html"><b>T5 · Nyquist a mano</b></a><span class="ruta-d">Dibujar el diagrama polar y aplicar Z = N + P.</span><span class="ruta-t">1 h</span></li>
+<li><a href="margenes.html"><b>T5 · Margen de fase y de ganancia</b></a><span class="ruta-d">Calcular ωc, MF, ω180 y MG: lo que más puntúa.</span><span class="ruta-t">1 h 30</span></li>
+<li><a href="diseno.html"><b>T6 · Diseño de compensadores</b></a><span class="ruta-d">Adelanto y atraso paso a paso.</span><span class="ruta-t">1 h 30</span></li>
+</ol>
+<h3 style="--tc:var(--c8)">Bloque 3 · Practicar hasta el examen</h3><ol class="ruta" start="11" style="--tc:var(--c8)">
+<li><a href="entrena.html"><b>Entrena</b></a><span class="ruta-d">Ejercicios nuevos sin fin hasta que salgan solos.</span><span class="ruta-t">lo que haga falta</span></li>
+<li><a href="problemas.html"><b>Problemas resueltos</b></a><span class="ruta-d">Los problemas tipo y los exámenes de prácticas.</span><span class="ruta-t">2 h</span></li>
+<li><a href="examenes.html"><b>Exámenes y teoría</b></a><span class="ruta-d">Los exámenes reales resueltos y las preguntas de teoría que han caído.</span><span class="ruta-t">2 h</span></li>
+<li><a href="examen-rapido.html"><b>Examen rápido</b></a><span class="ruta-d">8 preguntas que se corrigen solas: te dice qué repasar.</span><span class="ruta-t">25 min</span></li>
+<li><a href="simulacro.html"><b>Simulacro de examen</b></a><span class="ruta-d">Un examen completo con cronómetro, como el día real.</span><span class="ruta-t">2 h</span></li>
+</ol>
+<div class="box key"><p><b>Si vas con poco tiempo:</b> haz los pasos 6 a 10 (frecuencia y compensadores, que es el problema de 3 o 4 puntos), después el 4 (relé y Ziegler–Nichols) y termina con el 13 y el 15.</p></div>
+<p class="muted">Los tiempos son orientativos.</p></section>
 <section class="sec" style="--tc:var(--c0);--tcs:var(--c0s)">
 <div class="sh"><span aria-hidden="true" class="badge">i</span><div class="shx"><p class="kick">Empezar</p><h2 id="mapa">Qué hay en cada página</h2></div></div>
-<div class="tw"><table><tr><th>Página</th><th>Contenido</th></tr><tr><td><a href="empezar.html"><b>Empieza aquí</b></a></td><td>Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</td></tr><tr><td><a href="pid.html"><b>Sistemas controlados y PID</b></a></td><td>Temas 1 a 4: respuesta de los sistemas, el controlador PID y sus mejoras, sintonía y estructuras de control.</td></tr><tr><td><a href="frecuencia.html"><b>Respuesta en frecuencia</b></a></td><td>Tema 5: qué hace un sistema con una senoide, el Bode, el Nyquist y los márgenes en una sola idea.</td></tr><tr><td><a href="bode.html"><b>Bode a mano</b></a></td><td>Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</td></tr><tr><td><a href="nyquist.html"><b>Nyquist a mano</b></a></td><td>La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</td></tr><tr><td><a href="margenes.html"><b>Margen de fase y de ganancia</b></a></td><td>Cómo se calculan ωc, ω180, el MF y el MG, cómo se leen en Bode y en Nyquist y el ancho de banda.</td></tr><tr><td><a href="diseno.html"><b>Diseño de compensadores</b></a></td><td>Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</td></tr><tr><td><a href="examenes.html"><b>Exámenes y teoría</b></a></td><td>Los exámenes de años anteriores resueltos y todas las preguntas de teoría que han caído, con diagramas.</td></tr><tr><td><a href="simulacro.html"><b>Simulacro de examen</b></a></td><td>Exámenes aleatorios con el formato real, cronómetro, solución completa y baremo para corregirte.</td></tr><tr><td><a href="entrena.html"><b>Entrena y autoevalúate</b></a></td><td>Entrenadores que generan ejercicios nuevos (Bode, Nyquist, márgenes y compensadores), test y fichas.</td></tr><tr><td><a href="problemas.html"><b>Problemas resueltos</b></a></td><td>Los problemas clásicos corregidos, los ejercicios de las prácticas y los complementarios.</td></tr><tr><td><a href="maqueta.html"><b>Maqueta de tanques</b></a></td><td>El trabajo de 1 punto: modelo de los tanques, linealización, simulación del control y guion de la exposición.</td></tr><tr><td><a href="calculadora.html"><b>Calculadora</b></a></td><td>Escribe una función de transferencia y obtén Bode, Nyquist, márgenes, ancho de banda y estabilidad.</td></tr><tr><td><a href="consultar.html"><b>Formulario y glosario</b></a></td><td>Todas las fórmulas por tema y el glosario de términos de la asignatura.</td></tr><tr><td><a href="recursos.html"><b>Plan de estudio</b></a></td><td>Un plan de estudio para llegar al examen.</td></tr></table></div>
+<div class="tw"><table><tr><th>Página</th><th>Contenido</th></tr><tr><td><a href="empezar.html"><b>Empieza aquí</b></a></td><td>Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</td></tr><tr><td><a href="tema-1.html"><b>T1 · Sistemas controlados</b></a></td><td>Variables del lazo, primer y segundo orden, cómo dibujar la respuesta al escalón y a la rampa, y los errores de posición, velocidad y aceleración.</td></tr><tr><td><a href="tema-2.html"><b>T2 · Controlador PID</b></a></td><td>Las acciones P, I y D, el windup y el antiwindup, la ponderación de la consigna, el filtro derivativo y la discretización.</td></tr><tr><td><a href="tema-3.html"><b>T3 · Sintonía del PID</b></a></td><td>Ziegler–Nichols con la curva en S y con la ganancia crítica, el método del relé y el PI por asignación de polos.</td></tr><tr><td><a href="tema-4.html"><b>T4 · Estructuras de control</b></a></td><td>Feedforward, control en cascada y control de relación: esquema, para qué sirve y cómo se sintoniza.</td></tr><tr><td><a href="frecuencia.html"><b>T5 · Respuesta en frecuencia</b></a></td><td>Tema 5: qué hace un sistema con una senoide, el Bode, el Nyquist y los márgenes en una sola idea.</td></tr><tr><td><a href="bode.html"><b>T5 · Bode a mano</b></a></td><td>Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</td></tr><tr><td><a href="nyquist.html"><b>T5 · Nyquist a mano</b></a></td><td>La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</td></tr><tr><td><a href="margenes.html"><b>T5 · Margen de fase y de ganancia</b></a></td><td>Cómo se calculan ωc, ω180, el MF y el MG, cómo se leen en Bode y en Nyquist y el ancho de banda.</td></tr><tr><td><a href="diseno.html"><b>T6 · Diseño de compensadores</b></a></td><td>Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</td></tr><tr><td><a href="examenes.html"><b>Exámenes y teoría</b></a></td><td>Los exámenes de años anteriores resueltos y todas las preguntas de teoría que han caído, con diagramas.</td></tr><tr><td><a href="simulacro.html"><b>Simulacro de examen</b></a></td><td>Exámenes aleatorios con el formato real, cronómetro, solución completa y baremo para corregirte.</td></tr><tr><td><a href="entrena.html"><b>Entrena y autoevalúate</b></a></td><td>Entrenadores que generan ejercicios nuevos (Bode, Nyquist, márgenes y compensadores), test y fichas.</td></tr><tr><td><a href="problemas.html"><b>Problemas resueltos</b></a></td><td>Los problemas clásicos corregidos, los ejercicios de las prácticas y los complementarios.</td></tr><tr><td><a href="maqueta.html"><b>Maqueta de tanques</b></a></td><td>El trabajo de 1 punto: modelo de los tanques, linealización, simulación del control y guion de la exposición.</td></tr><tr><td><a href="calculadora.html"><b>Calculadora</b></a></td><td>Escribe una función de transferencia y obtén Bode, Nyquist, márgenes, ancho de banda y estabilidad.</td></tr><tr><td><a href="consultar.html"><b>Formulario y glosario</b></a></td><td>Todas las fórmulas por tema y el glosario de términos de la asignatura.</td></tr><tr><td><a href="recursos.html"><b>Plan de estudio</b></a></td><td>Un plan de estudio para llegar al examen.</td></tr></table></div>
 <p class="home-pdf">¿Lo quieres en papel? <a href="Ingenieria-de-Control-Guia.pdf">Descarga la guía en PDF</a>. ¿Prefieres todo seguido para buscar con Ctrl+F? <a href="guia-completa.html">Versión en una sola página</a>.</p>
 </section>
 
@@ -198,10 +229,10 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 </main>
 </div>
 <a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
-<script src="assets/datos.js?v=20261202d"></script>
-<script src="assets/facil.js?v=20261202d"></script>
-<script src="assets/guia.js?v=20261202d"></script>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
 <button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202d"></script>
+<script src="assets/igual.js?v=20261202e"></script>
 </body>
 </html>

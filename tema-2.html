@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>T2 · Controlador PID · Ingeniería de Control</title>
+<meta content="Temas 1 a 4: respuesta de los sistemas, el controlador PID y sus mejoras, sintonía y estructuras de control." name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
+<script>
+window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css?v=20261202e" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head>
+<body class="pg-tema-2">
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" id="srch-out"></div>
+</div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Temas</span><span class="sep">›</span><span>T2 · Controlador PID</span></div>
+<p class="crumb-desc">Las acciones P, I y D, el windup y el antiwindup, la ponderación de la consigna, el filtro derivativo y la discretización.</p>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<a aria-current="page" class="cur" href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<a href="chuleta.html" style="--tc:var(--c0)">Chuleta para imprimir</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<a href="examen-rapido.html" style="--tc:var(--c4)">Examen rápido</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec" style="--tc:var(--c2);--tcs:var(--c2s)">
+<div class="sh"><span aria-hidden="true" class="badge">T2</span><div class="shx"><p class="kick">Bloque 1 · PID</p><h2 id="t2">Controlador PID</h2><p class="sub2">Acciones básicas y mejoras de la estructura. Ogata 8-1, 8-5 y 8-6.</p></div></div>
+<div class="cero">
+<div class="label">Desde cero · conducir</div>
+<p>Imagina que conduces y quieres ir por el centro del carril. El PID suma tres reacciones:</p>
+<ul>
+<li><b>P (proporcional), el presente:</b> cuanto más desviado estás, más giras el volante. Sola, te deja casi centrado, pero no del todo si hay viento lateral.</li>
+<li><b>I (integral), el pasado:</b> si llevas un rato desviado hacia el mismo lado, giras cada vez más. Es la que acaba eliminando el error que deja el viento.</li>
+<li><b>D (derivativa), el futuro:</b> si ves que te acercas rápido al centro, empiezas a enderezar antes de pasarte. Evita los bandazos.</li>
+</ul>
+</div>
+<div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Control PID: explicación sencilla" class="yt" data-yt="uIBbIe7IcW4" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/uIBbIe7IcW4/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Control PID: explicación sencilla</b><span>Qué hace cada acción (P, I y D) con ejemplos reales. Tema 2.</span><a href="https://www.youtube.com/watch?v=uIBbIe7IcW4" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Efecto windup en control PI o PID y controlador con antiwindup" class="yt" data-yt="jkYIzJPwv74" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/jkYIzJPwv74/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Efecto windup en control PI o PID y controlador con antiwindup</b><span>Por qué satura la integral y cómo lo evita el antiwindup. Tema 2, mejoras del PID.</span><a href="https://www.youtube.com/watch?v=jkYIzJPwv74" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<div class="chuleta">
+<div class="label">Chuleta</div>
+<div class="rows">
+<div class="row"><span class="label">PID ideal</span><div class="eq">\[u=K_p\Big(e+\frac{1}{T_i}\!\int e\,dt+T_d\frac{de}{dt}\Big)\]</div></div>
+<div class="row"><span class="label">PID real (2 GDL + filtro)</span><div class="eq">\[u=K_p\Big[(br-y)+\frac{1}{T_is}(r-y)+\frac{T_ds}{1+T_ds/N}(cr-y)\Big]\]</div></div>
+<div class="row"><span class="label">Antiwindup por recálculo</span><div class="eq">\[\frac{dI}{dt}=\frac{K_p}{T_i}e+\frac{1}{T_t}(u-v),\quad T_t\approx\sqrt{T_iT_d}\]</div></div>
+<div class="row"><span class="label">PID discreto (posición)</span><div class="eq">\[u_k=K_p\Big[e_k+\frac{T}{T_i}\sum_{i=0}^{k}e_i+\frac{T_d}{T}(e_k-e_{k-1})\Big]\]</div></div>
+</div>
+</div>
+<figure class="fig">
+<div class="ctrl">
+<label for="pk">Kp = <span class="mono" id="pkV">4.8</span><input id="pk" max="8" min="0.2" step="0.1" type="range" value="4.8"/></label>
+<label for="pi">Ti = <span class="mono" id="piV">1.8</span> s<input id="pi" max="20" min="0.5" step="0.1" type="range" value="1.8"/></label>
+<label for="pd">Td = <span class="mono" id="pdV">0.45</span> s<input id="pd" max="2" min="0" step="0.05" type="range" value="0.45"/></label>
+<div aria-label="Preajustes" class="seg" role="group"><button aria-pressed="false" id="prP">P</button><button aria-pressed="false" id="prPI">PI</button><button aria-pressed="true" id="prPID">PID (ZN)</button></div>
+</div>
+<div class="readout" id="rpid"></div>
+<div class="plot" id="pPlay"></div>
+<figcaption><b>Banco de pruebas: PID sobre G(s) = 1/(s+1)³.</b> Ti = 20 s equivale casi a quitar la integral, y Td = 0 quita la derivativa. Los preajustes son los valores de Ziegler–Nichols (Tema 3). La derivativa actúa sobre la medida, con filtro N = 10.</figcaption>
+<p class="try">pulsa P: la salida se queda en 0,8. Sube Ti hasta 20 con Kp = 4,8 y Td = 0: error permanente. Después baja Ti: el error desaparece, pero oscila más. Por último sube Td: la oscilación se amortigua.</p>
+</figure>
+<figure class="fig">
+<img alt="Tres gráficas: la acción P da un escalón, la I una rampa y la D un pico en el instante del cambio." loading="lazy" src="assets/visual/teo_pid_acciones.png"/>
+<figcaption>Un error escalón y lo que hace cada acción. La P responde ya con su valor. La I acumula, así que crece sin parar mientras el error exista. La D solo reacciona al cambio, por eso su pico dura un instante.</figcaption>
+</figure>
+<h3>Windup: integral + actuador saturado</h3>
+<div class="prose">
+<p>El actuador tiene límites: una válvula no se abre más del 100 %. Si la señal de control se satura, el error baja más despacio de lo que el controlador espera, pero la integral lo sigue sumando. Cuando la salida por fin llega a la consigna, la integral está «cargada» y empuja de más: sobrepico grande y recuperación lenta. Es el <b>windup</b>.</p>
+<p>La solución clásica es el <b>recálculo</b> (back-calculation): se compara la salida del PID, v, con la del actuador, u, y la diferencia se resta al integrador con ganancia 1/T<sub>t</sub>. Mientras no hay saturación, u = v y no hace nada. La otra solución es la <b>integración condicional</b>: congelar el integrador mientras el actuador está saturado.</p>
+</div>
+<div class="figs2">
+<figure class="fig"><div class="plot" id="dAW"></div><figcaption><b>Antiwindup por recálculo.</b> El lazo naranja solo actúa cuando u ≠ v, es decir, cuando el actuador está saturado.</figcaption></figure>
+<figure class="fig">
+<div class="ctrl">
+<label for="umax">límite = <span class="mono" id="umaxV">1.20</span><input id="umax" max="4" min="1.05" step="0.05" type="range" value="1.2"/></label>
+<label for="awOn"><input checked="" id="awOn" type="checkbox"/> antiwindup</label>
+</div>
+<div class="plot" id="pWind"></div>
+<figcaption><b>PI (Kp = 3,6, Ti = 3,02 s) con el actuador limitado.</b> Rojo: sin antiwindup. Azul: el caso elegido. Abajo, la señal de control.</figcaption>
+<p class="try">sube el límite hasta 4: el actuador ya no se satura y las dos curvas coinciden.</p>
+</figure>
+</div>
+<h3>Setpoint en escalón: la patada derivativa</h3>
+<div class="prose">
+<p>Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control. Ogata lo llama «patada en el punto de consigna». La P también da un salto brusco. La solución es el <b>PID de dos grados de libertad</b>: la D actúa solo sobre la medida (c = 0, esquema PI-D) y la P sobre una referencia ponderada b·r − y, con 0 ≤ b ≤ 1 (con b = 0 y c = 0 queda el I-PD). La integral siempre ve el error completo, así que el error permanente sigue siendo cero.</p>
+</div>
+<figure class="fig">
+<div class="ctrl"><label for="bw2">b = <span class="mono" id="bw2V">1.00</span><input id="bw2" max="1" min="0" step="0.05" type="range" value="1"/></label></div>
+<div class="figs2"><div class="plot" id="pKickY"></div><div class="plot" id="pKickU"></div></div>
+<figcaption><b>PID de Ziegler–Nichols ante un escalón de consigna.</b> Rojo: D sobre el error (patada). Azul: D solo sobre la medida y P con peso b. A la izquierda la salida, a la derecha la señal de control (recortada a ±12 para que se vea: el pico rojo es mucho mayor).</figcaption>
+<p class="try">baja b a 0,5: el sobrepico baja y la señal de control arranca más suave.</p>
+</figure>
+<div class="prose">
+<p><b>Ruido y ganancia derivativa.</b> T<sub>d</sub>·s tiene ganancia infinita en alta frecuencia, así que amplifica el ruido del sensor. Se filtra con T<sub>d</sub>s/(1 + T<sub>d</sub>s/N), con N entre 3 y 20 (Ogata lo escribe con γ = 1/N ≈ 0,1). Así la ganancia derivativa queda limitada a K<sub>p</sub>·N.</p>
+<p><b>Discretización.</b> Un ordenador calcula u cada T segundos (periodo de muestreo). La P queda igual; la integral se aproxima sumando rectángulos (o trapecios, Tustin), y la derivada, por diferencias hacia atrás. La <b>forma de velocidad</b> calcula solo el incremento Δu<sub>k</sub>: no arrastra un sumatorio, así que no sufre windup y el cambio de manual a automático es suave.</p>
+</div>
+<div class="examen"><span class="label">Cómo cae en el examen</span><p>Es la cuestión más repetida: «¿qué problema hay con la integral si la señal está saturada?» (2015, 2017), «explica un método de discretización» (2015) y «problemas con un setpoint en escalón» (2024). Responde siempre con el problema, su causa y la solución con su ecuación o su diagrama.</p></div>
+</section>
+<figure class="fig manim-fig" id="anim-ic-pid"><p class="ft">Animación · P, PI y PID</p><div class="manim" data-anim="ic-pid"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro.</figcaption></figure>
+<nav aria-label="Páginas" class="pager"><a class="pg-card prev" href="tema-1.html" style="--tc:var(--c2)"><span class="pg-lab">← Anterior · paso 2</span><span class="pg-t"><i>T1</i>Sistemas controlados</span></a><a class="pg-card next" href="tema-3.html" style="--tc:var(--c2)"><span class="pg-lab">Siguiente → · paso 4</span><span class="pg-t"><i>T3</i>Sintonía del PID</span></a></nav>
+<footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
+</main>
+</div>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
+<script src="assets/datos.js?v=20261202e"></script>
+<script src="assets/facil.js?v=20261202e"></script>
+<script src="assets/guia.js?v=20261202e"></script>
+<script defer="" src="anim-manim.js?v=31304"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<script src="assets/igual.js?v=20261202e"></script>
+</body>
+</html>
