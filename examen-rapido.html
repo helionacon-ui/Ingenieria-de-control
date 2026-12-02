@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Examen rápido · Ingeniería de Control</title>
+<meta name="description" content="Ocho preguntas numéricas con cronómetro que se corrigen solas, con solución y qué repasar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E">
+
+
+
+<script>
+window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<link rel="stylesheet" href="assets/guia.css?v=20261202d">
+<script src="asig-nav.js?v=20261201d" defer></script>
+
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link rel="stylesheet" href="piel.css?v=4">
+<script src="piel.js?v=4" defer></script>
+<script src="sugerencias.js?v=7" defer></script>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Control">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body class="pg-examen-rapido">
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
+    <label for="srch" class="srch-lab">Buscar en toda la guía</label>
+    <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
+    <div id="srch-out" class="srch-out" hidden></div>
+  </div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Practicar</span><span class="sep">›</span><span>Examen rápido</span></div>
+<p class="crumb-desc">Ocho preguntas numéricas con cronómetro que se corrigen solas, con solución y qué repasar.</p>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<a href="chuleta.html" style="--tc:var(--c0)">Chuleta para imprimir</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<a aria-current="page" class="cur" href="examen-rapido.html" style="--tc:var(--c4)">Examen rápido</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec" style="--tc:var(--c4);--tcs:var(--c4s)">
+<div class="sh"><span aria-hidden="true" class="badge">⏱</span><div class="shx"><p class="kick">Practicar · Modo examen</p><h2 id="examen-rapido">Examen rápido (se corrige solo)</h2><p class="sub2">8 preguntas numéricas de los cálculos que más caen, 25 minutos y 1,25 puntos cada una.</p></div></div>
+<div class="zero"><p class="ft">Cómo funciona</p>
+<ol><li>Pulsa «Empezar examen». Cada examen tiene números distintos.</li>
+<li>Haz las cuentas en papel, como en el examen real, y escribe aquí solo el resultado.</li>
+<li>Al entregar ves la nota, la solución de cada pregunta y qué tienes que repasar.</li></ol></div>
+<div class="box" id="xr">
+<div class="ctrl" style="align-items:center;gap:14px"><span class="tm-o" id="xrTime" aria-live="off">25:00</span><button class="btn pri" type="button" id="xrStart">Empezar examen</button><button class="btn" type="button" id="xrSend" hidden>Entregar</button></div>
+<ol id="xrList" class="xr-list" hidden></ol>
+<div id="xrSum" aria-live="polite"></div>
+</div>
+<div class="tw"><table><tr><th>Pregunta</th><th>Qué se evalúa</th><th>Dónde repasarlo</th></tr>
+<tr><td>1</td><td>Ganancia K para un error ante rampa</td><td><a href="pid.html#t1">Sistemas controlados</a></td></tr>
+<tr><td>2 y 3</td><td>Frecuencia de cruce y margen de fase</td><td><a href="margenes.html#margenes">Margen de fase y de ganancia</a></td></tr>
+<tr><td>4 y 5</td><td>Frecuencia de −180° y margen de ganancia</td><td><a href="margenes.html#margenes">Margen de fase y de ganancia</a></td></tr>
+<tr><td>6</td><td>Salida ante una senoide</td><td><a href="frecuencia.html#t5">Respuesta en frecuencia</a></td></tr>
+<tr><td>7</td><td>Sobrepico de un segundo orden</td><td><a href="pid.html#t1">Sistemas controlados</a></td></tr>
+<tr><td>8</td><td>α de un compensador de adelanto</td><td><a href="diseno.html#t6">Diseño de compensadores</a></td></tr></table></div>
+<div class="box key"><p><b>Consejo.</b> Las preguntas de dibujar y de explicar no se pueden corregir solas: para esas están el <a href="simulacro.html">simulacro de examen</a> y los <a href="entrena.html">entrenadores</a>.</p></div>
+</section>
+</main>
+</div>
+<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<script src="assets/datos.js?v=20261202d"></script>
+<script src="assets/facil.js?v=20261202d"></script>
+<script src="assets/guia.js?v=20261202d"></script>
+<button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<style>.xr-list{padding-left:1.4em}.xr-list li{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.xr-list li.ok{border-color:var(--good)}.xr-list li.ko{border-color:var(--warn)}.xr-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.xr-in input{font:inherit;font-family:var(--mono);font-size:17px;width:9ch;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.xr-sol{margin:10px 0 0;font-size:16px}#xrTime{font-family:var(--display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch}.xr-score{font-family:var(--display);font-size:44px;font-weight:800;color:var(--accent);line-height:1.1}.xr-score span{font-size:20px;color:var(--muted)}</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};if(!$('xr'))return;
+var D=180/Math.PI,pk=function(a){return a[Math.floor(Math.random()*a.length)]};
+function fx(v,d){var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
+function bis(f,a,b){var fa=f(a);for(var i=0;i<80;i++){var m=Math.sqrt(a*b),fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return Math.sqrt(a*b)}
+function gen(){var q=[];
+ /* 1 */var p=pk([1,2,4,5,10]),e=pk([0.05,0.1,0.2,0.25]);q.push({t:'El sistema G(s) = K/(s(s + '+p+')) tiene realimentación unitaria. ¿Qué K hace que el error ante una rampa unitaria sea '+fx(e,2)+'?',u:'',a:p/e,tol:0.02,
+  s:'K<sub>v</sub> = lím s·G(s) = K/'+p+'. Error = 1/K<sub>v</sub> = '+fx(e,2)+' → K<sub>v</sub> = '+fx(1/e,2)+' → <b>K = '+fx(p/e,2)+'</b>.',r:['pid.html#t1','error en régimen permanente']});
+ /* 2-3 */var p2=pk([1,2,4,5]),K2=pk([4,10,20,40,50]);var wc=bis(function(w){return K2/(w*Math.hypot(w,p2))-1},1e-3,1e3),MF=90-Math.atan(wc/p2)*D;
+ var G2='G(s) = '+K2+'/(s(s + '+p2+'))';
+ q.push({t:'Para '+G2+', calcula la frecuencia de cruce de ganancia ω<sub>c</sub>.',u:'rad/s',a:wc,tol:0.03,s:'|G| = 1 → '+K2+' = ω·√(ω² + '+p2*p2+') → ω⁴ + '+p2*p2+'ω² − '+K2*K2+' = 0 → <b>ω<sub>c</sub> = '+fx(wc,3)+' rad/s</b>.',r:['margenes.html#margenes','cálculo de ω<sub>c</sub>']});
+ q.push({t:'Para la misma '+G2+', calcula el margen de fase.',u:'°',a:MF,abs:1,s:'Fase en ω<sub>c</sub> = '+fx(wc,3)+': −90° − arctan('+fx(wc,3)+'/'+p2+') = '+fx(-90-Math.atan(wc/p2)*D,1)+'° → <b>MF = '+fx(MF,1)+'°</b>.',r:['margenes.html#margenes','margen de fase']});
+ /* 4-5 */var ab=pk([[1,2],[1,4],[2,4],[1,5],[2,5],[2,8]]),a=ab[0],b=ab[1],Kc=a*b*(a+b),K3=pk([0.2,0.25,0.4,0.5])*Kc;K3=Math.round(K3);var w180=Math.sqrt(a*b),MG=20*Math.log10(Kc/K3);
+ var G3='G(s) = '+K3+'/(s(s + '+a+')(s + '+b+'))';
+ q.push({t:'Para '+G3+', calcula la frecuencia donde la fase vale −180°.',u:'rad/s',a:w180,tol:0.03,s:'La parte imaginaria de jω(jω + '+a+')(jω + '+b+') se anula en ω² = '+a+'·'+b+' = '+a*b+' → <b>ω<sub>180</sub> = '+fx(w180,3)+' rad/s</b>.',r:['margenes.html#margenes','cálculo de ω<sub>180</sub>']});
+ q.push({t:'Para la misma '+G3+', calcula el margen de ganancia en dB.',u:'dB',a:MG,abs:0.3,s:'En ω<sub>180</sub>, |G| = K/(ab(a + b)) = '+K3+'/'+Kc+' = '+fx(K3/Kc,3)+' → <b>MG = '+fx(MG,2)+' dB</b>.',r:['margenes.html#margenes','margen de ganancia']});
+ /* 6 */var k6=pk([2,5,10]),p6=pk([1,2,4,5]),A=pk([1,2,3]),w6=pk([1,2,3,4,5]);var amp=A*k6/Math.hypot(w6,p6);
+ q.push({t:'Al sistema G(s) = '+k6+'/(s + '+p6+') se le aplica x(t) = '+A+'·sen('+w6+'t). ¿Qué amplitud tiene la salida en régimen permanente?',u:'',a:amp,tol:0.03,s:'|G(j'+w6+')| = '+k6+'/√('+w6*w6+' + '+p6*p6+') = '+fx(k6/Math.hypot(w6,p6),4)+' → amplitud '+A+'·'+fx(k6/Math.hypot(w6,p6),4)+' = <b>'+fx(amp,3)+'</b>. El desfase es −arctan('+w6+'/'+p6+') = '+fx(-Math.atan(w6/p6)*D,1)+'°.',r:['frecuencia.html#t5','salida ante una senoide']});
+ /* 7 */var a7,K7,z;do{a7=pk([1,2,3,4,6]);K7=pk([4,9,16,25,36]);z=a7/(2*Math.sqrt(K7))}while(z<0.15||z>0.8);var Mp=100*Math.exp(-z*Math.PI/Math.sqrt(1-z*z));
+ q.push({t:'El sistema G(s) = '+K7+'/(s(s + '+a7+')) se realimenta con H(s) = 1. ¿Qué sobrepico (en %) tiene la respuesta al escalón?',u:'%',a:Mp,abs:1,s:'Lazo cerrado '+K7+'/(s² + '+a7+'s + '+K7+'): ω<sub>n</sub> = '+fx(Math.sqrt(K7),2)+', ζ = '+a7+'/(2·'+fx(Math.sqrt(K7),2)+') = '+fx(z,3)+'. M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup> = <b>'+fx(Mp,1)+' %</b>.',r:['pid.html#t1','sobrepico de un segundo orden']});
+ /* 8 */var ph=pk([30,35,40,45,50]),al=(1-Math.sin(ph/D))/(1+Math.sin(ph/D));
+ q.push({t:'Un compensador de adelanto tiene que aportar φ<sub>m</sub> = '+ph+'°. ¿Cuánto vale α?',u:'',a:al,abs:0.01,s:'α = (1 − sen '+ph+'°)/(1 + sen '+ph+'°) = <b>'+fx(al,3)+'</b>. El adelanto sube '+fx(-10*Math.log10(al),2)+' dB en ω<sub>m</sub>.',r:['diseno.html#t6','compensador de adelanto']});
+ return q}
+var qs=[],timer=null,end=0,DUR=25*60,done=true;
+function tick(){var r=Math.max(0,Math.round((end-Date.now())/1000));$('xrTime').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');$('xrTime').classList.toggle('low',r<180);if(r<=0)entregar()}
+function start(){qs=gen();done=false;$('xrList').innerHTML=qs.map(function(q,i){return '<li><div>'+q.t+'</div><div class="xr-in"><label for="xr'+i+'">Respuesta</label><input id="xr'+i+'" type="text" inputmode="decimal" autocomplete="off"> <span>'+q.u+'</span></div><div class="xr-sol" id="xrs'+i+'" hidden></div></li>'}).join('');
+ $('xrList').hidden=false;$('xrSend').hidden=false;$('xrStart').textContent='Empezar otro examen';$('xrSum').innerHTML='';end=Date.now()+DUR*1000;clearInterval(timer);timer=setInterval(tick,500);tick()}
+function entregar(){if(done)return;done=true;clearInterval(timer);var nota=0,rep={};
+ qs.forEach(function(q,i){var inp=$('xr'+i),v=parseFloat(String(inp.value).replace(',','.').replace('−','-')),ok=isFinite(v)&&(q.abs!=null?Math.abs(v-q.a)<=q.abs:Math.abs(v-q.a)<=q.tol*Math.abs(q.a));
+  inp.disabled=true;inp.closest('li').classList.add(ok?'ok':'ko');if(ok)nota+=1.25;else rep[q.r[0]]=q.r[1];
+  var s=$('xrs'+i);s.hidden=false;s.innerHTML=(ok?'<b style="color:var(--good)">Correcta.</b> ':'<b style="color:var(--warn)">'+(inp.value.trim()?'Incorrecta.':'Sin contestar.')+'</b> ')+q.s});
+ var hist=[];try{hist=JSON.parse(localStorage.getItem('ic-examen-rapido')||'[]')}catch(e){}hist.push(nota);hist=hist.slice(-20);try{localStorage.setItem('ic-examen-rapido',JSON.stringify(hist))}catch(e){}
+ var med=hist.reduce(function(a,b){return a+b},0)/hist.length,ks=Object.keys(rep);
+ $('xrSum').innerHTML='<p class="xr-score">'+fx(nota,2)+' <span>/ 10</span></p><p>Exámenes hechos: '+hist.length+(hist.length>1?' · media: '+fx(med,2):'')+'.</p>'+(ks.length?'<p><b>Repasa:</b></p><ul>'+ks.map(function(k){return '<li><a href="'+k+'">'+rep[k]+'</a></li>'}).join('')+'</ul>':'<p><b>Todo correcto.</b> Pasa al <a href="simulacro.html">simulacro de examen</a>.</p>');
+ $('xrSend').hidden=true;$('xrSum').scrollIntoView({block:'nearest'})}
+$('xrStart').addEventListener('click',start);$('xrSend').addEventListener('click',entregar);
+window.__xr={gen:gen};
+})();
+</script>
+<script src="assets/igual.js?v=20261202d"></script>
+</body>
+</html>

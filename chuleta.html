@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chuleta para imprimir · Ingeniería de Control</title>
+<meta name="description" content="Todo lo que hay que saber de memoria en una sola hoja A4, lista para imprimir o guardar en PDF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E">
+
+
+
+<script>
+window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<link rel="stylesheet" href="assets/guia.css?v=20261202d">
+<script src="asig-nav.js?v=20261201d" defer></script>
+
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link rel="stylesheet" href="piel.css?v=4">
+<script src="piel.js?v=4" defer></script>
+<script src="sugerencias.js?v=7" defer></script>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Control">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body class="pg-chuleta">
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
+    <label for="srch" class="srch-lab">Buscar en toda la guía</label>
+    <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
+    <div id="srch-out" class="srch-out" hidden></div>
+  </div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Ver y repasar</span><span class="sep">›</span><span>Chuleta para imprimir</span></div>
+<p class="crumb-desc">Todo lo que hay que saber de memoria en una sola hoja A4, lista para imprimir o guardar en PDF.</p>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<a aria-current="page" class="cur" href="chuleta.html" style="--tc:var(--c0)">Chuleta para imprimir</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<a href="examen-rapido.html" style="--tc:var(--c4)">Examen rápido</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec" style="--tc:var(--c0);--tcs:var(--c0s)">
+<div class="sh"><span aria-hidden="true" class="badge">✎</span><div class="shx"><p class="kick">Ver y repasar · Para imprimir</p><h2 id="chuleta">Chuleta en una página</h2><p class="sub2">Todo lo que hay que saber de memoria, en una sola hoja A4.</p></div></div>
+<p><button class="btn pri" type="button" onclick="window.print()">🖨 Imprimir o guardar en PDF</button></p>
+<div id="chHoja">
+<h3 class="ch-t">Ingeniería de Control · Chuleta</h3>
+<div class="ch-grid">
+<div class="ch"><h4>1 · Márgenes</h4>
+<p><b>ω<sub>c</sub>:</b> |GH(jω)| = 1. Con t = ω² sale una ecuación en t.</p>
+<p><b>MF</b> = 180° + ∠GH(jω<sub>c</sub>)</p>
+<p><b>ω<sub>180</sub>:</b> Im{denominador} = 0. En K/(s(s+a)(s+b)): ω² = ab.</p>
+<p><b>MG</b> = −20·log |GH(jω<sub>180</sub>)| dB</p>
+<p>Estable (fase mínima): MF &gt; 0 y MG &gt; 0. Bueno: MF 45–60°, MG &gt; 6 dB. MF ≈ 100·ζ.</p></div>
+<div class="ch"><h4>2 · Bode asintótico</h4>
+<table class="ch-tab"><tr><th>Factor</th><th>Módulo</th><th>Fase</th></tr>
+<tr><td>K</td><td>20·log K</td><td>0°</td></tr>
+<tr><td>1/s</td><td>−20 dB/déc (0 dB en ω = 1)</td><td>−90°</td></tr>
+<tr><td>1/(1+Ts)</td><td>0, y −20 desde 1/T</td><td>0 → −90° (−45° en 1/T)</td></tr>
+<tr><td>(1+Ts)</td><td>0, y +20 desde 1/T</td><td>0 → +90°</td></tr>
+<tr><td>2.º orden</td><td>−40 desde ω<sub>n</sub></td><td>0 → −180° (−90° en ω<sub>n</sub>)</td></tr></table>
+<p>Receta: forma de Bode (1+Ts), ordenar esquinas, recta inicial y cambiar la pendiente en cada esquina.</p>
+<p>Resonancia (ζ &lt; 0,707): ω<sub>r</sub> = ω<sub>n</sub>√(1−2ζ²), M<sub>r</sub> = 1/(2ζ√(1−ζ²)).</p></div>
+<div class="ch"><h4>3 · Nyquist</h4>
+<p><b>Z = N + P</b>. P: polos de GH en el semiplano derecho. N: vueltas horarias a −1. Estable si Z = 0.</p>
+<p>Inicio (ω → 0): tipo 0 en K (eje real); tipo 1 desde −j∞; tipo 2 desde −∞.</p>
+<p>Final (ω → ∞): al origen con −90°·(polos − ceros).</p>
+<p>Corte con el eje real en −a → MG = 1/a.</p></div>
+<div class="ch"><h4>4 · Compensador de adelanto</h4>
+<p>G<sub>c</sub> = K<sub>c</sub>·α·(1+Ts)/(1+αTs), α &lt; 1</p>
+<p>1) K por el error. 2) MF actual. 3) φ<sub>m</sub> = MF deseado − MF + (5 a 12°).</p>
+<p>4) α = (1 − sen φ<sub>m</sub>)/(1 + sen φ<sub>m</sub>)</p>
+<p>5) ω<sub>m</sub> donde |G| = −10·log(1/α) dB. 6) T = 1/(√α·ω<sub>m</sub>).</p>
+<p>Sube el MF y la rapidez. No sirve si faltan más de 55–60°.</p></div>
+<div class="ch"><h4>5 · Compensador de atraso</h4>
+<p>G<sub>c</sub> = K<sub>c</sub>·β·(1+Ts)/(1+βTs), β &gt; 1</p>
+<p>1) K por el error. 2) ω'<sub>c</sub> donde la fase vale −180° + MF + (5 a 12°).</p>
+<p>3) β = |G(jω'<sub>c</sub>)|. 4) Cero una década por debajo: 1/T = ω'<sub>c</sub>/10.</p>
+<p>Sube el MF bajando ω<sub>c</sub>: más lento, filtra el ruido.</p></div>
+<div class="ch"><h4>6 · Respuesta temporal y error</h4>
+<p>Senoide: y = A·|G(jω)|·sen(ωt + ∠G(jω))</p>
+<p>1.<sup>er</sup> orden: 63 % en τ, 98 % en 4τ.</p>
+<p>2.º orden: M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup>, t<sub>p</sub> = π/ω<sub>d</sub>, t<sub>s</sub> ≈ 4/(ζω<sub>n</sub>), ω<sub>d</sub> = ω<sub>n</sub>√(1−ζ²)</p>
+<p>Error: escalón 1/(1+K<sub>p</sub>); rampa 1/K<sub>v</sub>. K<sub>p</sub> = lím G, K<sub>v</sub> = lím s·G.</p>
+<p>Routh: sin cambios de signo en la 1.ª columna; fila nula → K crítica y ω crítica.</p></div>
+<div class="ch"><h4>7 · Sintonía del PID</h4>
+<table class="ch-tab"><tr><th>ZN</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
+<tr><td>Escalón (L, T)</td><td>1,2·T/L</td><td>2L</td><td>0,5L</td></tr>
+<tr><td>Crítico (K<sub>cr</sub>, P<sub>cr</sub>)</td><td>0,6·K<sub>cr</sub></td><td>0,5·P<sub>cr</sub></td><td>0,125·P<sub>cr</sub></td></tr></table>
+<p>PI: 0,9·T/L y L/0,3 · 0,45·K<sub>cr</sub> y P<sub>cr</sub>/1,2.</p>
+<p>Relé: K<sub>u</sub> = 4d/(π·a), P<sub>u</sub> medido; luego tabla ZN.</p></div>
+<div class="ch"><h4>8 · Teoría del PID en una línea</h4>
+<p><b>Windup:</b> el actuador satura y la integral sigue creciendo → sobrepico. Antiwindup: (u<sub>sat</sub> − u)/T<sub>t</sub> al integrador.</p>
+<p><b>2DOF:</b> P sobre b·r − y, D sobre −y: sin patada derivativa.</p>
+<p><b>Filtro D:</b> T<sub>d</sub>s/(1 + T<sub>d</sub>s/N), N ≈ 8–20.</p>
+<p><b>Discretizar:</b> s ≈ (1 − z⁻¹)/T o Tustin (2/T)(z−1)/(z+1).</p>
+<p><b>Feedforward:</b> G<sub>ff</sub> = −G<sub>d</sub>/G<sub>p</sub>. <b>Cascada:</b> lazo interno rápido, se sintoniza primero.</p></div>
+</div></div>
+</section>
+</main>
+</div>
+<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<script src="assets/datos.js?v=20261202d"></script>
+<script src="assets/facil.js?v=20261202d"></script>
+<script src="assets/guia.js?v=20261202d"></script>
+<button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<style>.ch-t{font-family:var(--display);text-transform:uppercase;margin:18px 0 10px!important;padding:0!important;border:0!important}.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.ch{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}.ch h4{margin:0 0 6px!important;color:var(--accent)}.ch p{margin:0 0 6px!important;font-size:15.5px;line-height:1.5!important;max-width:none}.ch-tab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}.ch-tab td,.ch-tab th{border-bottom:1px solid var(--line);padding:3px 6px!important;text-align:left;line-height:1.35!important}
+@media print{@page{size:A4;margin:8mm}html,body{background:#fff!important}body>*:not(.wrap),.toc,main>*:not(section),main>section>*:not(#chHoja),#an-bg,.gs-fab,.pl-w{display:none!important}.wrap,main{display:block!important;margin:0!important;padding:0!important;max-width:none!important}main>section.sec{overflow:visible!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}main>section.sec::before{display:none!important}.ch-grid{grid-template-columns:1fr 1fr!important;gap:5px}.ch{padding:4px 8px;break-inside:avoid;border-color:#999;background:#fff}.ch p{font-size:10.5pt!important;line-height:1.32!important;margin:0 0 2px!important;color:#000;letter-spacing:0!important;word-spacing:0!important}.ch h4{font-size:11.5pt!important;margin:0 0 2px!important;color:#000!important}.ch-tab{font-size:9.6pt;margin:2px 0}.ch-tab td,.ch-tab th{padding:1px 4px!important;color:#000!important;font-size:9.6pt!important;background:none!important}.ch-t{font-size:13pt!important;margin:0 0 4px!important;color:#000!important}.ch .sg{word-spacing:0}}</style>
+<script src="assets/igual.js?v=20261202d"></script>
+</body>
+</html>
