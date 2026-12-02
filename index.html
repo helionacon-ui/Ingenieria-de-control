@@ -13,7 +13,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css">
+<link rel="stylesheet" href="assets/guia.css?v=20261202">
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -122,25 +122,17 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
 </head>
 <body class="pg-index">
-<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a></div>
-<header class="topbar">
-  <div class="tb-in">
-    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Ingeniería de <b>Control</b></span></a>
-    <button type="button" class="tb-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Temas</button>
-    <button type="button" class="tb-btn" id="srchBtn" aria-expanded="false" aria-controls="srchPanel">Buscar</button>
-  </div>
-  <nav class="site-nav" id="siteNav" aria-label="Páginas de la guía" hidden><div class="tng"><span class="tngl">Empezar</span><a href="empezar.html" class="tn" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a href="pid.html" class="tn" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a href="frecuencia.html" class="tn" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a href="bode.html" class="tn" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a href="nyquist.html" class="tn" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a href="margenes.html" class="tn" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a href="diseno.html" class="tn" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a href="examenes.html" class="tn" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a href="simulacro.html" class="tn" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a href="entrena.html" class="tn" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a href="problemas.html" class="tn" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a href="examenes.html#resumen" class="tn" style="--tc:var(--c8)"><i>J26</i>Examen julio 2026</a><a href="maqueta.html" class="tn" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a href="calculadora.html" class="tn" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a href="consultar.html" class="tn" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a href="recursos.html" class="tn" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
-  <div class="srch-panel" id="srchPanel" hidden>
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
     <label for="srch" class="srch-lab">Buscar en toda la guía</label>
     <input type="search" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" autocomplete="off" spellcheck="false">
     <div id="srch-out" class="srch-out" hidden></div>
-  </div>
-</header>
+  </div></div>
 <header class="hero">
   <div class="hero-in">
     <div class="hero-txt">
       <div class="eyebrow">GIEyA · 3.º curso · 1.er cuatrimestre</div>
-<p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p>
+
       <h1>Ingeniería de <span>Control</span></h1>
       <p class="sub">Apuntes</p>
       <div class="stats">
@@ -164,109 +156,50 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
     </div>
   </div>
 </header>
-<div class="home" id="top">
-  <div class="home-how">
-    <div><b>1</b><span>Empieza por <a href="empezar.html">Empieza aquí</a> si partes de cero.</span></div>
-    <div><b>2</b><span>Sigue los bloques en orden: cada página tiene <i>Anterior</i> y <i>Siguiente</i> al final.</span></div>
-    <div><b>3</b><span>Practica con el <a href="simulacro.html">simulacro</a> y los <a href="entrena.html">entrenadores</a> cuando domines un bloque.</span></div>
-  </div>
-  <section class="hgroup"><h2 class="hg-t">Las 15 páginas de la guía</h2><div class="hgrid"><a class="hcard" href="empezar.html" style="--tc:var(--c0);--tcs:var(--c0s)">
-  <span class="hc-badge" aria-hidden="true">0</span>
-  <span class="hc-g">Empezar</span>
-  <span class="hc-t">Empieza aquí</span>
-  <span class="hc-d">Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</span>
-  <span class="hc-s">Empieza aquí · Cómo es el examen · Qué entra y cuánto pesa · Qué leer del Ogata · Tu progreso</span>
-</a><a class="hcard" href="pid.html" style="--tc:var(--c2);--tcs:var(--c2s)">
-  <span class="hc-badge" aria-hidden="true">PID</span>
-  <span class="hc-g">Bloque 1 · PID</span>
-  <span class="hc-t">Sistemas controlados y PID</span>
-  <span class="hc-d">Temas 1 a 4: respuesta de los sistemas, el controlador PID y sus mejoras, sintonía y estructuras de control.</span>
-  <span class="hc-s">Sistemas controlados · Controlador PID · Sintonía del PID · Estructuras de control</span>
-</a><a class="hcard" href="frecuencia.html" style="--tc:var(--c5);--tcs:var(--c5s)">
-  <span class="hc-badge" aria-hidden="true">T5</span>
-  <span class="hc-g">Bloque 2 · Frecuencia</span>
-  <span class="hc-t">Respuesta en frecuencia</span>
-  <span class="hc-d">Tema 5: qué hace un sistema con una senoide, el Bode, el Nyquist y los márgenes en una sola idea.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="bode.html" style="--tc:var(--c5);--tcs:var(--c5s)">
-  <span class="hc-badge" aria-hidden="true">B</span>
-  <span class="hc-g">Bloque 2 · Frecuencia</span>
-  <span class="hc-t">Bode a mano</span>
-  <span class="hc-d">Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="nyquist.html" style="--tc:var(--c7);--tcs:var(--c7s)">
-  <span class="hc-badge" aria-hidden="true">N</span>
-  <span class="hc-g">Bloque 2 · Frecuencia</span>
-  <span class="hc-t">Nyquist a mano</span>
-  <span class="hc-d">La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="margenes.html" style="--tc:var(--c6);--tcs:var(--c6s)">
-  <span class="hc-badge" aria-hidden="true">MF</span>
-  <span class="hc-g">Bloque 2 · Frecuencia</span>
-  <span class="hc-t">Margen de fase y de ganancia</span>
-  <span class="hc-d">Cómo se calculan ωc, ω180, el MF y el MG, cómo se leen en Bode y en Nyquist y el ancho de banda.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="diseno.html" style="--tc:var(--c3);--tcs:var(--c3s)">
-  <span class="hc-badge" aria-hidden="true">T6</span>
-  <span class="hc-g">Bloque 2 · Frecuencia</span>
-  <span class="hc-t">Diseño de compensadores</span>
-  <span class="hc-d">Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="examenes.html" style="--tc:var(--c8);--tcs:var(--c8s)">
-  <span class="hc-badge" aria-hidden="true">EX</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Exámenes y teoría</span>
-  <span class="hc-d">Los exámenes de años anteriores resueltos y todas las preguntas de teoría que han caído, con diagramas.</span>
-  <span class="hc-s">Exámenes anteriores · Preguntas de teoría de examen</span>
-</a><a class="hcard" href="simulacro.html" style="--tc:var(--c4);--tcs:var(--c4s)">
-  <span class="hc-badge" aria-hidden="true">2 h</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Simulacro de examen</span>
-  <span class="hc-d">Exámenes aleatorios con el formato real, cronómetro, solución completa y baremo para corregirte.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="entrena.html" style="--tc:var(--c1);--tcs:var(--c1s)">
-  <span class="hc-badge" aria-hidden="true">✎</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Entrena y autoevalúate</span>
-  <span class="hc-d">Entrenadores que generan ejercicios nuevos (Bode, Nyquist, márgenes y compensadores), test y fichas.</span>
-  <span class="hc-s">Entrena a mano · Autoevaluación</span>
-</a><a class="hcard" href="problemas.html" style="--tc:var(--c8);--tcs:var(--c8s)">
-  <span class="hc-badge" aria-hidden="true">Prof</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Problemas resueltos</span>
-  <span class="hc-d">Los problemas clásicos corregidos, los ejercicios de las prácticas y los complementarios.</span>
-  <span class="hc-s">Problemas resueltos · Ejercicios de las prácticas 6 y 7 · Ejercicios complementarios</span>
-</a><a class="hcard" href="maqueta.html" style="--tc:var(--c2);--tcs:var(--c2s)">
-  <span class="hc-badge" aria-hidden="true">Lab</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Maqueta de tanques</span>
-  <span class="hc-d">El trabajo de 1 punto: modelo de los tanques, linealización, simulación del control y guion de la exposición.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="calculadora.html" style="--tc:var(--c8);--tcs:var(--c8s)">
-  <span class="hc-badge" aria-hidden="true">f(s)</span>
-  <span class="hc-g">Practicar</span>
-  <span class="hc-t">Calculadora</span>
-  <span class="hc-d">Escribe una función de transferencia y obtén Bode, Nyquist, márgenes, ancho de banda y estabilidad.</span>
-  <span class="hc-s">Abrir →</span>
-</a><a class="hcard" href="consultar.html" style="--tc:var(--c0);--tcs:var(--c0s)">
-  <span class="hc-badge" aria-hidden="true">Σ</span>
-  <span class="hc-g">Consultar</span>
-  <span class="hc-t">Formulario y glosario</span>
-  <span class="hc-d">Todas las fórmulas por tema y el glosario de términos de la asignatura.</span>
-  <span class="hc-s">Formulario · Glosario</span>
-</a><a class="hcard" href="recursos.html" style="--tc:var(--c0);--tcs:var(--c0s)">
-  <span class="hc-badge" aria-hidden="true">Plan</span>
-  <span class="hc-g">Consultar</span>
-  <span class="hc-t">Plan de estudio</span>
-  <span class="hc-d">Un plan de estudio para llegar al examen.</span>
-  <span class="hc-s">Plan de estudio</span>
-</a></div></section>
-  <p class="home-pdf">¿Lo quieres en papel? <a href="Ingenieria-de-Control-Guia.pdf">Descarga la guía en PDF</a>. ¿Prefieres todo seguido para buscar con Ctrl+F? <a href="guia-completa.html">Versión en una sola página</a>.</p>
-  <footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a aria-current="page" class="cur" href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec" style="--tc:var(--c0);--tcs:var(--c0s)">
+<div class="sh"><span aria-hidden="true" class="badge">i</span><div class="shx"><p class="kick">Empezar</p><h2 id="mapa">Qué hay en cada página</h2></div></div>
+<div class="tw"><table><tr><th>Página</th><th>Contenido</th></tr><tr><td><a href="empezar.html"><b>Empieza aquí</b></a></td><td>Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</td></tr><tr><td><a href="pid.html"><b>Sistemas controlados y PID</b></a></td><td>Temas 1 a 4: respuesta de los sistemas, el controlador PID y sus mejoras, sintonía y estructuras de control.</td></tr><tr><td><a href="frecuencia.html"><b>Respuesta en frecuencia</b></a></td><td>Tema 5: qué hace un sistema con una senoide, el Bode, el Nyquist y los márgenes en una sola idea.</td></tr><tr><td><a href="bode.html"><b>Bode a mano</b></a></td><td>Las seis piezas del diagrama de Bode, la receta paso a paso, ejemplos resueltos y la resonancia.</td></tr><tr><td><a href="nyquist.html"><b>Nyquist a mano</b></a></td><td>La receta para dibujar el Nyquist, los diagramas polares que hay que saber y el criterio Z = N + P.</td></tr><tr><td><a href="margenes.html"><b>Margen de fase y de ganancia</b></a></td><td>Cómo se calculan ωc, ω180, el MF y el MG, cómo se leen en Bode y en Nyquist y el ancho de banda.</td></tr><tr><td><a href="diseno.html"><b>Diseño de compensadores</b></a></td><td>Tema 6: compensadores de adelanto y de atraso con el método del Ogata, paso a paso.</td></tr><tr><td><a href="examenes.html"><b>Exámenes y teoría</b></a></td><td>Los exámenes de años anteriores resueltos y todas las preguntas de teoría que han caído, con diagramas.</td></tr><tr><td><a href="simulacro.html"><b>Simulacro de examen</b></a></td><td>Exámenes aleatorios con el formato real, cronómetro, solución completa y baremo para corregirte.</td></tr><tr><td><a href="entrena.html"><b>Entrena y autoevalúate</b></a></td><td>Entrenadores que generan ejercicios nuevos (Bode, Nyquist, márgenes y compensadores), test y fichas.</td></tr><tr><td><a href="problemas.html"><b>Problemas resueltos</b></a></td><td>Los problemas clásicos corregidos, los ejercicios de las prácticas y los complementarios.</td></tr><tr><td><a href="maqueta.html"><b>Maqueta de tanques</b></a></td><td>El trabajo de 1 punto: modelo de los tanques, linealización, simulación del control y guion de la exposición.</td></tr><tr><td><a href="calculadora.html"><b>Calculadora</b></a></td><td>Escribe una función de transferencia y obtén Bode, Nyquist, márgenes, ancho de banda y estabilidad.</td></tr><tr><td><a href="consultar.html"><b>Formulario y glosario</b></a></td><td>Todas las fórmulas por tema y el glosario de términos de la asignatura.</td></tr><tr><td><a href="recursos.html"><b>Plan de estudio</b></a></td><td>Un plan de estudio para llegar al examen.</td></tr></table></div>
+<p class="home-pdf">¿Lo quieres en papel? <a href="Ingenieria-de-Control-Guia.pdf">Descarga la guía en PDF</a>. ¿Prefieres todo seguido para buscar con Ctrl+F? <a href="guia-completa.html">Versión en una sola página</a>.</p>
+</section>
+
+<footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
+</main>
 </div>
 <a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
 <script src="assets/datos.js"></script>
 <script src="assets/facil.js?v=1"></script>
 <script src="assets/guia.js"></script>
+<button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<script src="assets/igual.js?v=1"></script>
 </body>
 </html>

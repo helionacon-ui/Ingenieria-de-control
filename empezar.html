@@ -15,7 +15,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202" rel="stylesheet"/>
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -125,61 +125,42 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 </head>
 <body class="pg-empezar">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
-<header class="topbar">
-<div class="tb-in">
-<a class="brand" href="index.html"><span aria-hidden="true" class="brand-dot"></span><span>Ingeniería de <b>Control</b></span></a>
-<button aria-controls="siteNav" aria-expanded="false" class="tb-btn" id="menuBtn" type="button">Temas</button>
-<button aria-controls="srchPanel" aria-expanded="false" class="tb-btn" id="srchBtn" type="button">Buscar</button>
-</div>
-<nav aria-label="Páginas de la guía" class="site-nav" hidden="" id="siteNav"><div class="tng"><span class="tngl">Empezar</span><a aria-current="page" class="tn on" href="empezar.html" style="--tc:var(--c0)"><i>0</i>Empieza aquí</a></div><div class="tng"><span class="tngl">Bloque 1 · PID</span><a class="tn" href="pid.html" style="--tc:var(--c2)"><i>PID</i>Sistemas controlados y PID</a></div><div class="tng"><span class="tngl">Bloque 2 · Frecuencia</span><a class="tn" href="frecuencia.html" style="--tc:var(--c5)"><i>T5</i>Respuesta en frecuencia</a><a class="tn" href="bode.html" style="--tc:var(--c5)"><i>B</i>Bode a mano</a><a class="tn" href="nyquist.html" style="--tc:var(--c7)"><i>N</i>Nyquist a mano</a><a class="tn" href="margenes.html" style="--tc:var(--c6)"><i>MF</i>Margen de fase y de ganancia</a><a class="tn" href="diseno.html" style="--tc:var(--c3)"><i>T6</i>Diseño de compensadores</a></div><div class="tng"><span class="tngl">Practicar</span><a class="tn" href="examenes.html" style="--tc:var(--c8)"><i>EX</i>Exámenes y teoría</a><a class="tn" href="simulacro.html" style="--tc:var(--c4)"><i>2 h</i>Simulacro de examen</a><a class="tn" href="entrena.html" style="--tc:var(--c1)"><i>✎</i>Entrena y autoevalúate</a><a class="tn" href="problemas.html" style="--tc:var(--c8)"><i>Prof</i>Problemas resueltos</a><a class="tn" href="maqueta.html" style="--tc:var(--c2)"><i>Lab</i>Maqueta de tanques</a><a class="tn" href="calculadora.html" style="--tc:var(--c8)"><i>f(s)</i>Calculadora</a></div><div class="tng"><span class="tngl">Consultar</span><a class="tn" href="consultar.html" style="--tc:var(--c0)"><i>Σ</i>Formulario y glosario</a><a class="tn" href="recursos.html" style="--tc:var(--c0)"><i>Plan</i>Plan de estudio</a></div></nav>
-<div class="srch-panel" hidden="" id="srchPanel">
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
 <label class="srch-lab" for="srch">Buscar en toda la guía</label>
 <input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
-<div class="srch-out" hidden="" id="srch-out"></div>
-</div>
-</header>
-<header class="phero" style="--tc:var(--c0);--tcs:var(--c0s)">
-<div class="phero-in">
-<span aria-hidden="true" class="phero-badge">0</span>
-<div class="phero-txt">
-<p class="phero-kick">Empezar · página 1 de 15</p>
-<h1>Empieza aquí</h1>
-<p class="phero-desc">Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</p>
-<div class="phero-chips"><a href="#t0">Empieza aquí</a><a href="#examen">Cómo es el examen</a><a href="#apuntes">Qué entra y cuánto pesa</a><a href="#ogata">Qué leer del Ogata</a><a href="#progreso">Tu progreso</a></div>
-</div>
-</div>
-<div aria-hidden="true" class="phero-prog"><i style="width:6.7%"></i></div>
-</header>
+<div class="srch-out" id="srch-out"></div>
+</div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Empezar</span><span class="sep">›</span><span>Empieza aquí</span></div>
+<p class="crumb-desc">Qué es la asignatura, cómo es el examen, qué entra y cuánto pesa, qué leer del Ogata y tu lista de progreso.</p>
 <div class="wrap" id="top">
 <nav aria-label="Índice" class="toc">
-<div class="grp">En esta página</div>
-<a href="#t0" style="--tc:var(--c0)">Empieza aquí</a><a href="#examen" style="--tc:var(--c0)">Cómo es el examen</a><a href="#apuntes" style="--tc:var(--c0)">Qué entra y cuánto pesa</a><a href="#ogata" style="--tc:var(--c0)">Qué leer del Ogata</a><a href="#progreso" style="--tc:var(--c0)">Tu progreso</a>
-<div class="grp toc-others">Toda la guía</div>
-<div class="toc-others">
-<div class="grp toc-grp">Empezar</div>
-<a class="other here" aria-current="page" href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
-<a class="other" href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
-<div class="grp toc-grp">Temas</div>
-<a class="other" href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
-<a class="other" href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
-<a class="other" href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
-<a class="other" href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
-<a class="other" href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
-<a class="other" href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
-<div class="grp toc-grp">Ver y repasar</div>
-<a class="other" href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
-<a class="other" href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
-<a class="other" href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
-<div class="grp toc-grp">Practicar</div>
-<a class="other" href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
-<a class="other" href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
-<a class="other" href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
-<div class="grp toc-grp">Exámenes resueltos</div>
-<a class="other" href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
-<a class="other" href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
-<div class="grp toc-grp">Laboratorio</div>
-<a class="other" href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
-</div>
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a aria-current="page" class="cur" href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<div class="subs"><a href="#t0" style="--tc:var(--c0)">Empieza aquí</a><a href="#examen" style="--tc:var(--c0)">Cómo es el examen</a><a href="#apuntes" style="--tc:var(--c0)">Qué entra y cuánto pesa</a><a href="#ogata" style="--tc:var(--c0)">Qué leer del Ogata</a><a href="#progreso" style="--tc:var(--c0)">Tu progreso</a></div>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a href="pid.html" style="--tc:var(--c2)">Sistemas controlados y PID</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
 </nav>
 <main>
 <section class="sec" style="--tc:var(--c0);--tcs:var(--c0s)">
@@ -307,5 +288,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <script src="assets/datos.js"></script>
 <script src="assets/facil.js?v=1"></script>
 <script src="assets/guia.js"></script>
+<button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<script src="assets/igual.js?v=1"></script>
 </body>
 </html>
