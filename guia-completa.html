@@ -958,6 +958,15 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 <p>Empuja un columpio despacio y apenas se mueve; empújalo a su ritmo y sube muchísimo; empújalo muy rápido y casi no lo mueve. Cada sistema responde distinto según la frecuencia con que lo excitas. La <b>respuesta en frecuencia</b> mide eso: si metes una senoide, cuánto la amplifica y cuánto la retrasa, para cada frecuencia. El diagrama de Bode lo dibuja, y en él se lee lo cerca que está el lazo de volverse inestable.</p>
 </div>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="gINHRn6OOfw" aria-label="Reproducir el vídeo: ¿Qué es la respuesta en frecuencia?"><img src="https://i.ytimg.com/vi/gINHRn6OOfw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>¿Qué es la respuesta en frecuencia?</b><span>La idea de la senoide que entra y sale con otra amplitud y otro desfase.</span><a href="https://www.youtube.com/watch?v=gINHRn6OOfw" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="kWNAHxMoQ-A" aria-label="Reproducir el vídeo: Respuesta en frecuencia y estabilidad"><img src="https://i.ytimg.com/vi/kWNAHxMoQ-A/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Respuesta en frecuencia y estabilidad</b><span>Del Bode a la estabilidad del lazo cerrado.</span><a href="https://www.youtube.com/watch?v=kWNAHxMoQ-A" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz1">
+<p class="ft">Visual · L(jω) es una flecha: su largo es el módulo y su ángulo, la fase</p>
+<div class="ctrl"><label for="v1K">Ganancia K <input id="v1K" type="range" min="0.5" max="9" step="0.1" value="2"> <output id="v1Ko"></output></label><label for="v1W">Frecuencia ω <input id="v1W" type="range" min="-1.1" max="1.2" step="0.01" value="-0.2"> <output id="v1Wo"></output></label><button class="btn" type="button" id="v1Play">▶ Barrer la frecuencia</button></div>
+<div class="figs2"><div id="v1Pl"></div><div id="v1Bd"></div></div>
+<div class="readout" id="v1Out" style="display:block"></div>
+<figcaption><b>L(s) = K/(s(s + 1)(s + 2)).</b> Izquierda: al subir ω, la punta de la flecha azul recorre la curva de Nyquist. Derecha: los mismos dos números (largo y ángulo) dibujados contra la frecuencia son el Bode. <b style="color:var(--good)">MF</b>: el ángulo que falta hasta −180° cuando la flecha mide 1 (cruza la circunferencia). <b style="color:var(--warn)">MG</b>: la distancia entre el corte con el eje real y el punto −1.</figcaption>
+<p class="try">sube K hasta 6: el corte con el eje real llega justo a −1, los dos márgenes valen 0 y el sistema está en el límite. Con K mayor, es inestable.</p>
+</figure>
+
 
 <div class="chuleta">
 <div class="label">Chuleta</div>
@@ -1008,6 +1017,14 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 <p>El truco que lo hace dibujable a mano: con logaritmos, <b>multiplicar factores es sumar sus gráficas</b>. Así que se descompone G(s) en piezas sencillas (una ganancia, integradores, polos y ceros), se dibuja cada pieza con rectas (sus <b>asíntotas</b>) y se suman. Hay solo seis piezas posibles y cada una tiene una forma fija que te aprendes una vez.</p>
 </div>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="Ql9KTeeGkUI" aria-label="Reproducir el vídeo: Diagrama de Bode por el método asintótico (parte 1)"><img src="https://i.ytimg.com/vi/Ql9KTeeGkUI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diagrama de Bode por el método asintótico (parte 1)</b><span>El trazado a mano, factor a factor, como se pide en el examen.</span><a href="https://www.youtube.com/watch?v=Ql9KTeeGkUI" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="o3amA2lYyoY" aria-label="Reproducir el vídeo: Diagramas de Bode: trazado asintótico"><img src="https://i.ytimg.com/vi/o3amA2lYyoY/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Diagramas de Bode: trazado asintótico</b><span>Otro ejemplo completo de módulo y fase, comparado con MATLAB.</span><a href="https://www.youtube.com/watch?v=o3amA2lYyoY" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz2">
+<p class="ft">Visual · El Bode se construye sumando un factor en cada paso</p>
+<div class="ctrl"><button class="btn" type="button" id="v2Prev">← Anterior</button><button class="btn pri" type="button" id="v2Next">Siguiente paso →</button><button class="btn" type="button" id="v2Play">▶ Reproducir</button></div>
+<div class="readout" id="v2Txt" style="display:block" aria-live="polite"></div>
+<div style="overflow-x:auto" id="v2Pl"></div>
+<figcaption><b>G(s) = 100/(s(s + 2)(s + 10)).</b> Discontinuas de color: la asíntota de cada factor. Línea gruesa: la suma de todos los factores dibujados. En dB los factores se suman, y por eso basta con ir cambiando la pendiente en cada esquina.</figcaption>
+</figure>
+
 
 <!--manim:ic-bode--><figure class="fig manim-fig" id="anim-ic-bode"><p class="ft">Animación · Sumar las asíntotas de Bode</p><div class="manim" data-anim="ic-bode"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro.</figcaption></figure><!--/manim-->
 <h3>Las seis piezas</h3>
@@ -1081,6 +1098,15 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 <p>¿Para qué? Porque el lazo cerrado se vuelve inestable cuando 1 + L(jω) = 0, es decir, cuando L(jω) pasa por el punto <b>−1</b>. Mirando si la curva <b>rodea</b> el −1, y por cuánto se libra, sabes si el lazo cerrado es estable y con qué margen. Es el criterio de Nyquist.</p>
 </div>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="yu89CkxUSJc" aria-label="Reproducir el vídeo: Criterio de estabilidad de Nyquist"><img src="https://i.ytimg.com/vi/yu89CkxUSJc/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Criterio de estabilidad de Nyquist</b><span>De dónde sale Z = N + P y cómo se cuentan las vueltas al −1.</span><a href="https://www.youtube.com/watch?v=yu89CkxUSJc" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="IBg6PqPbnAg" aria-label="Reproducir el vídeo: Ejemplo del criterio de estabilidad de Nyquist"><img src="https://i.ytimg.com/vi/IBg6PqPbnAg/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Ejemplo del criterio de estabilidad de Nyquist</b><span>Un ejercicio resuelto de principio a fin.</span><a href="https://www.youtube.com/watch?v=IBg6PqPbnAg" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz4">
+<p class="ft">Visual · Contar las vueltas alrededor de −1</p>
+<div class="ctrl"><label for="v4Case">Caso <select id="v4Case"><option value="0">Estable: no rodea a −1</option><option value="1">Inestable: dos vueltas horarias</option><option value="2">Lazo abierto inestable, cerrado estable: una vuelta antihoraria</option><option value="3">Lazo abierto inestable y no rodea: sigue inestable</option></select></label><button class="btn pri" type="button" id="v4Play">▶ Recorrer la curva</button><button class="btn" type="button" id="v4End">Ir al final</button></div>
+<div id="v4Pl" style="max-width:520px;margin:0 auto"></div>
+<div class="readout" id="v4Out" style="display:block" aria-live="polite"></div>
+<figcaption><b>Cómo se cuenta N.</b> Clava un vector en −1 (rojo) y sigue con la punta la curva completa, de ω = −∞ (discontinua) a ω = +∞ (continua). N es el número de vueltas completas que da el vector: positivas en sentido horario, negativas en antihorario. Después, Z = N + P.</figcaption>
+<p class="try">en el tercer caso el lazo abierto es inestable (P = 1), pero la curva da una vuelta antihoraria (N = −1): Z = 0 y el lazo cerrado es estable. Rodear a −1 no siempre es malo.</p>
+</figure>
+
 
 <div class="chuleta">
 <span class="label">Criterio de Nyquist (transparencia 24)</span>
@@ -1153,6 +1179,15 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 <p>Para un sistema de fase mínima con P = 0, <b>estable ⟺ MF &gt; 0 y MG &gt; 0 dB</b>. Valores de diseño típicos: MF entre 40° y 60°, MG mayor de 6 a 10 dB.</p>
 </div>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button type="button" class="yt" data-yt="ofE7NL9mCbU" aria-label="Reproducir el vídeo: Margen de fase y margen de ganancia en diagramas de Bode"><img src="https://i.ytimg.com/vi/ofE7NL9mCbU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Margen de fase y margen de ganancia en diagramas de Bode</b><span>Cómo se leen ωc, ω180, MF y MG sobre el Bode.</span><a href="https://www.youtube.com/watch?v=ofE7NL9mCbU" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button type="button" class="yt" data-yt="fUNVl-UAEQU" aria-label="Reproducir el vídeo: Ejemplo: análisis de estabilidad en frecuencia (MF y MG)"><img src="https://i.ytimg.com/vi/fUNVl-UAEQU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button><figcaption><b>Ejemplo: análisis de estabilidad en frecuencia (MF y MG)</b><span>Un ejemplo numérico de márgenes, paso a paso.</span><a href="https://www.youtube.com/watch?v=fUNVl-UAEQU" target="_blank" rel="noopener">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz3">
+<p class="ft">Visual · Pico de resonancia, ancho de banda y margen de fase según ζ</p>
+<div class="ctrl"><label for="v3Z">Amortiguamiento ζ <input id="v3Z" type="range" min="0.1" max="1" step="0.01" value="0.3"> <output id="v3Zo"></output></label></div>
+<div class="figs2"><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Módulo del lazo cerrado</b></p><div id="v3F"></div></div><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Respuesta al escalón</b></p><div id="v3S"></div></div></div>
+<div class="readout" id="v3Out" style="display:block"></div>
+<figcaption><b>Lazo cerrado de segundo orden</b>, ω<sub>n</sub>²/(s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²). El pico de resonancia M<sub>r</sub> en frecuencia y el sobrepico M<sub>p</sub> en el tiempo son la misma falta de amortiguamiento vista de dos formas. La zona verde es el ancho de banda: hasta donde el módulo cae 3 dB.</figcaption>
+<p class="try">baja ζ a 0,1: crecen a la vez el pico de resonancia y el sobrepico, y el margen de fase baja a unos 11°. Con ζ = 0,707 desaparece el pico.</p>
+</figure>
+
 
 <div class="chuleta">
 <span class="label">Definiciones</span>
@@ -3121,6 +3156,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 </script>
 <script src="anim-manim.js?v=31304" defer></script>
 <script src="anim-temas.js?v=31215" defer></script>
-<script src="assets/dibujar.js?v=2"></script>
+<script src="assets/dibujar.js?v=3"></script>
+<script src="assets/visual.js?v=20261202g"></script>
 </body>
 </html>

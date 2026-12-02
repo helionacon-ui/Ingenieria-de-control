@@ -1,7 +1,7 @@
 /* Cómo dibujar la respuesta al escalón y a la rampa: G(s) = K/(s(s+a)) con realimentación unitaria */
 (function(){
 var $=function(i){return document.getElementById(i)};if(!$('dbK'))return;
-function fx(v,d){if(!isFinite(v))return '∞';var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
+function fx(v,d){if(!isFinite(v))return '∞';var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(s.indexOf('.')>-1)s=s.replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
 function sim(K,a,ramp,T){var n=1200,dt=T/n,y=0,v=0,o=[[0,0]];
  function f(t,y,v){var r=ramp?t:1;return K*(r-y)-a*v}
  for(var i=0;i<n;i++){var t=i*dt,k1y=v,k1v=f(t,y,v),k2y=v+dt/2*k1v,k2v=f(t+dt/2,y+dt/2*k1y,v+dt/2*k1v),k3y=v+dt/2*k2v,k3v=f(t+dt/2,y+dt/2*k2y,v+dt/2*k2v),k4y=v+dt*k3v,k4v=f(t+dt,y+dt*k3y,v+dt*k3v);

@@ -11,7 +11,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202f" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202g" rel="stylesheet"/>
 <script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
@@ -182,6 +182,14 @@ details.fold>.fold-in{padding:0 16px 14px}
 <p>El truco que lo hace dibujable a mano: con logaritmos, <b>multiplicar factores es sumar sus gráficas</b>. Así que se descompone G(s) en piezas sencillas (una ganancia, integradores, polos y ceros), se dibuja cada pieza con rectas (sus <b>asíntotas</b>) y se suman. Hay solo seis piezas posibles y cada una tiene una forma fija que te aprendes una vez.</p>
 </div></div></details>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Diagrama de Bode por el método asintótico (parte 1)" class="yt" data-yt="Ql9KTeeGkUI" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/Ql9KTeeGkUI/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diagrama de Bode por el método asintótico (parte 1)</b><span>El trazado a mano, factor a factor, como se pide en el examen.</span><a href="https://www.youtube.com/watch?v=Ql9KTeeGkUI" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Diagramas de Bode: trazado asintótico" class="yt" data-yt="o3amA2lYyoY" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/o3amA2lYyoY/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Diagramas de Bode: trazado asintótico</b><span>Otro ejemplo completo de módulo y fase, comparado con MATLAB.</span><a href="https://www.youtube.com/watch?v=o3amA2lYyoY" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz2">
+<p class="ft">Visual · El Bode se construye sumando un factor en cada paso</p>
+<div class="ctrl"><button class="btn" type="button" id="v2Prev">← Anterior</button><button class="btn pri" type="button" id="v2Next">Siguiente paso →</button><button class="btn" type="button" id="v2Play">▶ Reproducir</button></div>
+<div class="readout" id="v2Txt" style="display:block" aria-live="polite"></div>
+<div style="overflow-x:auto" id="v2Pl"></div>
+<figcaption><b>G(s) = 100/(s(s + 2)(s + 10)).</b> Discontinuas de color: la asíntota de cada factor. Línea gruesa: la suma de todos los factores dibujados. En dB los factores se suman, y por eso basta con ir cambiando la pendiente en cada esquina.</figcaption>
+</figure>
+
 <h3>Las seis piezas</h3>
 <div class="tw"><table>
 <tr><th>Factor</th><th>Módulo (asíntota)</th><th>Fase</th><th>Corrección de la curva real</th></tr>
@@ -250,14 +258,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202f"></script>
-<script src="assets/facil.js?v=20261202f"></script>
-<script src="assets/guia.js?v=20261202f"></script>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
 <script defer="" src="anim-manim.js?v=31304"></script>
 <script defer="" src="anim-temas.js?v=31215"></script>
 <script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
 addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202f"></script>
+<script src="assets/igual.js?v=20261202g"></script>
+<script src="assets/visual.js?v=20261202g"></script>
 </body>
 </html>

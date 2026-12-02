@@ -11,7 +11,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202f" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202g" rel="stylesheet"/>
 <script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
@@ -181,6 +181,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 <p>Empuja un columpio despacio y apenas se mueve; empújalo a su ritmo y sube muchísimo; empújalo muy rápido y casi no lo mueve. Cada sistema responde distinto según la frecuencia con que lo excitas. La <b>respuesta en frecuencia</b> mide eso: si metes una senoide, cuánto la amplifica y cuánto la retrasa, para cada frecuencia. El diagrama de Bode lo dibuja, y en él se lee lo cerca que está el lazo de volverse inestable.</p>
 </div>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: ¿Qué es la respuesta en frecuencia?" class="yt" data-yt="gINHRn6OOfw" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/gINHRn6OOfw/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>¿Qué es la respuesta en frecuencia?</b><span>La idea de la senoide que entra y sale con otra amplitud y otro desfase.</span><a href="https://www.youtube.com/watch?v=gINHRn6OOfw" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Respuesta en frecuencia y estabilidad" class="yt" data-yt="kWNAHxMoQ-A" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/kWNAHxMoQ-A/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Respuesta en frecuencia y estabilidad</b><span>Del Bode a la estabilidad del lazo cerrado.</span><a href="https://www.youtube.com/watch?v=kWNAHxMoQ-A" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz1">
+<p class="ft">Visual · L(jω) es una flecha: su largo es el módulo y su ángulo, la fase</p>
+<div class="ctrl"><label for="v1K">Ganancia K <input id="v1K" type="range" min="0.5" max="9" step="0.1" value="2"> <output id="v1Ko"></output></label><label for="v1W">Frecuencia ω <input id="v1W" type="range" min="-1.1" max="1.2" step="0.01" value="-0.2"> <output id="v1Wo"></output></label><button class="btn" type="button" id="v1Play">▶ Barrer la frecuencia</button></div>
+<div class="figs2"><div id="v1Pl"></div><div id="v1Bd"></div></div>
+<div class="readout" id="v1Out" style="display:block"></div>
+<figcaption><b>L(s) = K/(s(s + 1)(s + 2)).</b> Izquierda: al subir ω, la punta de la flecha azul recorre la curva de Nyquist. Derecha: los mismos dos números (largo y ángulo) dibujados contra la frecuencia son el Bode. <b style="color:var(--good)">MF</b>: el ángulo que falta hasta −180° cuando la flecha mide 1 (cruza la circunferencia). <b style="color:var(--warn)">MG</b>: la distancia entre el corte con el eje real y el punto −1.</figcaption>
+<p class="try">sube K hasta 6: el corte con el eje real llega justo a −1, los dos márgenes valen 0 y el sistema está en el límite. Con K mayor, es inestable.</p>
+</figure>
+
 <div class="chuleta">
 <div class="label">Chuleta</div>
 <div class="rows">
@@ -230,14 +239,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202f"></script>
-<script src="assets/facil.js?v=20261202f"></script>
-<script src="assets/guia.js?v=20261202f"></script>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
 <script defer="" src="anim-manim.js?v=31304"></script>
 <script defer="" src="anim-temas.js?v=31215"></script>
 <script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
 addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202f"></script>
+<script src="assets/igual.js?v=20261202g"></script>
+<script src="assets/visual.js?v=20261202g"></script>
 </body>
 </html>

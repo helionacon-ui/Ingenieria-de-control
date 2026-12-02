@@ -11,7 +11,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202f" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202g" rel="stylesheet"/>
 <script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
@@ -182,6 +182,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 <p>¿Para qué? Porque el lazo cerrado se vuelve inestable cuando 1 + L(jω) = 0, es decir, cuando L(jω) pasa por el punto <b>−1</b>. Mirando si la curva <b>rodea</b> el −1, y por cuánto se libra, sabes si el lazo cerrado es estable y con qué margen. Es el criterio de Nyquist.</p>
 </div></div></details>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Criterio de estabilidad de Nyquist" class="yt" data-yt="yu89CkxUSJc" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/yu89CkxUSJc/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Criterio de estabilidad de Nyquist</b><span>De dónde sale Z = N + P y cómo se cuentan las vueltas al −1.</span><a href="https://www.youtube.com/watch?v=yu89CkxUSJc" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Ejemplo del criterio de estabilidad de Nyquist" class="yt" data-yt="IBg6PqPbnAg" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/IBg6PqPbnAg/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Ejemplo del criterio de estabilidad de Nyquist</b><span>Un ejercicio resuelto de principio a fin.</span><a href="https://www.youtube.com/watch?v=IBg6PqPbnAg" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz4">
+<p class="ft">Visual · Contar las vueltas alrededor de −1</p>
+<div class="ctrl"><label for="v4Case">Caso <select id="v4Case"><option value="0">Estable: no rodea a −1</option><option value="1">Inestable: dos vueltas horarias</option><option value="2">Lazo abierto inestable, cerrado estable: una vuelta antihoraria</option><option value="3">Lazo abierto inestable y no rodea: sigue inestable</option></select></label><button class="btn pri" type="button" id="v4Play">▶ Recorrer la curva</button><button class="btn" type="button" id="v4End">Ir al final</button></div>
+<div id="v4Pl" style="max-width:520px;margin:0 auto"></div>
+<div class="readout" id="v4Out" style="display:block" aria-live="polite"></div>
+<figcaption><b>Cómo se cuenta N.</b> Clava un vector en −1 (rojo) y sigue con la punta la curva completa, de ω = −∞ (discontinua) a ω = +∞ (continua). N es el número de vueltas completas que da el vector: positivas en sentido horario, negativas en antihorario. Después, Z = N + P.</figcaption>
+<p class="try">en el tercer caso el lazo abierto es inestable (P = 1), pero la curva da una vuelta antihoraria (N = −1): Z = 0 y el lazo cerrado es estable. Rodear a −1 no siempre es malo.</p>
+</figure>
+
 <div class="chuleta">
 <span class="label">Criterio de Nyquist (transparencia 24)</span>
 <div class="eq">\[Z=N+P\]</div>
@@ -249,14 +258,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202f"></script>
-<script src="assets/facil.js?v=20261202f"></script>
-<script src="assets/guia.js?v=20261202f"></script>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
 <script defer="" src="anim-manim.js?v=31304"></script>
 <script defer="" src="anim-temas.js?v=31215"></script>
 <script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
 addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202f"></script>
+<script src="assets/igual.js?v=20261202g"></script>
+<script src="assets/visual.js?v=20261202g"></script>
 </body>
 </html>

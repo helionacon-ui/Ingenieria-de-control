@@ -11,7 +11,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link href="assets/guia.css?v=20261202f" rel="stylesheet"/>
+<link href="assets/guia.css?v=20261202g" rel="stylesheet"/>
 <script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
@@ -186,6 +186,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 <p>Para un sistema de fase mínima con P = 0, <b>estable ⟺ MF &gt; 0 y MG &gt; 0 dB</b>. Valores de diseño típicos: MF entre 40° y 60°, MG mayor de 6 a 10 dB.</p>
 </div></div></details>
 <div class="ytbox"><p class="ft">Míralo explicado en vídeo</p><div class="ytgrid"><figure class="ytv"><button aria-label="Reproducir el vídeo: Margen de fase y margen de ganancia en diagramas de Bode" class="yt" data-yt="ofE7NL9mCbU" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/ofE7NL9mCbU/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Margen de fase y margen de ganancia en diagramas de Bode</b><span>Cómo se leen ωc, ω180, MF y MG sobre el Bode.</span><a href="https://www.youtube.com/watch?v=ofE7NL9mCbU" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure><figure class="ytv"><button aria-label="Reproducir el vídeo: Ejemplo: análisis de estabilidad en frecuencia (MF y MG)" class="yt" data-yt="fUNVl-UAEQU" type="button"><img alt="" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/fUNVl-UAEQU/hqdefault.jpg"/><span aria-hidden="true" class="ytp"></span></button><figcaption><b>Ejemplo: análisis de estabilidad en frecuencia (MF y MG)</b><span>Un ejemplo numérico de márgenes, paso a paso.</span><a href="https://www.youtube.com/watch?v=fUNVl-UAEQU" rel="noopener" target="_blank">Abrir en YouTube ↗</a></figcaption></figure></div></div>
+<figure class="fig" id="vz3">
+<p class="ft">Visual · Pico de resonancia, ancho de banda y margen de fase según ζ</p>
+<div class="ctrl"><label for="v3Z">Amortiguamiento ζ <input id="v3Z" type="range" min="0.1" max="1" step="0.01" value="0.3"> <output id="v3Zo"></output></label></div>
+<div class="figs2"><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Módulo del lazo cerrado</b></p><div id="v3F"></div></div><div><p class="muted" style="margin:0 0 4px;font-size:14px"><b>Respuesta al escalón</b></p><div id="v3S"></div></div></div>
+<div class="readout" id="v3Out" style="display:block"></div>
+<figcaption><b>Lazo cerrado de segundo orden</b>, ω<sub>n</sub>²/(s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²). El pico de resonancia M<sub>r</sub> en frecuencia y el sobrepico M<sub>p</sub> en el tiempo son la misma falta de amortiguamiento vista de dos formas. La zona verde es el ancho de banda: hasta donde el módulo cae 3 dB.</figcaption>
+<p class="try">baja ζ a 0,1: crecen a la vez el pico de resonancia y el sobrepico, y el margen de fase baja a unos 11°. Con ζ = 0,707 desaparece el pico.</p>
+</figure>
+
 <div class="chuleta">
 <span class="label">Definiciones</span>
 <div class="rows">
@@ -277,14 +286,15 @@ details.fold>.fold-in{padding:0 16px 14px}
 </main>
 </div>
 <a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
-<script src="assets/datos.js?v=20261202f"></script>
-<script src="assets/facil.js?v=20261202f"></script>
-<script src="assets/guia.js?v=20261202f"></script>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
 <script defer="" src="anim-manim.js?v=31304"></script>
 <script defer="" src="anim-temas.js?v=31215"></script>
 <script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
 addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
-<script src="assets/igual.js?v=20261202f"></script>
+<script src="assets/igual.js?v=20261202g"></script>
+<script src="assets/visual.js?v=20261202g"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
-<link rel="stylesheet" href="assets/guia.css?v=20261202f">
+<link rel="stylesheet" href="assets/guia.css?v=20261202g">
 <script src="asig-nav.js?v=20261201d" defer></script>
 
 <style id="lectura">
@@ -193,16 +193,16 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 </main>
 </div>
 <a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
-<script src="assets/datos.js?v=20261202f"></script>
-<script src="assets/facil.js?v=20261202f"></script>
-<script src="assets/guia.js?v=20261202f"></script>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
 <button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
 <style>.xr-list{padding-left:1.4em}.xr-list li{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.xr-list li.ok{border-color:var(--good)}.xr-list li.ko{border-color:var(--warn)}.xr-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.xr-in input{font:inherit;font-family:var(--mono);font-size:17px;width:9ch;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.xr-sol{margin:10px 0 0;font-size:16px}#xrTime{font-family:var(--display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch}.xr-score{font-family:var(--display);font-size:44px;font-weight:800;color:var(--accent);line-height:1.1}.xr-score span{font-size:20px;color:var(--muted)}</style>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};if(!$('xr'))return;
 var D=180/Math.PI,pk=function(a){return a[Math.floor(Math.random()*a.length)]};
-function fx(v,d){var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
+function fx(v,d){var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(s.indexOf('.')>-1)s=s.replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
 function bis(f,a,b){var fa=f(a);for(var i=0;i<80;i++){var m=Math.sqrt(a*b),fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return Math.sqrt(a*b)}
 function gen(){var q=[];
  /* 1 */var p=pk([1,2,4,5,10]),e=pk([0.05,0.1,0.2,0.25]);q.push({t:'El sistema G(s) = K/(s(s + '+p+')) tiene realimentación unitaria. ¿Qué K hace que el error ante una rampa unitaria sea '+fx(e,2)+'?',u:'',a:p/e,tol:0.02,
@@ -238,6 +238,6 @@ $('xrStart').addEventListener('click',start);$('xrSend').addEventListener('click
 window.__xr={gen:gen};
 })();
 </script>
-<script src="assets/igual.js?v=20261202f"></script>
+<script src="assets/igual.js?v=20261202g"></script>
 </body>
 </html>

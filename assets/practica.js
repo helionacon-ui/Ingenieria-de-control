@@ -2,7 +2,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var pk=function(a){return a[Math.floor(Math.random()*a.length)]};
-function fx(v,d){if(!isFinite(v))return '∞';var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
+function fx(v,d){if(!isFinite(v))return '∞';var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(s.indexOf('.')>-1)s=s.replace(/\.?0+$/,'');return s.replace('.',',').replace(/^-/,'−')}
 function num(s){return parseFloat(String(s).replace(',','.').replace('−','-'))}
 function get(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v==null?def:v}catch(e){return def}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
