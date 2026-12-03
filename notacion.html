@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>T0 Notación y símbolos · Ingeniería de Control · Apuntes</title>
+<meta content="Ingeniería de Control: notación y símbolos de todos los temas, cómo se lee cada uno y qué significa" name="description"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%231f4fd1'/%3E%3Cpath d='M-7 -4 C-2 -4 2 -1 7 5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='-2' r='2.2' fill='%234cc38a'/%3E%3C/svg%3E" rel="icon"/>
+<script>
+window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="assets/guia.css?v=20261202g" rel="stylesheet"/>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1f4fd1" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Control" name="apple-mobile-web-app-title"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head>
+<body class="pg-tema-1">
+<div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
+<div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
+<label class="srch-lab" for="srch">Buscar en toda la guía</label>
+<input autocomplete="off" id="srch" placeholder="Por ejemplo: margen de ganancia, asíntota, Nyquist, windup…" spellcheck="false" type="search"/>
+<div class="srch-out" id="srch-out"></div>
+</div></div>
+<div class="crumb"><a href="index.html">Ingeniería de Control</a><span class="sep">›</span><span>Temas</span><span class="sep">›</span><span>T1 · Sistemas controlados</span></div>
+<p class="crumb-desc">Variables del lazo, primer y segundo orden, cómo dibujar la respuesta al escalón y a la rampa, y los errores de posición, velocidad y aceleración.</p>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<button type="button" class="gs-side"><span>Buscar en la guía</span><kbd>/</kbd></button>
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
+<a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
+<div class="grp">Temas</div>
+<a aria-current="page" class="cur" href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
+<a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
+<div class="subs"><a href="#dibujar-respuesta" style="--tc:var(--c2)">Dibujar escalón y rampa</a><a href="#errores-kp-kv-ka" style="--tc:var(--c2)">Errores Kp, Kv y Ka</a></div>
+<a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Estructuras de control</a>
+<a href="frecuencia.html" style="--tc:var(--c5)">T5 Respuesta en frecuencia</a>
+<a href="bode.html" style="--tc:var(--c5)">T5 · Bode a mano</a>
+<a href="nyquist.html" style="--tc:var(--c7)">T5 · Nyquist a mano</a>
+<a href="margenes.html" style="--tc:var(--c6)">T5 · Margen de fase y de ganancia</a>
+<a href="diseno.html" style="--tc:var(--c3)">T6 Diseño de compensadores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones con preguntas</a>
+<a href="consultar.html" style="--tc:var(--c0)">Formulario y glosario</a>
+<a href="chuleta.html" style="--tc:var(--c0)">Chuleta para imprimir</a>
+<a href="repaso.html" style="--tc:var(--c3)">Repaso de teoría</a>
+<div class="grp">Practicar</div>
+<a href="entrena.html" style="--tc:var(--c1)">Entrena y autoevalúate</a>
+<a href="entrena-examen.html" style="--tc:var(--c1)">Entrena lo que cae</a>
+<a href="problemas.html" style="--tc:var(--c8)">Problemas resueltos</a>
+<a href="calculadora.html" style="--tc:var(--c8)">Calculadora</a>
+<a href="examen-rapido.html" style="--tc:var(--c4)">Examen rápido</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="lo-que-cae.html" style="--tc:var(--c8)">★ Lo que cae siempre</a>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes y teoría</a>
+<a href="simulacro.html" style="--tc:var(--c4)">Simulacro de examen</a>
+<a href="examenes.html#resumen" style="--tc:var(--c8)">Examen julio 2026</a>
+<div class="grp">Laboratorio</div>
+<a href="practicas-examen.html" style="--tc:var(--c7)">Exámenes de prácticas</a>
+<a href="maqueta.html" style="--tc:var(--c2)">Maqueta de tanques</a>
+</nav>
+<main>
+<section class="sec tema" style="--tc:var(--c0);--tcs:var(--c0s)">
+<div class="sh"><span aria-hidden="true" class="badge">Aa</span><div class="shx"><p class="kick">Temario · Tema 0</p><h2 id="notacion">Notación y símbolos</h2><div class="tags"><span class="tag">Todos los temas</span><span class="tag">Cómo se lee cada símbolo</span></div></div></div>
+<p class="obj"><b>Para qué sirve</b>Las fórmulas de Ingeniería de Control son frases escritas en abreviatura. Aquí tienes cada símbolo, cómo se lee en voz alta y qué significa: primero los de la asignatura, luego los matemáticos y, al final, los que aparecen en cada tema. Si una fórmula no la entiendes, léela símbolo a símbolo con estas tablas.</p>
+<div class="box key"><b>El truco.</b> Lee la fórmula de izquierda a derecha cambiando cada símbolo por su frase. Si sabes decirla en voz alta, la entiendes. Y mira siempre las unidades: te dicen qué magnitud es cada letra.</div>
+<h3 id="n-asig">Símbolos de la asignatura</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error: referencia menos salida.</td></tr>
+<tr><td class="sym">\(u\)</td><td>«u»</td><td>Señal de control (lo que manda el controlador).</td></tr>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(T_i\)</td><td>«te sub i»</td><td>Tiempo integral.</td></tr>
+<tr><td class="sym">\(T_d\)</td><td>«te sub de»</td><td>Tiempo derivativo.</td></tr>
+<tr><td class="sym">\(K_i\)</td><td>«ka sub i»</td><td>Ganancia integral, \(K_p/T_i\).</td></tr>
+<tr><td class="sym">\(K_d\)</td><td>«ka sub de»</td><td>Ganancia derivativa, \(K_pT_d\).</td></tr>
+<tr><td class="sym">\(N\)</td><td>«ene»</td><td>Filtro de la acción derivativa.</td></tr>
+<tr><td class="sym">\(T_t\)</td><td>«te sub te»</td><td>Constante de antiwindup (seguimiento).</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(\zeta\)</td><td>«dseta»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(M_p\)</td><td>«eme sub pe»</td><td>Sobreimpulso.</td></tr>
+<tr><td class="sym">\(t_s\)</td><td>«te sub ese»</td><td>Tiempo de establecimiento.</td></tr>
+<tr><td class="sym">\(e_k\)</td><td>«e sub ka»</td><td>Error en la muestra \(k\) (PID digital).</td></tr>
+<tr><td class="sym">\(u_k\)</td><td>«u sub ka»</td><td>Control en la muestra \(k\).</td></tr>
+<tr><td class="sym">\(G_p\)</td><td>«ge sub pe»</td><td>Planta.</td></tr>
+<tr><td class="sym">\(G_{ff}\)</td><td>«ge sub ff»</td><td>Controlador en adelanto (feedforward).</td></tr>
+<tr><td class="sym">\(G_d\)</td><td>«ge sub de»</td><td>Función de transferencia de la perturbación.</td></tr>
+<tr><td class="sym">\(K_v\)</td><td>«ka sub uve»</td><td>Constante de error de velocidad.</td></tr>
+</tbody></table></div>
+<h3 id="n-ojo">Símbolos que engañan</h3>
+<div class="box trap"><ul><li>\(K_p\) aquí es la ganancia proporcional del PID; en otras asignaturas es la constante de error de posición.</li></ul></div>
+<h3 id="n-mates">Símbolos matemáticos que salen</h3>
+<p>Los que aparecen en las fórmulas de la guía.</p>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\sum\)</td><td>«sumatorio de…»</td><td>Sumatorio: sumas el término para cada valor del índice, desde el de abajo hasta el de arriba.</td></tr>
+<tr><td class="sym">\(\int\)</td><td>«integral de…»</td><td>Integral: suma continua; el área bajo la curva entre los límites.</td></tr>
+<tr><td class="sym">\(\frac{d}{dx}\)</td><td>«de de equis»</td><td>Derivada respecto a \(x\): ritmo de cambio.</td></tr>
+<tr><td class="sym">\(\lim\)</td><td>«límite cuando… tiende a…»</td><td>Límite: el valor al que se acerca la expresión.</td></tr>
+<tr><td class="sym">\(\infty\)</td><td>«infinito»</td><td>Infinito: más grande que cualquier número.</td></tr>
+<tr><td class="sym">\(\to\)</td><td>«tiende a» / «en»</td><td>«Tiende a» (en un límite) o «va a» (en una aplicación \(f:A\to B\)).</td></tr>
+<tr><td class="sym">\(\Delta\)</td><td>«incremento de…»</td><td>Incremento: valor final menos valor inicial.</td></tr>
+<tr><td class="sym">\(\approx\)</td><td>«aproximadamente»</td><td>Aproximadamente igual.</td></tr>
+<tr><td class="sym">\(\ne\)</td><td>«distinto de»</td><td>Distinto de.</td></tr>
+<tr><td class="sym">\(\le\)</td><td>«menor o igual que»</td><td>Menor o igual que.</td></tr>
+<tr><td class="sym">\(\ge\)</td><td>«mayor o igual que»</td><td>Mayor o igual que.</td></tr>
+<tr><td class="sym">\(\pm\)</td><td>«más menos»</td><td>Más o menos: dos resultados, uno con \(+\) y otro con \(-\).</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+<tr><td class="sym">\(\cdot\)</td><td>«por» / «escalar»</td><td>Producto (multiplicación, o producto escalar entre vectores).</td></tr>
+</tbody></table></div>
+<h3 id="n-temas">Tema a tema</h3>
+<p>Los símbolos que aparecen en cada tema. Pulsa el tema para ir a su página.</p>
+<div class="nota-sum"><a href="#n-1"><b>T1</b> Sistemas controlados<small>10 símbolos</small></a><a href="#n-2"><b>T2</b> Controlador PID<small>13 símbolos</small></a><a href="#n-3"><b>T3</b> Sintonía del PID<small>6 símbolos</small></a><a href="#n-4"><b>T4</b> Estructuras de control<small>5 símbolos</small></a></div>
+<h4 id="n-1">T1 · Sistemas controlados</h4>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error: referencia menos salida.</td></tr>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(\zeta\)</td><td>«dseta»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(M_p\)</td><td>«eme sub pe»</td><td>Sobreimpulso.</td></tr>
+<tr><td class="sym">\(t_s\)</td><td>«te sub ese»</td><td>Tiempo de establecimiento.</td></tr>
+<tr><td class="sym">\(K_v\)</td><td>«ka sub uve»</td><td>Constante de error de velocidad.</td></tr>
+<tr><td class="sym">\(\lim\)</td><td>«límite cuando… tiende a…»</td><td>Límite: el valor al que se acerca la expresión.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-1.html">Ir al tema →</a></p>
+<h4 id="n-2">T2 · Controlador PID</h4>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error: referencia menos salida.</td></tr>
+<tr><td class="sym">\(u\)</td><td>«u»</td><td>Señal de control (lo que manda el controlador).</td></tr>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(T_i\)</td><td>«te sub i»</td><td>Tiempo integral.</td></tr>
+<tr><td class="sym">\(T_d\)</td><td>«te sub de»</td><td>Tiempo derivativo.</td></tr>
+<tr><td class="sym">\(N\)</td><td>«ene»</td><td>Filtro de la acción derivativa.</td></tr>
+<tr><td class="sym">\(T_t\)</td><td>«te sub te»</td><td>Constante de antiwindup (seguimiento).</td></tr>
+<tr><td class="sym">\(e_k\)</td><td>«e sub ka»</td><td>Error en la muestra \(k\) (PID digital).</td></tr>
+<tr><td class="sym">\(u_k\)</td><td>«u sub ka»</td><td>Control en la muestra \(k\).</td></tr>
+<tr><td class="sym">\(\sum\)</td><td>«sumatorio de…»</td><td>Sumatorio: sumas el término para cada valor del índice, desde el de abajo hasta el de arriba.</td></tr>
+<tr><td class="sym">\(\int\)</td><td>«integral de…»</td><td>Integral: suma continua; el área bajo la curva entre los límites.</td></tr>
+<tr><td class="sym">\(\frac{d}{dx}\)</td><td>«de de equis»</td><td>Derivada respecto a \(x\): ritmo de cambio.</td></tr>
+<tr><td class="sym">\(\Delta\)</td><td>«incremento de…»</td><td>Incremento: valor final menos valor inicial.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-2.html">Ir al tema →</a></p>
+<h4 id="n-3">T3 · Sintonía del PID</h4>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(T_i\)</td><td>«te sub i»</td><td>Tiempo integral.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(\zeta\)</td><td>«dseta»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-3.html">Ir al tema →</a></p>
+<h4 id="n-4">T4 · Estructuras de control</h4>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(K_d\)</td><td>«ka sub de»</td><td>Ganancia derivativa, \(K_pT_d\).</td></tr>
+<tr><td class="sym">\(G_p\)</td><td>«ge sub pe»</td><td>Planta.</td></tr>
+<tr><td class="sym">\(G_{ff}\)</td><td>«ge sub ff»</td><td>Controlador en adelanto (feedforward).</td></tr>
+<tr><td class="sym">\(G_d\)</td><td>«ge sub de»</td><td>Función de transferencia de la perturbación.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-4.html">Ir al tema →</a></p>
+</section>
+<nav aria-label="Páginas" class="pager"><a href="index.html"><small>← Anterior</small>Portada</a><a class="nx" href="tema-1.html"><small>Siguiente →</small>T1 · Sistemas controlados</a></nav>
+
+<footer>Guía no oficial de Ingeniería de Control. Bibliografía: K. Ogata, <i>Ingeniería de control moderna</i>, 5.ª ed. Las gráficas y simulaciones se calculan en tu navegador con las funciones de transferencia indicadas. Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time>.</footer>
+</main>
+</div>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
+<script src="assets/datos.js?v=20261202g"></script>
+<script src="assets/facil.js?v=20261202g"></script>
+<script src="assets/guia.js?v=20261202g"></script>
+<script defer="" src="anim-manim.js?v=31304"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script><button type="button" class="gs-fab" aria-label="Buscar en la guía" title="Buscar en la guía (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<script src="assets/igual.js?v=20261202g"></script>
+<script src="assets/dibujar.js?v=3"></script>
+</body>
+</html>

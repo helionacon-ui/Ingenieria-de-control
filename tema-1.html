@@ -125,7 +125,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head>
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head>
 <body class="pg-tema-1">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
 <div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
@@ -143,6 +144,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a aria-current="page" class="cur" href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
 <div class="subs"><a href="#dibujar-respuesta" style="--tc:var(--c2)">Dibujar escalón y rampa</a><a href="#errores-kp-kv-ka" style="--tc:var(--c2)">Errores Kp, Kv y Ka</a></div>
 <a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
@@ -177,6 +179,22 @@ details.fold>.fold-in{padding:0 16px 14px}
 <main>
 <section class="sec" style="--tc:var(--c1);--tcs:var(--c1s)">
 <div class="sh"><span aria-hidden="true" class="badge">T1</span><div class="shx"><p class="kick">Bloque 1 · PID</p><h2 id="t1">Sistemas controlados</h2><p class="sub2">Variables del lazo, respuesta transitoria y error permanente. Ogata 5-2, 5-3, 5-6 y 5-8.</p></div></div><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Primer orden: la constante de tiempo:</b> El sistema más simple tiene un solo polo, en s = −1/τ.</li><li><b>Segundo orden: amortiguamiento y oscilación:</b> Con dos polos aparece la oscilación.</li><li><b>Error permanente: el tipo del sistema:</b> Cuenta los integradores del lazo abierto, es decir, los factores 1/s: ese número es el tipo .</li><li><b>Windup: integral + actuador saturado:</b> El actuador tiene límites: una válvula no se abre más del 100 %.</li><li><b>Setpoint en escalón: la patada derivativa:</b> Si la D actúa sobre el error e = r − y, un escalón en r produce una derivada enorme: un pico brutal en la señal de control.</li></ul><div class="go"><a href="reels.html#r-pid-1">▶ Reels del tema →</a></div></div>
+<details class="fold simb" id="simbolos-t1"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 10 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error: referencia menos salida.</td></tr>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(\zeta\)</td><td>«dseta»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(M_p\)</td><td>«eme sub pe»</td><td>Sobreimpulso.</td></tr>
+<tr><td class="sym">\(t_s\)</td><td>«te sub ese»</td><td>Tiempo de establecimiento.</td></tr>
+<tr><td class="sym">\(K_v\)</td><td>«ka sub uve»</td><td>Constante de error de velocidad.</td></tr>
+<tr><td class="sym">\(\lim\)</td><td>«límite cuando… tiende a…»</td><td>Límite: el valor al que se acerca la expresión.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-1">Notación de toda la asignatura →</a></p></div></details>
+
+
 <div class="cero">
 <div class="label">Desde cero</div>
 <p>Cuando cambias la consigna (pides 38 °C en vez de 30 °C), la salida no salta al instante. Hace un recorrido: sube, a veces se pasa, oscila y se asienta. Ese recorrido es la <b>respuesta transitoria</b>. Lo que queda al final, la diferencia entre lo que pediste y lo que tienes, es el <b>error en régimen permanente</b>. Un buen control sube rápido, se pasa poco y acaba sin error.</p>

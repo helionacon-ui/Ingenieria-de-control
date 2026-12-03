@@ -125,7 +125,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head>
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head>
 <body class="pg-tema-3">
 <div class="hub-bar"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p></div>
 <div class="gs-ov" id="gsOv" hidden><div class="srch-panel" id="srchPanel">
@@ -143,6 +144,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html" style="--tc:var(--c0)">Empieza aquí</a>
 <a href="recursos.html" style="--tc:var(--c0)">Plan de estudio</a>
 <div class="grp">Temas</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a href="tema-1.html" style="--tc:var(--c2)">T1 Sistemas controlados</a>
 <a href="tema-2.html" style="--tc:var(--c2)">T2 Controlador PID</a>
 <a aria-current="page" class="cur" href="tema-3.html" style="--tc:var(--c2)">T3 Sintonía del PID</a>
@@ -176,6 +178,18 @@ details.fold>.fold-in{padding:0 16px 14px}
 <main>
 <section class="sec" style="--tc:var(--c3);--tcs:var(--c3s)">
 <div class="sh"><span aria-hidden="true" class="badge">T3</span><div class="shx"><p class="kick">Bloque 1 · PID</p><h2 id="t3">Sintonía del PID</h2><p class="sub2">Métodos experimentales y analíticos. Ogata 8-2, tablas 8-1 y 8-2.</p></div></div>
+
+
+<details class="fold simb" id="simbolos-t3"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 6 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(K_p\)</td><td>«ka sub pe»</td><td>Ganancia proporcional del PID.</td></tr>
+<tr><td class="sym">\(T_i\)</td><td>«te sub i»</td><td>Tiempo integral.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(\zeta\)</td><td>«dseta»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-3">Notación de toda la asignatura →</a></p></div></details>
 <div class="cero">
 <div class="label">Desde cero</div>
 <p>Sintonizar es elegir los tres números Kp, Ti y Td. Probar al azar en una planta real es caro y peligroso, así que se hace un <b>ensayo</b> sencillo (dar un escalón o subir la ganancia hasta que oscile), se miden dos o tres datos y una <b>tabla</b> te da los parámetros. Es un punto de partida, no el ajuste final.</p>
