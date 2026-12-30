@@ -5,7 +5,7 @@
    antes. Sin llave, o si la contraseña ha rotado, se sirve la página-puerta.
    Guarda copia de los .cif (cifrados) para poder leer sin conexión. */
 "use strict";
-const VERSION = "35ce696be3d7";
+const VERSION = "56e5d6529194";
 const CACHE = "apuntes-cif-" + VERSION;
 const BASE = self.registration.scope;
 const BASE_PATH = new URL(BASE).pathname;
@@ -134,6 +134,8 @@ async function abrirCif(buf, key) {
 // Recursos de otra guía cifrada (p. ej. la barra común carga algo de otra asignatura):
 // se piden tal cual y, si no existen en claro, se prueba su «.cif».
 async function servirAjeno(req, url) {
+  const m = MEM.get(url.pathname);
+  if (m) { const ext = (url.pathname.split(".").pop() || "").toLowerCase(); return conRango(req, m, TIPOS[ext] || "application/octet-stream"); }
   const r = await fetch(req);
   if (r.status !== 404) return r;
   const L = await cargarLlave();
@@ -144,7 +146,8 @@ async function servirAjeno(req, url) {
   try {
     const claro = await abrirCif(buf, L.key);
     const ext = (url.pathname.split(".").pop() || "").toLowerCase();
-    return new Response(claro, { status: 200, headers: { "Content-Type": TIPOS[ext] || "application/octet-stream" } });
+    if (/^(mp4|webm|mp3)$/.test(ext)) { if (MEM.size > 3) MEM.delete(MEM.keys().next().value); MEM.set(url.pathname, claro); }
+    return conRango(req, claro, TIPOS[ext] || "application/octet-stream");
   } catch (_) { return r; }
 }
 
