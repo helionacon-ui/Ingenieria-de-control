@@ -5,13 +5,14 @@
    antes. Sin llave, o si la contraseña ha rotado, se sirve la página-puerta.
    Guarda copia de los .cif (cifrados) para poder leer sin conexión. */
 "use strict";
-const VERSION = "d82933f2cb4a";
+const VERSION = "f01038df20ba";
 const CACHE = "apuntes-cif-" + VERSION;
 const BASE = self.registration.scope;
 const BASE_PATH = new URL(BASE).pathname;
 const GATE_URL = "/jeralab/gate.json";
 const PLANO = new Set(["sw.js", "cerradura.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.ico", "favicon.png", "favicon.svg", ".nojekyll", "CNAME", "robots.txt"]);          // por nombre de archivo, en cualquier carpeta
 const DB = "helionacon-apuntes", ST = "llave";
+const MEM = new Map();   // descifrados grandes recientes (vídeo/audio)
 const TIPOS = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8", json: "application/json; charset=utf-8", txt: "text/plain; charset=utf-8",
@@ -92,18 +93,32 @@ async function servir(req, rel, esPagina) {
     const p = await periodoActual();
     if (p !== null && p !== L.period) { await borrarLlave(); return fetch(req); }   // contraseña rotada
   }
-  const r = await pedirCif(BASE + rel + ".cif");
-  if (!r) return fetch(req);                                     // no está cifrado: tal cual
-  const buf = await r.arrayBuffer();
-  let claro;
-  try {
-    claro = await abrirCif(buf, L.key);
-  } catch (_) {
-    await borrarLlave();                                         // llave antigua: volver a pedir contraseña
-    return fetch(req);
+  let claro = MEM.get(rel);
+  if (!claro) {
+    const r = await pedirCif(BASE + rel + ".cif");
+    if (!r) return fetch(req);                                     // no está cifrado: tal cual
+    const buf = await r.arrayBuffer();
+    try {
+      claro = await abrirCif(buf, L.key);
+    } catch (_) {
+      await borrarLlave();                                         // llave antigua: volver a pedir contraseña
+      return fetch(req);
+    }
+    if (/\.(mp4|webm|mp3)$/i.test(rel)) { if (MEM.size > 3) MEM.delete(MEM.keys().next().value); MEM.set(rel, claro); }
   }
   const ext = (rel.split(".").pop() || "").toLowerCase();
-  return new Response(claro, { status: 200, headers: { "Content-Type": TIPOS[ext] || "application/octet-stream", "Cache-Control": "no-store" } });
+  return conRango(req, claro, TIPOS[ext] || "application/octet-stream");
+}
+
+// Vídeo y audio piden trozos (Range): se sirve el trozo pedido con 206 para que se pueda avanzar y retroceder.
+function conRango(req, claro, tipo) {
+  const total = claro.byteLength, rango = req.headers.get("range");
+  const cab = { "Content-Type": tipo, "Cache-Control": "no-store", "Accept-Ranges": "bytes" };
+  const m = rango && /bytes=(\d*)-(\d*)/.exec(rango);
+  if (!m) return new Response(claro, { status: 200, headers: Object.assign(cab, { "Content-Length": String(total) }) });
+  let a = m[1] ? parseInt(m[1], 10) : Math.max(0, total - parseInt(m[2], 10)), b = m[1] && m[2] ? Math.min(parseInt(m[2], 10), total - 1) : total - 1;
+  if (a > b || a >= total) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + total } });
+  return new Response(claro.slice(a, b + 1), { status: 206, headers: Object.assign(cab, { "Content-Range": "bytes " + a + "-" + b + "/" + total, "Content-Length": String(b - a + 1) }) });
 }
 
 // Descifra y, si venía comprimido (cabecera gzip 1f 8b), lo descomprime.
